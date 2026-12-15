@@ -3,1093 +3,2075 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#121316">
+<meta name="theme-color" content="#0f1013">
 <meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark light">
-<title>PS5 远程串流 · 资源下载中心</title>
+<meta name="format-detection" content="telephone=no">
+<title>PS5 远程串流 · 分步教程</title>
 <style>
+  /* ---------- 基础 ---------- */
   :root{
-    --bg:#121316; --card:#1b1d21; --card-hi:#22252a; --line:#2a2d33; --line-2:#3a3e46;
-    --text:#eef0f3; --dim:#9aa0aa; --dim-2:#767b84;
-    --face:#2b2f36; --face-hi:#343943; --face-line:#454b55;
-    --shadow:inset 0 1px 0 rgba(255,255,255,.045), 0 6px 18px rgba(0,0,0,.32);
-    --shadow-lg:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 44px rgba(0,0,0,.5);
+    --bg:#0f1013; --card:#17191e; --card2:#1c1f25;
+    --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+    --text:#eef0f3; --dim:#9aa0aa; --dim2:#717781;
+    --hot:#ff5f52; --ok:#7ed3a2; --gold:#e8c07a;
+    --spring:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg)}
+  html,body{margin:0;padding:0;background:#0f1013;color:#eef0f3}
   body{
-    color:var(--text); padding-bottom:60px;
-    font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
-    -webkit-user-select:none; user-select:none; overflow-x:hidden;
-    -webkit-font-smoothing:antialiased; letter-spacing:-.006em;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-x:hidden;
+    background:
+      radial-gradient(120% 55% at 50% -8%, rgba(125,146,188,.11), transparent 62%),
+      radial-gradient(80% 45% at 100% 0%, rgba(255,95,82,.05), transparent 58%),
+      #0f1013;
+    background-attachment:fixed;
+    -webkit-user-select:none;-moz-user-select:none;user-select:none;
   }
-  #prog{position:fixed; top:0; left:0; height:2px; width:0; z-index:300;
-        background:linear-gradient(90deg,rgba(255,255,255,.18),#cfd4dc); transition:width .08s linear}
+  input,textarea{-webkit-user-select:text;user-select:text}
+  .hidden{display:none!important}
+  b,strong{color:#f4f6f8;font-weight:600}
+  a{color:inherit}
 
-  .wrap{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:0 18px}
+  /* ---------- 密码门 ---------- */
+  #gate{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;
+    padding:24px;background:radial-gradient(90% 60% at 50% 20%,rgba(255,255,255,.05),transparent 60%),#0d0e11}
+  .gate-card{width:100%;max-width:340px;text-align:center}
+  .gate-mark{width:46px;height:46px;margin:0 auto 18px;border-radius:14px;border:1px solid var(--line2);
+    display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;
+    background:linear-gradient(180deg,#20242b,#17191e);color:#cfd4dc}
+  .gate-mark svg{width:22px;height:22px}
+  .gate-card h1{font-size:21px;letter-spacing:-.02em;margin:0 0 6px;font-weight:650}
+  .gate-card p{color:var(--dim2);font-size:12.5px;margin:0 0 20px}
+  .gate-input{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line2);
+    background:#15171b;color:#eef0f3;font:16px/1.2 inherit;text-align:center;letter-spacing:.28em;outline:none;
+    transition:border-color .2s,box-shadow .2s}
+  .gate-input:focus{border-color:rgba(255,255,255,.28);box-shadow:0 0 0 4px rgba(255,255,255,.04)}
+  .gate-btn{width:100%;margin-top:12px;padding:15px;border:0;border-radius:14px;cursor:pointer;
+    font:600 15px/1 inherit;color:#12141a;background:linear-gradient(180deg,#f4f6f9,#d9dee5);
+    box-shadow:0 10px 30px -14px rgba(0,0,0,.9),inset 0 1px 0 #fff;transition:transform .16s var(--spring)}
+  .gate-btn:active{-webkit-transform:scale(.98);transform:scale(.98)}
+  .gate-err{min-height:18px;color:#ff9a90;font-size:12px;margin-top:10px}
+  .gate-foot{margin-top:22px;display:-webkit-box;display:flex;-webkit-box-pack:center;justify-content:center;
+    -webkit-box-align:center;align-items:center;color:#5c616a;font-size:11px;letter-spacing:.02em}
+  .gate-foot a,.gate-foot span{cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:0 8px;color:#767c86}
+  .gate-foot a:hover,.gate-foot span:hover{color:#b9bfc8}
 
-  .hero{padding:44px 0 6px}
-  .eyebrow{font:600 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.3em; color:var(--dim-2); text-transform:uppercase}
-  h1{font-size:28px; line-height:1.24; margin:14px 0 10px; letter-spacing:-.035em; font-weight:680}
-  .sub{color:var(--dim); font-size:14.5px; margin:0}
-  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
-  .chip{font:500 11.5px/1 ui-monospace,monospace; color:var(--dim); border:1px solid var(--line-2);
-        background:linear-gradient(180deg,#20232a,#191b1f); padding:7px 11px; border-radius:999px;
-        box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-  .chip.d{color:#dfe3e8; border-color:var(--face-line); background:linear-gradient(180deg,var(--face-hi),var(--face))}
-  .hero-rule{height:1px; margin:26px 0 0; background:linear-gradient(90deg,var(--line-2),transparent 72%)}
+  /* ---------- 页面骨架 ---------- */
+  #app{max-width:640px;margin:0 auto;padding:14px 18px 0}
+  .brand{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 2px 16px;color:#767c86}
+  .brand svg{width:16px;height:16px;margin-right:8px;color:#9aa0aa}
+  .brand span{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase}
+  .brand b{margin-left:auto;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#5c616a}
 
-  .sec{margin:38px 0 12px; display:flex; align-items:center; gap:10px}
-  .sec .mark{font:500 11px/1 ui-monospace,monospace; color:#565b64}
-  .sec h2{font-size:14.5px; margin:0; letter-spacing:.08em; font-weight:640; text-transform:uppercase; color:#cfd4dc}
-  .sec .line{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+  /* ---------- 进度 ---------- */
+  .head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 2px 13px;min-height:16px}
+  .dots{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+  .dots i{display:block;width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.15);margin-right:6px;
+    -webkit-transition:width .5s var(--spring),background .4s ease;transition:width .5s var(--spring),background .4s ease}
+  .dots i.done{background:rgba(255,255,255,.24)}
+  .dots i.on{width:22px;background:#dfe4ea;background:linear-gradient(90deg,#8f96a1,#e6eaf0)}
+  .stage{margin-left:auto;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#666c76;text-transform:uppercase}
 
-  .card{background:linear-gradient(180deg,var(--card-hi),var(--card)); border:1px solid var(--line);
-        border-radius:18px; padding:18px; margin:12px 0; box-shadow:var(--shadow);
-        transition:box-shadow .4s cubic-bezier(.2,.8,.2,1), border-color .4s, transform .4s}
-  .card:hover{box-shadow:var(--shadow-lg); border-color:var(--line-2)}
-  .muted{color:var(--dim); font-size:14px}
-  b,strong{color:#fff; font-weight:640}
+  /* ---------- 卡片 ---------- */
+  .card{position:relative;border-radius:24px;padding:24px 20px 20px;
+    background:#17191e;background:linear-gradient(180deg,#1c1f25,#17191e);
+    border:1px solid var(--line);
+    box-shadow:0 1px 0 rgba(255,255,255,.045) inset,0 26px 60px -30px rgba(0,0,0,.9);
+    overflow:hidden}
+  .card:before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;
+    background:-webkit-linear-gradient(left,transparent,rgba(255,255,255,.16),transparent);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
+  .kicker{font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#6b717b;
+    text-transform:uppercase;margin:0 0 13px}
+  h1{font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:650;margin:0 0 9px}
+  .sub{color:#9aa0aa;font-size:14.5px;line-height:1.72;margin:0 0 7px}
+  .sub:last-child{margin-bottom:0}
+  .sub b{color:#f2f4f7}
 
-  .prep{list-style:none; margin:2px 0 0; padding:0}
-  .prep li{display:flex; gap:13px; padding:12px 0; border-bottom:1px solid #24272c; font-size:14.5px; line-height:1.62}
-  .prep li:last-child{border-bottom:0; padding-bottom:2px}
-  .prep .n{flex:none; width:22px; height:22px; border-radius:50%; border:1px solid #3a3e46;
-           font:500 11px/21px ui-monospace,monospace; text-align:center; color:var(--dim); margin-top:2px;
-           background:linear-gradient(180deg,#22252a,#1b1d21)}
+  /* ---------- 列表（带小图标） ---------- */
+  .list{list-style:none;margin:16px 0 0;padding:0}
+  .list li{position:relative;padding-left:26px;color:#c3c9d1;font-size:13.5px;line-height:1.66;margin-bottom:10px}
+  .list li:last-child{margin-bottom:0}
+  .list li svg{position:absolute;left:0;top:2px;width:16px;height:16px;color:#8a9099}
+  .list li b{color:#f2f4f7}
 
-  .btn{display:block; width:100%; text-align:center; padding:13px; border-radius:13px;
-       border:1px solid var(--face-line); background:linear-gradient(180deg,var(--face-hi),var(--face));
-       color:#e9ecf1; font-weight:640; font-size:15px; cursor:pointer;
-       box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.3);
-       transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .35s, filter .25s}
-  .btn:hover{filter:brightness(1.1); box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 10px 26px rgba(0,0,0,.45)}
-  .btn:active{transform:scale(.975)}
-  .btn.ghost{background:transparent; border:1px solid var(--line-2); color:var(--dim); box-shadow:none}
-  .btn.ghost:hover{background:rgba(255,255,255,.04); color:#fff}
+  /* ---------- 图 ---------- */
+  .fig{margin:18px -4px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0c0e;position:relative}
+  .fig .ph{position:relative;padding-top:75%;margin:9px;border:1px dashed rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
+  .fig .ph .in{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);
+    text-align:center;color:#5f646d;font:500 11px/1.9 ui-monospace,Menlo,monospace}
+  .fig .ph .in em{font-style:normal;display:inline-block;font-size:10px;letter-spacing:.16em;color:#565b64;
+    border:1px solid rgba(255,255,255,.09);border-radius:99px;padding:5px 9px;margin-bottom:7px}
+  .fig img{display:block;width:100%;height:auto;background:#0b0c0e}
+  .fig.zoom{cursor:zoom-in}
+  .fig .zoomtag{position:absolute;right:9px;top:9px;font:500 10px/1 ui-monospace,Menlo,monospace;color:#dfe4ea;background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 8px;pointer-events:none}
+  .fig figcaption{font:500 11px/1.55 ui-monospace,Menlo,monospace;color:#6f757f;padding:10px 13px;
+    border-top:1px solid var(--line);background:rgba(255,255,255,.015)}
+  .tip{display:-webkit-box;display:flex;margin:13px 2px 0;color:#757b85;font-size:12.5px;line-height:1.65}
+  .tip i{display:block;width:5px;height:5px;border-radius:99px;background:var(--hot);margin:7px 9px 0 0;opacity:.85}
+  .tip i.star{width:auto;height:auto;background:none;color:#e8c07a;font-size:11px;line-height:1.9;margin:1px 8px 0 0;opacity:.9}
+  .list li b.lnum{position:absolute;left:-1px;top:0;font:600 13px/1.65 ui-monospace,Menlo,monospace;color:#9aa0aa}
+  .tip b{color:#cdd2d9}
+  .tip code{font:500 11.5px/1 ui-monospace,Menlo,monospace;color:#cfd6df;background:rgba(255,255,255,.07);
+    border-radius:5px;padding:2px 5px}
 
-  .lnk{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 2px;
-       text-decoration:none; color:var(--text); transition:padding-left .25s, color .25s}
-  .lnk:hover{padding-left:6px}
-  .lnk .t{font-size:14.5px; font-weight:600}
-  .lnk .u{display:block; font:500 11px/1.4 ui-monospace,monospace; color:var(--dim-2); margin-top:3px}
-  .lnk .a{color:var(--dim-2); font:400 16px/1 ui-monospace,monospace; transition:transform .25s}
-  .lnk:hover .a{transform:translateX(3px)}
+  /* ---------- 图标选项 ---------- */
+  .grid{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:18px -6px 0}
+  .tile{-webkit-box-flex:0;-webkit-flex:0 0 calc(50% - 12px);flex:0 0 calc(50% - 12px);margin:0 6px 12px;
+    cursor:pointer;font:inherit;color:#eef0f3;text-align:center;
+    background:#1c1f25;background:linear-gradient(180deg,#20242b,#191c21);
+    border:1px solid var(--line2);border-radius:19px;padding:17px 10px 14px;
+    display:-webkit-box;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;
+    -webkit-flex-direction:column;flex-direction:column;-webkit-box-align:center;align-items:center;
+    -webkit-transition:-webkit-transform .2s var(--spring),border-color .25s,box-shadow .25s;
+    transition:transform .2s var(--spring),border-color .25s,box-shadow .25s}
+  .tile:hover{border-color:rgba(255,255,255,.2);box-shadow:0 18px 40px -28px #000}
+  .tile:active{-webkit-transform:scale(.965);transform:scale(.965)}
+  .tile svg{width:30px;height:30px;color:#c9ced6;margin-bottom:9px;
+    -webkit-transition:-webkit-transform .35s var(--spring);transition:transform .35s var(--spring)}
+  .tile:hover svg{-webkit-transform:translateY(-2px);transform:translateY(-2px)}
+  .tile .t{font-size:13.5px;font-weight:600;line-height:1.35}
+  .tile .s{font-size:11px;color:#757b85;line-height:1.4;margin-top:2px}
+  .tile.wide{-webkit-flex:0 0 calc(100% - 12px);flex:0 0 calc(100% - 12px);-webkit-box-orient:horizontal;
+    -webkit-box-direction:normal;-webkit-flex-direction:row;flex-direction:row;text-align:left;padding:14px 16px}
+  .tile.wide svg{margin:0 13px 0 0;width:23px;height:23px}
+  .tile.wide .tx{display:-webkit-box;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;
+    -webkit-flex-direction:column;flex-direction:column}
 
-  .dl-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
-  .dl-name{font-weight:640; font-size:15.5px}
-  .tag{font:500 10.5px/1 ui-monospace,monospace; padding:5px 9px; border-radius:7px;
-       background:linear-gradient(180deg,#23262b,#1c1e22); border:1px solid var(--line);
-       color:var(--dim); white-space:nowrap; letter-spacing:.04em}
-  .tag.d{background:linear-gradient(180deg,var(--face-hi),var(--face)); border-color:var(--face-line); color:#dfe3e8}
-  .link-row{display:flex; flex-direction:column; gap:9px; margin-top:14px}
-  a.go,button.go{display:block; width:100%; text-align:center; padding:12px; border-radius:13px;
-    border:1px solid var(--face-line); background:linear-gradient(180deg,var(--face-hi),var(--face));
-    color:#e9ecf1; font-weight:640; font-size:14.5px; text-decoration:none; cursor:pointer;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 4px 14px rgba(0,0,0,.3);
-    transition:transform .2s, box-shadow .35s, filter .25s}
-  a.go:hover,button.go:hover{filter:brightness(1.1); box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 10px 26px rgba(0,0,0,.45)}
-  a.go:active,button.go:active{transform:scale(.975)}
-  a.alt{display:block; text-align:center; padding:11px; border-radius:13px; border:1px solid var(--line-2);
-    background:transparent; color:var(--dim); font-size:13.5px; text-decoration:none;
-    transition:border-color .3s,color .3s,background .3s}
-  a.alt:hover{border-color:#4a4e56; color:#fff; background:rgba(255,255,255,.035)}
-  .hidden{display:none}
+  /* ---------- 主按钮 / 次要 ---------- */
+  .cta{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;width:100%;
+    margin:20px 0 0;padding:15px 17px;border:0;border-radius:16px;cursor:pointer;font:inherit;
+    color:#111318;text-align:left;background:#e2e6ec;background:linear-gradient(180deg,#f4f6f9,#d9dee5);
+    box-shadow:0 12px 32px -16px rgba(0,0,0,.9),inset 0 1px 0 #fff;
+    -webkit-transition:-webkit-transform .16s var(--spring),opacity .2s;transition:transform .16s var(--spring),opacity .2s}
+  .cta:active{-webkit-transform:scale(.974);transform:scale(.974)}
+  .cta .t{-webkit-box-flex:1;-webkit-flex:1;flex:1;font-weight:640;font-size:15.5px;line-height:1.35}
+  .cta .s{display:block;font-weight:500;font-size:11.5px;color:#5b616b;margin-top:2px}
+  .cta svg{width:19px;height:19px;opacity:.5;margin-left:10px}
+  .cta[disabled]{opacity:.36;cursor:not-allowed;box-shadow:none}
+  .quiet{display:block;width:100%;margin:14px 0 0;padding:9px;border:0;background:none;cursor:pointer;
+    font:500 13px/1.5 inherit;color:#6f757f;text-align:center;-webkit-transition:color .2s;transition:color .2s}
+  .quiet:hover{color:#cfd4dc}
 
-  /* 专属客服 */
-  #cs-fab{position:fixed; right:16px; bottom:20px; z-index:90; display:flex; align-items:center; gap:8px;
-    padding:12px 16px; border-radius:999px; border:1px solid var(--face-line); font:inherit;
-    background:linear-gradient(180deg,#3a3f48,#2b3038); color:#e9ecf1; font-weight:640; font-size:14px;
-    box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1); cursor:pointer;
-    transition:transform .2s, filter .25s}
-  #cs-fab:hover{filter:brightness(1.1)}
-  #cs-fab:active{transform:scale(.96)}
-  #cs-panel{position:fixed; inset:0; z-index:160; display:none; background:rgba(0,0,0,.5);
-    backdrop-filter:blur(6px); align-items:flex-end; justify-content:center}
-  #cs-panel.on{display:flex}
-  .cs-box{width:100%; max-width:460px; max-height:78vh; display:flex; flex-direction:column;
-    margin:0 10px 12px; border-radius:20px; overflow:hidden; border:1px solid var(--line-2);
-    background:linear-gradient(180deg,var(--card-hi),var(--card)); box-shadow:var(--shadow-lg)}
-  .cs-head{display:flex; justify-content:space-between; align-items:center; padding:14px 16px;
-    border-bottom:1px solid var(--line); font-size:15px}
-  .cs-head span{color:var(--dim-2); font-size:24px; line-height:1; cursor:pointer}
-  .cs-msgs{flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; min-height:180px}
-  .cs-msg{max-width:86%; padding:10px 13px; border-radius:14px; font-size:13.5px; line-height:1.6; word-break:break-word}
-  .cs-msg.bot{align-self:flex-start; background:#22252a; border:1px solid var(--line); border-bottom-left-radius:5px}
-  .cs-msg.user{align-self:flex-end; background:#343943; border:1px solid var(--face-line); border-bottom-right-radius:5px}
-  .cs-msg img{max-width:100%; border-radius:9px; display:block; margin-bottom:5px; border:1px solid var(--line)}
-  .cs-foot{display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid var(--line)}
-  .cs-foot .cs-img{flex:none; padding:9px 12px; border-radius:11px; border:1px solid var(--line-2);
-    color:var(--dim); font-size:13px; cursor:pointer}
-  .cs-foot input[type=text]{flex:1; width:auto; min-width:0; padding:10px 12px; border-radius:11px; font-size:14px}
-  .cs-foot .send{flex:none; width:auto; padding:10px 15px; border-radius:11px; font-size:14px; margin:0}
-  .cs-warn{font-size:12px; color:var(--dim-2); padding:0 14px 10px}
+  /* ---------- 输入校验 ---------- */
+  .field{margin:18px 0 0}
+  .field label{display:block;font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;
+    color:#6b717b;margin-bottom:8px}
+  .field input{width:100%;padding:15px 15px;border-radius:14px;border:1px solid var(--line2);
+    background:#121418;color:#eef0f3;font:500 16px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.03em;outline:none;
+    -webkit-transition:border-color .2s,box-shadow .2s;transition:border-color .2s,box-shadow .2s}
+  .field input:focus{border-color:rgba(255,255,255,.3);box-shadow:0 0 0 4px rgba(255,255,255,.035)}
+  .field .hint{font-size:11.5px;color:#6f757f;margin-top:7px;line-height:1.5}
+  .field.ok input{border-color:rgba(126,211,162,.55);box-shadow:0 0 0 4px rgba(126,211,162,.07)}
+  .field.bad input{border-color:rgba(255,95,82,.55);box-shadow:0 0 0 4px rgba(255,95,82,.06)}
+  .field.bad .hint{color:#ff9a90}
+  .gate{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:15px 0 0;
+    padding:13px 14px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;
+    background:rgba(255,255,255,.015);cursor:pointer;font-size:12.5px;color:#b8bec7}
+  .gate input{width:17px;height:17px;margin:0 10px 0 0;accent-color:#e8ebef;-webkit-flex:none;flex:none}
+  .gate.on{border-style:solid;border-color:rgba(126,211,162,.4);background:rgba(126,211,162,.07);color:#cfe8da}
+  .cmd{margin:14px 0 0;padding:12px 13px;border:1px solid rgba(255,255,255,.08);border-radius:12px;
+    background:#0d0f12;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+  .cmd code{-webkit-box-flex:1;-webkit-flex:1;flex:1;font:11.5px/1.6 ui-monospace,Menlo,monospace;
+    color:#cfd6df;word-break:break-all}
+  .cmd button{margin-left:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    color:#d8dde4;border-radius:8px;padding:6px 9px;font:500 11px/1 inherit;cursor:pointer}
 
-  /* 开发者选项 */
-  .dev-pwd{font:700 30px/1.15 ui-monospace,monospace; letter-spacing:.16em; margin:2px 0 4px; color:#fff}
-  .dev-next{font:600 19px/1.2 ui-monospace,monospace; letter-spacing:.12em; margin:2px 0 12px; color:var(--dim)}
+  .copyrow{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:16px 0 0;
+    padding:14px 15px;border:1px solid rgba(126,211,162,.34);border-radius:14px;background:rgba(126,211,162,.06)}
+  .copyrow code{-webkit-box-flex:1;-webkit-flex:1;flex:1;font:600 19px/1.2 ui-monospace,Menlo,monospace;
+    color:#eaf5ee;letter-spacing:.02em;word-break:break-all}
+  .copyrow button{background:#e4e8ee;color:#14161a;border:0;border-radius:10px;padding:10px 14px;
+    font:600 12.5px/1 inherit;cursor:pointer;margin-left:10px;-webkit-flex:none;flex:none}
+  .copyrow button:active{-webkit-transform:scale(.95);transform:scale(.95)}
+  /* ---------- 下载 / 链接卡 ---------- */
+  .dl{margin:18px 0 0}
+  .dl a{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;text-decoration:none;
+    color:#eef0f3;padding:14px 15px;border-radius:14px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.022);margin-bottom:10px}
+  .dl a:active{background:rgba(255,255,255,.05)}
+  .dl svg{width:21px;height:21px;color:#cfd4dc;margin-right:12px;-webkit-flex:none;flex:none}
+  .dl .t{display:block;font-size:13.5px;font-weight:600;line-height:1.4}
+  .dl .s{display:block;font-size:11.5px;color:#757b85;margin-top:1px}
+  .dl .tag{font:500 10px/1 ui-monospace,Menlo,monospace;color:#8b9199;border:1px solid var(--line2);
+    border-radius:99px;padding:4px 7px;margin-left:auto;-webkit-flex:none;flex:none}
+  .linkcard{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:16px 0 0;
+    padding:13px 15px;border-radius:14px;border:1px solid var(--line2);text-decoration:none;color:#eef0f3;
+    background:rgba(255,255,255,.02)}
+  .linkcard .lt{display:block;font-size:13px;font-weight:600}
+  .linkcard .ls{display:block;font-size:11px;color:#6f757f;margin-top:2px;word-break:break-all}
+  .linkcard svg{width:17px;height:17px;color:#6b717b;margin-left:auto;-webkit-flex:none;flex:none}
 
-  .tabs{position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:5px; padding:12px 0;
-        background:linear-gradient(180deg,var(--bg) 74%,rgba(18,19,22,.86)); backdrop-filter:blur(10px)}
-  .tab{flex:1 1 30%; min-width:0; text-align:center; padding:9px 2px; border-radius:11px; border:1px solid var(--line);
-       background:linear-gradient(180deg,#1e2126,#181a1e); color:var(--dim); font-size:12px; font-weight:600;
-       cursor:pointer; white-space:nowrap; letter-spacing:.01em;
-       transition:all .28s cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
-  .tab.on{color:#fff; border-color:var(--face-line);
-          background:linear-gradient(180deg,#3a3f48,#2b3038);
-          box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 8px 22px rgba(0,0,0,.45)}
-  .panel{display:none}
-  .panel.on{display:block; animation:fadeUp .42s cubic-bezier(.2,.8,.2,1) both}
+  /* ---------- 折叠 ---------- */
+  .faq{margin:18px 0 0;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;padding:14px 2px;font-size:13.5px;color:#d3d8de;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:before{content:"+";font:400 15px/1 ui-monospace,Menlo,monospace;color:#6b717b;
+    display:inline-block;width:16px;-webkit-transition:-webkit-transform .3s var(--spring);transition:transform .3s var(--spring)}
+  .faq details[open] summary:before{-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+  .faq p{margin:0 0 14px 16px;color:#9aa0aa;font-size:13px;line-height:1.7}
+  .why{margin:14px 0 0;text-align:center}
+  .why button{background:none;border:0;font:500 11.5px/1.5 inherit;color:#636974;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;padding:6px}
+  .why button:hover{color:#9aa0aa}
 
-  .step{padding:17px 0; border-bottom:1px solid #24272c}
-  .step:last-child{border-bottom:0; padding-bottom:4px}
-  .st{display:flex; gap:10px; align-items:baseline; font-size:15px; margin-bottom:11px}
-  .sn{font:500 11px/1 ui-monospace,monospace; color:var(--dim); border:1px solid var(--line-2);
-      border-radius:6px; padding:4px 7px; flex:none; background:linear-gradient(180deg,#22252a,#1b1d21)}
-  .shotimg{width:100%; border-radius:13px; display:block; border:1px solid var(--line);
-           -webkit-touch-callout:none; -webkit-user-drag:none; user-select:none;
-           transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .45s}
-  .shotimg:hover{transform:translateY(-3px); border-color:var(--line-2); box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  /* ---------- 底部条 ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:640px;margin:0 auto;
+    display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;
+    padding:9px 20px;padding-bottom:calc(9px + env(safe-area-inset-bottom));
+    background:rgba(15,16,19,.94);background:-webkit-linear-gradient(top,rgba(15,16,19,0),rgba(15,16,19,.9) 34%,#0f1013);
+    background:linear-gradient(180deg,rgba(15,16,19,0),rgba(15,16,19,.9) 34%,#0f1013);
+    border-top:1px solid rgba(255,255,255,.04)}
+  .back{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:none;border:0;
+    padding:10px 2px;font:500 12.5px/1 inherit;color:#b9bfc8;cursor:pointer}
+  .back svg{width:15px;height:15px;margin-right:6px;opacity:.8}
+  .bar .sp{-webkit-box-flex:1;-webkit-flex:1;flex:1}
+  .help{background:none;border:0;font:500 12px/1 inherit;color:#6f757f;cursor:pointer;padding:10px 2px}
+  .help:hover{color:#cfd4dc}
+  #wz{padding-bottom:86px;margin-top:14px}
 
-  .tut{display:flex; justify-content:space-between; align-items:center; padding:14px 2px; cursor:pointer;
-       border-bottom:1px solid #24272c; transition:color .25s, padding-left .25s}
-  .tut:last-of-type{border-bottom:0}
-  .tut:hover{padding-left:6px; color:#fff}
-  .tut .chev{color:var(--dim-2); font:400 17px/1 ui-monospace,monospace}
+  /* ---------- 切换动效 ---------- */
+  .enter-fwd{-webkit-animation:inFwd .48s var(--spring) both;animation:inFwd .48s var(--spring) both}
+  .enter-back{-webkit-animation:inBack .48s var(--spring) both;animation:inBack .48s var(--spring) both}
+  @-webkit-keyframes inFwd{from{opacity:0;-webkit-transform:translate3d(16px,10px,0);transform:translate3d(16px,10px,0)}to{opacity:1;-webkit-transform:none;transform:none}}
+  @keyframes inFwd{from{opacity:0;transform:translate3d(16px,10px,0)}to{opacity:1;transform:none}}
+  @-webkit-keyframes inBack{from{opacity:0;-webkit-transform:translate3d(-16px,10px,0);transform:translate3d(-16px,10px,0)}to{opacity:1;-webkit-transform:none;transform:none}}
+  @keyframes inBack{from{opacity:0;transform:translate3d(-16px,10px,0)}to{opacity:1;transform:none}}
+  .stagger>*{-webkit-animation:rise .5s var(--spring) both;animation:rise .5s var(--spring) both}
+  .stagger>*:nth-child(1){-webkit-animation-delay:.05s;animation-delay:.05s}
+  .stagger>*:nth-child(2){-webkit-animation-delay:.09s;animation-delay:.09s}
+  .stagger>*:nth-child(3){-webkit-animation-delay:.13s;animation-delay:.13s}
+  .stagger>*:nth-child(4){-webkit-animation-delay:.17s;animation-delay:.17s}
+  .stagger>*:nth-child(5){-webkit-animation-delay:.21s;animation-delay:.21s}
+  .stagger>*:nth-child(6){-webkit-animation-delay:.25s;animation-delay:.25s}
+  .stagger>*:nth-child(n+7){-webkit-animation-delay:.29s;animation-delay:.29s}
+  @-webkit-keyframes rise{from{opacity:0;-webkit-transform:translate3d(0,10px,0);transform:translate3d(0,10px,0)}to{opacity:1;-webkit-transform:none;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 
-  details{border-bottom:1px solid #24272c; padding:14px 0}
-  details:last-child{border-bottom:0}
-  summary{cursor:pointer; font-weight:620; font-size:14.5px; list-style:none; display:flex;
-          justify-content:space-between; gap:10px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+"; color:var(--dim-2); font-weight:400}
-  details[open] summary::after{content:"−"}
-  details p{margin:10px 0 0; color:var(--dim); font-size:13.5px; line-height:1.72}
+  /* ---------- 客服 ---------- */
+  #cs-fab{position:fixed;right:16px;bottom:84px;z-index:70;display:-webkit-box;display:flex;
+    -webkit-box-align:center;align-items:center;padding:11px 15px;border:1px solid var(--line2);border-radius:999px;
+    background:#1d2026;background:linear-gradient(180deg,#262a32,#1b1e23);color:#dfe3e8;cursor:pointer;
+    font:500 12.5px/1 inherit;box-shadow:0 14px 34px -18px #000}
+  #cs-fab svg{width:15px;height:15px;margin-right:6px;color:#9aa0aa}
+  #cs-fab:active{-webkit-transform:scale(.97);transform:scale(.97)}
+  #cs{position:fixed;inset:0;z-index:300;display:none;background:rgba(0,0,0,.5)}
+  #cs.on{display:block}
+  .cs-sheet{position:absolute;left:0;right:0;bottom:0;height:74%;max-height:82%;display:-webkit-box;display:flex;
+    -webkit-box-orient:vertical;-webkit-box-direction:normal;-webkit-flex-direction:column;flex-direction:column;
+    background:#15171b;border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+    -webkit-animation:up .32s var(--spring);animation:up .32s var(--spring)}
+  @-webkit-keyframes up{from{-webkit-transform:translateY(28px);transform:translateY(28px);opacity:.2}to{-webkit-transform:none;transform:none;opacity:1}}
+  @keyframes up{from{transform:translateY(28px);opacity:.2}to{transform:none;opacity:1}}
+  .cs-top{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:16px 18px 10px}
+  .cs-top h3{margin:0;font-size:15px;font-weight:600}
+  .cs-top .x{margin-left:auto;background:none;border:0;color:#8a9099;font:400 20px/1 sans-serif;cursor:pointer;padding:2px 6px}
+  .cs-msgs{-webkit-box-flex:1;-webkit-flex:1;flex:1;overflow-y:auto;padding:6px 18px 10px;
+    display:-webkit-box;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;
+    -webkit-flex-direction:column;flex-direction:column}
+  .cs-msg{max-width:86%;margin-bottom:9px;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.6;
+    word-break:break-word;-webkit-animation:rise .3s var(--spring) both;animation:rise .3s var(--spring) both}
+  .cs-msg.bot{background:#1e2228;color:#dfe3e8;border-bottom-left-radius:5px;margin-right:auto}
+  .cs-msg.user{background:#e4e8ee;color:#14161a;border-bottom-right-radius:5px;margin-left:auto}
+  .cs-msg img{display:block;max-width:100%;border-radius:9px;margin-bottom:6px}
+  .cs-input{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:10px 14px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#131519}
+  .cs-input input{-webkit-box-flex:1;-webkit-flex:1;flex:1;border:0;background:none;color:#eef0f3;
+    font:14px/1.4 inherit;outline:none;padding:9px 2px}
+  .cs-input button{border:0;background:#e4e8ee;color:#14161a;border-radius:10px;padding:9px 13px;
+    font:600 12.5px/1 inherit;cursor:pointer;margin-left:8px}
+  .cs-input .pic{border:1px solid var(--line2);background:none;color:#9aa0aa;margin-left:0;margin-right:6px;padding:8px 10px}
 
-  .contact-row{display:flex; gap:10px; margin-top:14px}
-  .contact-row .btn{flex:1}
-  .qnum{font:500 13px/1 ui-monospace,monospace; color:var(--dim); letter-spacing:.04em}
+  /* ---------- 评论 ---------- */
+  #comments{margin:26px 0 0;border-top:1px solid var(--line);padding-top:18px}
+  #comments h4{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#666c76;
+    text-transform:uppercase;margin:0 0 12px}
+  #comments .go{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line2);background:none;
+    color:#b9bfc8;font:500 13px/1 inherit;cursor:pointer}
+  #utterances{min-height:40px}
+  #utterances iframe{width:100%;border:0}
 
-  /* 联系作者卡片 */
-  .contact-hero{display:flex; align-items:center; gap:14px}
-  .contact-avatar{width:66px; height:66px; flex:none; border-radius:50%; padding:2px;
-    background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 45%,rgba(255,255,255,.3));
-    box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.2)}
-  .contact-avatar img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:1px solid var(--line)}
-  .contact-meta{min-width:0}
-  .contact-meta b{display:block; font-size:16px; letter-spacing:.01em; margin-bottom:4px}
-  .contact-meta p{margin:0; font-size:13px; line-height:1.55; color:var(--dim)}
-  .qr-row{display:flex; align-items:center; gap:14px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line)}
-  .qr-img{width:96px; height:96px; border-radius:12px; border:1px solid var(--line); background:#fff; padding:6px; flex:none}
+  /* ---------- 开发者面板 ---------- */
+  .modal{position:fixed;inset:0;z-index:450;display:none;background:rgba(0,0,0,.62);padding:18px;
+    -webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center}
+  .modal.on{display:-webkit-box;display:flex}
+  .modal .box{width:100%;max-width:360px;max-height:88vh;overflow:auto;background:#171a1f;border:1px solid var(--line2);
+    border-radius:18px;padding:18px}
+  .modal h3{margin:0 0 4px;font-size:15px}
+  .modal p{color:#8a9099;font-size:11.5px;margin:0 0 12px}
+  .modal input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line2);background:#101216;
+    color:#eef0f3;font:14px/1.2 inherit;outline:none}
+  .modal .btn{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid var(--line2);
+    background:#242830;color:#eef0f3;font:600 13px/1 inherit;cursor:pointer}
+  .dev-row{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+  .dev-row span:first-child{color:#8a9099;width:64px;-webkit-flex:none;flex:none}
+  .dev-row b{font:600 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em}
+  .dev-row .cp{margin-left:auto;background:none;border:0;color:#6f757f;font:500 11px/1 inherit;
+    text-decoration:underline;cursor:pointer}
 
-  /* 防盗：禁止选择/拖拽/打印 */
-  img{-webkit-touch-callout:none; -webkit-user-drag:none; user-select:none}
-  @media print{
-    body *{visibility:hidden !important}
-    body::before{content:"本页禁止打印或另存"; visibility:visible; position:fixed; inset:0;
-      display:flex; align-items:center; justify-content:center; font:600 18px/1.6 sans-serif; color:#333}
+  /* ---------- 提示 ---------- */
+  #toast{position:fixed;left:50%;bottom:28px;z-index:500;padding:10px 16px;border-radius:999px;
+    background:#eef0f3;color:#111318;font:600 12px/1 inherit;opacity:0;pointer-events:none;
+    -webkit-transform:translate(-50%,10px);transform:translate(-50%,10px);
+    -webkit-transition:opacity .22s,-webkit-transform .3s var(--spring);transition:opacity .22s,transform .3s var(--spring)}
+  #toast.on{opacity:1;-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
+
+  .foot{margin:26px 0 0;padding:16px 2px 10px;border-top:1px solid var(--line);color:#5c616a;
+    font-size:11px;line-height:1.9}
+  .foot a{color:#767c86;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+
+
+  /* ---------- 顶部联系入口 ---------- */
+  #contact-bar{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;width:100%;
+    margin:0 0 16px;padding:9px 12px 9px 9px;border-radius:16px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.022);cursor:pointer;font:inherit;color:#eef0f3;text-align:left}
+  #contact-bar:active{-webkit-transform:scale(.99);transform:scale(.99)}
+  #contact-bar img{width:38px;height:38px;border-radius:12px;object-fit:cover;margin-right:11px;-webkit-flex:none;flex:none;
+    border:1px solid rgba(255,255,255,.12)}
+  #contact-bar .cb-t{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0}
+  #contact-bar .cb-t b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+  #contact-bar .cb-t span{display:block;font-size:11px;color:#757b85;margin-top:1px}
+  #contact-bar .cb-a{color:#6b717b;font-size:18px;line-height:1;margin-left:8px}
+  .contact-head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-bottom:14px}
+  .contact-head img{width:52px;height:52px;border-radius:15px;object-fit:cover;margin-right:12px;
+    border:1px solid rgba(255,255,255,.14)}
+  .contact-head b{display:block;font-size:14.5px}
+  .contact-head span{display:block;font-size:11px;color:#757b85;margin-top:2px}
+  .ct-row{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.055);font-size:13px}
+  .ct-row .k{width:58px;color:#757b85;-webkit-flex:none;flex:none;font-size:12px;white-space:nowrap}
+  .ct-row .v{-webkit-box-flex:1;-webkit-flex:1;flex:1;word-break:break-all;color:#e4e8ee}
+  .ct-row .cp{background:none;border:0;color:#8a9099;font:500 11.5px/1 inherit;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;padding:4px 2px 4px 8px;-webkit-flex:none;flex:none}
+  .ct-note{font-size:11px;line-height:1.75;color:#757b85;margin:14px 0 0}
+  .ct-note b{color:#a8aeb7;font-weight:600}
+  .ct-warn{font-size:10.5px;line-height:1.7;color:#6b717b;margin:9px 0 0;padding-top:9px;
+    border-top:1px dashed rgba(255,255,255,.09)}
+
+  #contact-bar .disc{position:relative;width:44px;height:44px;margin-right:12px;-webkit-flex:none;flex:none;
+    border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 0 0 4px rgba(255,255,255,.03),0 10px 22px -12px #000;
+    -webkit-animation:spin 20s linear infinite;animation:spin 20s linear infinite}
+  #contact-bar .disc img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+  @-webkit-keyframes spin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  #viewer{position:fixed;left:0;top:0;right:0;bottom:0;z-index:960;display:none;background:rgba(5,6,8,.96);
+    -webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;padding:8px}
+  #viewer.on{display:-webkit-box;display:flex}
+  #viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+  #viewer .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+    background:rgba(0,0,0,.5);color:#fff;font:400 20px/1 sans-serif;cursor:pointer}
+  /* ---------- 全局防盗水印（很淡，不吃点击） ---------- */
+  #wm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:900;pointer-events:none;opacity:.032;
+    background-repeat:repeat}
+  @media (prefers-reduced-motion: reduce){ #wm{opacity:.03} }
+
+  @media (prefers-reduced-motion: reduce){
+    *{-webkit-animation:none!important;animation:none!important;
+      -webkit-transition:none!important;transition:none!important}
   }
-
-  #gate{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px;
-        background:radial-gradient(760px 460px at 50% -10%, rgba(255,255,255,.05), transparent 66%), var(--bg)}
-  .gate-box{width:100%; max-width:340px; text-align:center}
-  .gate-box h1{font-size:21px; margin:14px 0 6px; font-weight:660}
-  input[type=password],input[type=text]{
-    width:100%; padding:13px 14px; border-radius:13px; border:1px solid var(--line-2);
-    background:#17191d; color:var(--text); font-size:16px; outline:none; font-family:inherit;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
-    transition:border-color .3s, box-shadow .3s; -webkit-user-select:text; user-select:text}
-  input:focus{border-color:#4e545e; box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 0 0 4px rgba(255,255,255,.04)}
-  .err{color:#ff9a90; font-size:13px; min-height:20px; margin-top:8px}
-
-  #viewer{position:fixed; inset:0; background:#0d0e11; z-index:200; overflow:auto; display:none}
-  #viewer.on{display:block; animation:fadeUp .25s ease both}
-  #viewer .bar{position:sticky; top:0; display:flex; justify-content:space-between; align-items:center;
-    padding:11px 16px; background:rgba(18,19,22,.92); color:var(--dim); font-size:12.5px; z-index:2;
-    backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-  #viewer .bar button{background:linear-gradient(180deg,#2b2f36,#22252a); border:1px solid var(--face-line);
-    color:#e9ecf1; padding:8px 14px; border-radius:10px; font-size:12.5px}
-  #viewer .stage{position:relative; width:100%; background-repeat:no-repeat; background-size:100% 100%}
-
-  @keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{opacity:1; transform:none}
-  .hero h1{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both}
-  .hero .sub,.hero .chips{animation:fadeUp .7s .09s cubic-bezier(.2,.8,.2,1) both}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
 </style>
 </head>
 <body>
-<div id="prog"></div>
 
+<!-- 密码门 -->
 <div id="gate">
-  <div class="gate-box">
-    <div class="eyebrow">private node</div>
-    <h1>资源下载中心</h1>
-    <p class="muted">输入提取密码进入</p>
-    <input type="password" id="pwd" placeholder="提取密码" autocomplete="off" autocapitalize="off">
-    <button class="btn" id="gate-btn" style="margin-top:12px">进入</button>
-    <div class="err" id="gate-err"></div>
-    <p class="muted" style="font-size:12px;margin-top:14px">忘记密码 · QQ 2143742498</p>
-    <p class="muted" style="font-size:12px;margin-top:8px"><a href="javascript:void(0)" id="dev-open" style="color:var(--dim-2);text-decoration:underline;text-underline-offset:3px">开发者选项</a></p>
+  <div class="gate-card">
+    <div class="gate-mark">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="8" width="20" height="32" rx="4"/><path d="M20 28h8M20 33h5"/></svg>
+    </div>
+    <h1>PS5 远程串流</h1>
+    <p>输入提取密码，跟着走完就能在外面连家里</p>
+    <input id="pwd" class="gate-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="······">
+    <button id="gate-btn" class="gate-btn">进入</button>
+    <div id="gate-err" class="gate-err"></div>
+    <div class="gate-foot"><span id="dev-open">开发者选项</span><span id="gate-help">忘记密码</span></div>
   </div>
 </div>
 
-<div id="app" class="wrap hidden">
+<!-- 主内容 -->
+<div id="app" class="hidden">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="8" width="20" height="32" rx="4"/><path d="M20 28h8M20 33h5"/></svg>
+    <span>PS5 · Remote Play</span>
+    <b id="brand-right">分步教程</b>
+  </div>
 
-  <header class="hero">
-    <div class="eyebrow">ps5 · remote play</div>
-    <h1>让 PS5 在任何地方都能玩</h1>
-    <p class="sub">Tailscale 组网 + PSPlay 串流，先备好清单里的东西，再跟着点 13 步。</p>
-    <div class="chips">
-      <span class="chip d">NAT 1/2/3 可连</span>
-      <span class="chip">约 20 分钟</span>
-      <span class="chip">全免费方案</span>
-    </div>
-    <div class="hero-rule"></div>
-  </header>
+  <div id="contact-bar" role="button" tabindex="0">
+    <span class="disc" id="disc">
+      <img id="contact-avatar" alt="站长头像">
+    </span>
+    <span class="cb-t"><b>有需要、有疑问可以联系我</b><span>点开看联系方式</span></span>
+    <span class="cb-a">›</span>
+  </div>
 
-  <section class="reveal">
-    <div class="sec"><span class="mark">//</span><h2>开始前先备好</h2><span class="line"></span></div>
-    <div class="card">
-      <ul class="prep">
-        <li><span class="n">1</span><span>一台能装 App 的手机或平板（安卓 / iOS 都行）</span></li>
-        <li><span class="n">2</span><span>一个 <span style="font-weight:640">Tailscale 账号</span>：用 GitHub、Google、微软或苹果账号登录，1 分钟</span></li>
-        <li><span class="n">3</span><span>装好 <span style="font-weight:640">PSPlay</span>（安卓约 38 元；iOS 用外区账号买）</span></li>
-        <li><span class="n">4</span><span>PS5 已开机，并在 设置 → 系统 → 远程游玩 里启用远程游玩</span></li>
-        <li><span class="n">5</span><span>家里网络是 NAT 1/2/3（NAT3 也能连，NAT4 不行；PS5 → 设置 → 网络 → 查看连接状态）</span></li>
-        <li><span class="n">6</span><span>一台常开的「基站」：旧手机或电脑，插电不关机</span></li>
-      </ul>
-    </div>
+  <main id="wz"></main>
+
+  <section id="comments" class="hidden">
+    <h4>评论 / 好评</h4>
+    <button class="go" id="cmt-load">展开评论（需要能访问 GitHub）</button>
+    <div id="utterances"></div>
   </section>
 
-  <section class="reveal">
-    <div class="sec"><span class="mark">//</span><h2>后台入口</h2><span class="line"></span></div>
-    <div class="card">
-      <a class="lnk" href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener" style="padding-top:2px">
-        <span><span class="t">Tailscale 后台设备管理（批准网段）</span><span class="u">login.tailscale.com/admin/machines</span></span><span class="a">›</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="sec"><span class="mark">//</span><h2>工具下载</h2><span class="line"></span></div>
-
-    <div class="card">
-      <div class="dl-row">
-        <div class="dl-name">Tailscale</div>
-        <span class="tag d">官方 · 免费</span>
-      </div>
-      <div class="muted" style="margin-top:6px">安卓点下面按钮直接下载，v1.104.7 · 101MB，建议连 WiFi；iOS 需外区 App Store。</div>
-      <div class="link-row">
-        <a class="go" href="https://gh-proxy.com/https://github.com/tailscale/tailscale-android/releases/download/1.104.7-tfb3b9b296-g226f029a3/tailscale-android-universal-1.104.7.apk" target="_blank" rel="noopener">点我下载安卓版 APK</a>
-        <a class="alt" href="https://tailscale.com/download" target="_blank" rel="noopener">官方下载页（备用，国内较慢）</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="dl-row">
-        <div class="dl-name">PSPlay</div>
-        <span class="tag">付费约 38 元</span>
-      </div>
-      <div class="muted" style="margin-top:6px">正版约 38 元，只能在 Google Play 购买（需外网）。装不上的用下面的免费替代。</div>
-      <div class="link-row">
-        <a class="alt" href="https://play.google.com/store/apps/details?id=psplay.grill.com" target="_blank" rel="noopener">Google Play 页面（需外网）</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="dl-row">
-        <div class="dl-name">iOS 港服账号</div>
-        <span class="tag">请勿外传</span>
-      </div>
-      <div class="muted" style="margin-top:6px">只在 App Store 登录，<b>严禁</b>在「设置 → iCloud」登录，否则会锁机。</div>
-      <div class="link-row">
-        <button class="go ghost" onclick="openSub('ios')">输入密码查看获取方式</button>
-      </div>
-      <div id="sub-ios" class="hidden">
-        <p style="margin:12px 0 0">账号与密码请联系客服索取，不要在群里转发。</p>
-        <p class="muted" style="color:#ff8a80">QQ 2143742498</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec"><span class="mark">//</span><h2>教程</h2><span class="line"></span></div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab on" data-tab="friend" role="tab">朋友远程注册</button>
-      <button class="tab" data-tab="remote2" role="tab">远程连接</button>
-      <button class="tab" data-tab="local" role="tab">本地连接</button>
-      <button class="tab" data-tab="notes" role="tab">注意事项</button>
-      <button class="tab" data-tab="contact" role="tab">联系我</button>
-    </div>
-
-    <div class="panel on" id="p-friend">
-      <div class="card">
-        <p style="margin:0 0 6px"><b>朋友远程注册 PS5 教程</b></p>
-        <p class="muted" style="margin-top:0">让朋友连你的 PS5。一个段落一张图，红圈是要点的地方。</p>
-        <div class="step"><div class="st"><span class="sn">01</span><span>打开 Tailscale，点蓝色 <b>Connect to VPN</b></span></div>
-          <img class="shotimg" src="tutor/01.jpg" alt="第1步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">02</span><span>登录页选 <b>Sign in with GitHub</b>（或 Google / 邮箱）</span></div>
-          <img class="shotimg" src="tutor/02.jpg" alt="第2步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">03</span><span>点绿色 <b>Authorize tailscale</b> 授权</span></div>
-          <img class="shotimg" src="tutor/03.jpg" alt="第3步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">04</span><span>授权成功，回到 App</span></div>
-          <img class="shotimg" src="tutor/04.jpg" alt="第4步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">05</span><span>点左上角开关，连上 VPN</span></div>
-          <img class="shotimg" src="tutor/05.jpg" alt="第5步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">06</span><span>右上角齿轮 → <b>Subnet routing</b></span></div>
-          <img class="shotimg" src="tutor/06.jpg" alt="第6步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">07</span><span>当基站的设备点 <b>Add route</b></span></div>
-          <img class="shotimg" src="tutor/07.jpg" alt="第7步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">08</span><span>填 <b>192.168.1.0/24</b>，点 OK</span></div>
-          <img class="shotimg" src="tutor/08.jpg" alt="第8步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">09</span><span>后台批准：<b>Edit route settings</b> → 勾选 → Save</span></div>
-          <img class="shotimg" src="tutor/09.jpg" alt="第9步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">10</span><span>为什么这么做（原理，可跳过）</span></div>
-          <img class="shotimg" src="tutor/10.jpg" alt="第10步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">11</span><span>打开 PSPlay，点 <b>REGISTER PS</b></span></div>
-          <img class="shotimg" src="tutor/11.jpg" alt="第11步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">12</span><span>配对成功（提示 not found 点 YES 手填 IP）</span></div>
-          <img class="shotimg" src="tutor/12.jpg" alt="第12步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">13</span><span>回主界面点第二个 <b>REMOTE CONNECT</b>，填 PS5 的 IP</span></div>
-          <img class="shotimg" src="tutor/13.jpg" alt="第13步" loading="lazy" draggable="false" decoding="async"></div>
-      </div>
-      <div class="card">
-        <p style="margin:0"><b>怎么查自家网段</b></p>
-        <p class="muted">PS5 → 设置 → 网络 → 查看连接状态，记下 IPv4。前三段就是网段：<b>192.168.1.224</b> → <b>192.168.1.0/24</b>。</p>
-      </div>
-    </div>
-
-    <div class="panel" id="p-remote2">
-      <div class="card">
-        <p style="margin:0 0 6px"><b>自己需要远程连接 · 教程前言</b></p>
-        <p class="muted" style="margin:0 0 8px">需要准备的设备与情景环境：</p>
-        <ul class="prep">
-          <li><span class="n">1</span><span>确定自己在 PS5 游戏机旁边，不在游戏机旁边没办法串流，设置需要在 PS5 身边才能完成。</span></li>
-          <li><span class="n">2</span><span>只需多余的<b>一台安卓手机</b>（什么型号都行，能下软件、能开 VPN、能打开浏览器，放在家里）。没有就用电脑；电脑不能长时间开着就不行。绝对不能是 iOS，iOS 只能做接收端，不能做基站。</span></li>
-        </ul>
-        <p class="muted" style="margin:14px 0 8px">注意事项：</p>
-        <p class="muted">1. PlayStation Portal 串流掌机不能串流，掌机不能下软件，用这个的我帮不了你。</p>
-        <p class="muted">2. 海外的不要来找我。要让朋友连游戏机的，走旁边的「朋友远程注册」教程。</p>
-        <p class="muted">3. 只有教程费，全程无额外收费，如果有，那就是盗版或者盗狗。</p>
-        <p class="muted">4. 担心安全：教程是我自己搭建的，全部依靠技术活，官方软件无毒、开源软件，不会泄露密码，所有下载链接皆从官方获取。</p>
-        <p class="muted">5. 只能用 PSPlay 游玩；没有购买的自行去商场或谷歌市场下载正版。iOS 请登录港服 App Store 下载 Tailscale。</p>
-        <p class="muted">6. 串流成功、流量测试也成功，但画面与帧数有问题的不退款——跟组网没关系，跟你的网络或 PSPlay 设置有关。只有设备不允许、下单没看清楚注意事项的特殊情况我才批准。</p>
-        <p class="muted">7. 教程里接入了带识图的智能客服，哪里卡住直接发图片问或打字问，他告诉你点哪里，只答教程内的问题。</p>
-      </div>
-
-      <div class="card">
-        <p style="margin:0 0 10px"><b>远程连接注册 PS5 · 18 步</b></p>
-        <p class="muted" style="margin-top:0">有图的步骤直接配图，没配图的看最下方完整长图。第 1–10 步把一台安卓手机或电脑做成基站，第 11–18 步才是第二台设备远程连。</p>
-        <div class="step"><div class="st"><span class="sn">01</span><span>打开 Tailscale，点下面蓝色 <b>Connect to VPN</b>（用经常在家的设备当基站）</span></div><img class="shotimg" src="tutor/01.jpg" alt="第01步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">02</span><span>登录界面选 GitHub（小猫图标），有哪个用哪个；苹果串流最好选 Apple，后面 iOS 直接登同一个</span></div><img class="shotimg" src="tutor/02.jpg" alt="第02步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">03</span><span>点绿色 <b>Authorize Tailscale</b> 授权</span></div><img class="shotimg" src="tutor/03.jpg" alt="第03步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">04</span><span>授权成功，返回 Tailscale</span></div><img class="shotimg" src="tutor/04.jpg" alt="第04步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">05</span><span>点左上角开关打开 VPN，再点右上角图标进设置</span></div><img class="shotimg" src="tutor/05.jpg" alt="第05步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">06</span><span>设置界面点 <b>Subnet routing</b></span></div><img class="shotimg" src="tutor/06.jpg" alt="第06步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">07</span><span>打开开关，当基站的设备点 <b>Add route</b>（其他设备不用点）</span></div><img class="shotimg" src="tutor/07.jpg" alt="第07步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">08</span><span>输入 PS5 的 IPv4 前三段 + <b>.0/24</b>，例如 <b>192.168.1.0/24</b>（PS5 → 设置 → 网络 → 查看连接状态）</span></div><img class="shotimg" src="tutor/08.jpg" alt="第08步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">09</span><span>进后台 <b>login.tailscale.com/admin/machines</b> 批准网段：设备右侧三点 → <b>Edit route settings</b> → 勾选 → Save</span></div><img class="shotimg" src="tutor/09.jpg" alt="第09步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">10</span><span>基站完成：手机设置 → 应用管理 → Tailscale → 电池 → <b>无限制</b>，避免后台被杀</span></div><img class="shotimg" src="tutor/10.jpg" alt="第10步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">11</span><span>另一台设备下载 Tailscale（iOS 需外区，可找我借账号，不免费但也不贵），登录同一个账号</span></div></div>
-        <div class="step"><div class="st"><span class="sn">12</span><span>登录界面同样选 GitHub 或 Apple</span></div></div>
-        <div class="step"><div class="st"><span class="sn">13</span><span>登录好后设备列表里安卓基站有<b>小绿点</b>＝正在运行，点右上角</span></div><img class="shotimg" src="remote/step13.jpg" alt="第13步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">14</span><span>点 <b>Subnet</b></span></div><img class="shotimg" src="remote/step14.jpg" alt="第14步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">15</span><span>打开 <b>Use</b>，<b>不要再点 Add route</b>（另一台手机只接收信号）</span></div><img class="shotimg" src="remote/step15.jpg" alt="第15步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">16</span><span>两台手机都开着 VPN，打开 PSPlay（只能用 PSPlay；第一次注册游戏机需在同一 WiFi）</span></div><img class="shotimg" src="remote/step16.jpg" alt="第16步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">17</span><span>点第二个 <b>REMOTE CONNECT</b>（远程游玩），选手动，填 PS5 的 IPv4（不是基站的 /24 地址）</span></div><img class="shotimg" src="remote/step17.jpg" alt="第17步" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">18</span><span>点 OK，用流量测试，能连上就代表远程连接成功</span></div></div>
-      </div>
-
-      <div class="card">
-        <p style="margin:0 0 8px"><b>为什么这么做（原理，可跳过）</b></p>
-        <p class="muted">索尼官方串流软件要求两台设备第一次连接必须在同一个 WiFi 下，人在外地就做不到。Tailscale 在你家网络和外面设备之间拉一条「隐形网线」，能装软件的那台设备当「通讯兵（基站）」，把你家网段的大门打开。完全不花钱、不用公网 IP，基站不掉线就能拉出 1080p 60 帧。</p>
-      </div>
-
-      <div class="card">
-        <div class="tut" onclick="openViewer('remote/01.jpg',225,8151,'自己串流教程 · 完整图文长图')">
-          <span>查看完整图文长图（带每步截图，推荐先看这个）</span><span class="chev">›</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-local">
-      <div class="card">
-        <p class="muted" style="margin-top:0">同一 WiFi 下用 PSPlay 直连，不用 Tailscale。这段是准备知识和本地注册流程。</p>
-        <div class="tut" onclick="openViewer('local/01.jpg',1280,9680,'前言 · 工具与 NAT 类型')">
-          <span>前言：要用的两个工具、NAT 类型怎么查（点开看）</span><span class="chev">›</span>
-        </div>
-        <div class="step"><div class="st"><span class="sn">01</span><span>打开 PSPlay，点中间那个选项</span></div>
-          <img class="shotimg" src="local/02.jpg" alt="本地1" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">02</span><span>注册界面选你的主机（PS4 / PS5）</span></div>
-          <img class="shotimg" src="local/03.jpg" alt="本地2" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">03</span><span>去 PS5 取 8 位配对码填进去</span></div>
-          <img class="shotimg" src="local/04.jpg" alt="本地3" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">04</span><span>同一网络下配对成功</span></div>
-          <img class="shotimg" src="local/05.jpg" alt="本地4" loading="lazy" draggable="false" decoding="async"></div>
-        <div class="step"><div class="st"><span class="sn">05</span><span>开始游玩</span></div>
-          <img class="shotimg" src="local/06.jpg" alt="本地5" loading="lazy" draggable="false" decoding="async"></div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-notes">
-      <div class="card">
-        <div class="tut" onclick="openViewer('ps3.png',1280,7251,'注意事项与常见报错')">
-          <span>完整注意事项长图</span><span class="chev">›</span>
-        </div>
-      </div>
-      <div class="card">
-        <p style="margin:0 0 8px"><b>最容易踩的 6 个坑</b></p>
-        <p class="muted">1. 网段要填自己家的，不是照抄 192.168.1.0/24。</p>
-        <p class="muted">2. 后台没批准网段＝没生效，必须 Edit route settings 勾选保存。</p>
-        <p class="muted">3. 8 位配对码只有几分钟有效，过期回 PS5 重新点「链接设备」。</p>
-        <p class="muted">4. Tailscale 和 UU、迅游等加速器会打架，连不上先全关掉。</p>
-        <p class="muted">5. 接收端别开热点，直接连 WiFi 或流量，套娃网络延迟爆炸。</p>
-        <p class="muted">6. NAT4（对称型）基本连不上，换网络或用电脑做基站。</p>
-      </div>
-    </div>
-
-    <div class="panel" id="p-contact">
-      <div class="card contact-hero">
-        <div class="contact-avatar"><img src="assets/contact-avatar.jpg" alt="站长头像" loading="lazy"></div>
-        <div class="contact-meta">
-          <b>站长 · Xyykx43</b>
-          <p>卡住了、密码失效、想买账号，直接找我，看到就回。</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="contact-row" style="margin-top:0">
-          <a class="go" href="mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" target="_blank" rel="noopener">加 QQ 找我</a>
-          <button class="go ghost" id="copy-qq" onclick="copyQQ()">复制 QQ 号</button>
-        </div>
-        <div class="qr-row">
-          <img class="qr-img" src="assets/qq-qr.png" alt="扫码加 QQ" loading="lazy">
-          <div>
-            <p class="qnum" style="margin:0">QQ · 2143742498</p>
-            <p class="muted" style="margin:6px 0 0;font-size:12px">跳转失败就扫这个码，或复制号码去 QQ 里搜。微信里打开可能被拦，用手机浏览器打开本页。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="sec"><span class="mark">//</span><h2>常见问题</h2><span class="line"></span></div>
-    <div class="card">
-      <details><summary>一定要买 PSPlay 吗？官方 App 不行？</summary><p>官方 PS Remote Play 免费，但首次连接强制要求两台设备在同一 WiFi；人不在家就做不到，所以异地基本都用 PSPlay。本地同 WiFi 玩，官方 App 够用。</p></details>
-      <details><summary>怎么查我的 NAT 类型？</summary><p>PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。1/2/3 都能连，4 基本连不上。查到 4 就别买软件了，先找运营商开公网 IP。</p></details>
-      <details><summary>为什么填完网段没有任何反应？</summary><p>Tailscale 要两步：App 里 Add route 只是声明，还必须去后台批准 —— 设备右边三点 → Edit route settings → 勾选 → Save。</p></details>
-      <details><summary>基站用什么设备最好？</summary><p>首选家里一直开着的电脑（Win/Mac）。只能用安卓手机的话，必须插电、不息屏、关掉电池限制，且不能带出门。它一断，你在外面就连不上。</p></details>
-      <details><summary>配对码老是报错？</summary><p>PS5 屏幕上那 8 位数只有几分钟有效期，拿到立刻填进 PSPlay；超时回 PS5 重新点「链接设备」。</p></details>
-      <details><summary>一直卡在「正在连接」？</summary><p>把 PSPlay 彻底「清除数据」（不是只清缓存），回 PS5 重新拿注册码走一遍。另外确认 Tailscale 和加速器没同时开着。</p></details>
-      <details><summary>能和朋友一起玩吗？</summary><p>可以。你在家用手柄登主号在电视上玩；朋友串流登副号。前提是 PS5 把主号设为「常用主机」，否则朋友那个号跑不了你买的游戏。</p></details>
-      <details><summary>画质怎么设置最稳？</summary><p>1080p、60 帧、码率手动 15000–20000，HDR 和超分辨率先关掉。设备烫就加散热，过热会掉帧。</p></details>
-      <details><summary>会不会有风险 / 会不会封号？</summary><p>串流只是登录自己的账号看自己的主机，正常使用不涉及封号。共享账号借玩违反平台条款，风险自负，不建议。</p></details>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="sec"><span class="mark">//</span><h2>验收与售后</h2><span class="line"></span></div>
-    <div class="card">
-      <p style="margin:0 0 10px"><b>三步自检，都对上就点确认收货</b></p>
-      <ul class="prep">
-        <li><span class="n">1</span><span>能用密码进入下载中心</span></li>
-        <li><span class="n">2</span><span>能找到并装上要用的软件</span></li>
-        <li><span class="n">3</span><span>按教程走完，能在外面连上 PS5</span></li>
-      </ul>
-      <p class="muted" style="margin:12px 0 0">三条都对上，就点「确认收货」；缺任何一条，立刻找我，做不出来全额退。</p>
-    </div>
-    <div class="card">
-      <p style="margin:0 0 8px"><b>售后范围</b></p>
-      <p class="muted">确认收货后 7 天内免费答疑，掉线免费重连一次。</p>
-      <p class="muted">不包含：路由器本身故障、PS5 系统更新导致的接口变动、NAT4 网络环境（下单前我会先帮你查）。</p>
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="sec"><span class="mark">//</span><h2>评论区</h2><span class="line"></span></div>
-    <div class="card">
-      <p class="muted" style="margin-top:0">评论由 GitHub 提供，第一次发言授权一次即可。</p>
-      <div id="utterances"></div>
-    </div>
-  </section>
-
-  <footer class="muted" style="margin:30px 0 0; font-size:12px; line-height:1.85; color:var(--dim-2)">
+  <div class="foot hidden" id="foot">
     本页为个人整理，仅供学习交流，严禁二次售卖或公开传播。<br>
-    软件与账号均来自第三方，风险自担。虚拟商品一经发出概不退换。
-    <div style="margin-top:14px; font:600 10px/1 ui-monospace,monospace; color:#4a4e56; letter-spacing:.26em">XYYKX43 · PS5 REMOTE PLAY</div>
-  </footer>
-</div>
-
-<div id="sub-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);z-index:150;align-items:center;justify-content:center;padding:24px">
-  <div class="card" style="width:100%;max-width:340px;margin:0">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <b id="sub-title">请输入解锁密码</b>
-      <span style="cursor:pointer;color:var(--dim-2);font-size:22px" onclick="closeSub()">×</span>
-    </div>
-    <input type="password" id="sub-pwd" placeholder="请联系客服获取">
-    <button class="btn" style="margin-top:12px" onclick="verifySub()">确认解锁</button>
-    <div class="err" id="sub-err"></div>
-    <p class="muted" style="font-size:12px;margin-top:10px">购买密码请联系 QQ 2143742498</p>
+    客服问题范围：PS5 串流、Tailscale、PXPlay；退款与购买请联系 QQ 2143742498。
   </div>
 </div>
 
-<div id="viewer">
-  <div class="bar"><span id="viewer-cap"></span><button onclick="closeViewer()">关闭</button></div>
-  <div class="stage" id="viewer-stage"></div>
-</div>
-
-<button id="cs-fab" onclick="openCSGate()" style="display:none">💬 专属客服</button>
-<div id="cs-panel" onclick="if(event.target===this)closeCS()">
-  <div class="cs-box">
-    <div class="cs-head"><b>专属客服</b><span onclick="closeCS()">×</span></div>
+<!-- 客服 -->
+<button id="cs-fab" class="hidden">
+  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H21l-8 7v-7H13a4 4 0 0 1-4-4z"/></svg>
+  卡住了
+</button>
+<div id="cs">
+  <div class="cs-sheet">
+    <div class="cs-top">
+      <h3>专属客服</h3>
+      <button class="x" id="cs-close">×</button>
+    </div>
     <div class="cs-msgs" id="cs-msgs"></div>
-    <div class="cs-warn">只答教程内的问题；要提取密码请加 QQ 2143742498 找站长，价格找站长谈。</div>
-    <div class="cs-foot">
-      <label for="cs-file" class="cs-img">图片</label>
+    <div class="cs-input">
+      <button class="pic" id="cs-file-btn">图</button>
       <input type="file" id="cs-file" accept="image/*" hidden>
-      <input type="text" id="cs-input" placeholder="卡在哪一步？">
-      <button class="btn send" onclick="sendCS()">发送</button>
+      <input id="cs-text" placeholder="卡在哪一步？可以直接发截图">
+      <button id="cs-send">发送</button>
     </div>
   </div>
 </div>
 
-<div id="cs-lock" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);z-index:165;align-items:center;justify-content:center;padding:24px">
-  <div class="card" style="width:100%;max-width:340px;margin:0">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <b>专属客服</b><span style="cursor:pointer;color:var(--dim-2);font-size:24px;line-height:1" onclick="closeCsLock()">×</span>
-    </div>
-    <p class="muted" style="margin:0 0 10px">输入客服密码（在「开发者选项」里查）</p>
-    <input type="password" id="cs-lock-pwd" placeholder="客服密码" autocomplete="off">
-    <button class="btn" style="margin-top:12px" onclick="verifyCsLock()">进入客服</button>
-    <div class="err" id="cs-lock-err"></div>
-  </div>
-</div>
-
-<div id="dev-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);z-index:170;align-items:center;justify-content:center;padding:18px">
-  <div class="card" style="width:100%;max-width:340px;margin:0;max-height:88vh;overflow-y:auto;padding-top:0">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#23262b,#1f2226);padding:12px 0 10px">
-      <b>开发者选项</b><span style="cursor:pointer;color:var(--dim-2);font-size:24px;line-height:1" onclick="closeDev()">×</span>
-    </div>
+<!-- 开发者面板 -->
+<div class="modal" id="dev-modal">
+  <div class="box">
     <div id="dev-ask">
-      <p class="muted" style="margin:0 0 10px">输入开发者密码</p>
-      <input type="password" id="dev-pwd" placeholder="开发者密码" autocomplete="off">
-      <button class="btn" style="margin-top:12px" onclick="verifyDev()">打开</button>
-      <div class="err" id="dev-err"></div>
+      <h3>开发者选项</h3>
+      <p>只看密码用，别外传</p>
+      <input id="dev-pwd" type="password" inputmode="numeric" placeholder="开发者密码">
+      <div id="dev-err" class="gate-err"></div>
+      <button class="btn" id="dev-ok">进入</button>
     </div>
     <div id="dev-show" class="hidden">
-      <p class="muted" id="dev-period" style="margin:0 0 8px;font-size:12px"></p>
-      <p class="muted" style="margin:0">主页密码（默认周期）</p>
-      <div class="dev-pwd" id="dev-cur" style="font-size:26px">------</div>
-      <p class="muted" id="dev-until" style="margin:0 0 10px;font-size:12px"></p>
-      <p class="muted" style="margin:0 0 5px">按时长卖（给客户对应时长）</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-bottom:10px">
-        <div class="dev-next" style="font-size:14px">1h <span id="dev-t60">------</span> <a href="javascript:void(0)" style="font-size:11px;color:var(--dim-2)" onclick="copyPwd('dev-t60')">复制</a></div>
-        <div class="dev-next" style="font-size:14px">2h <span id="dev-t120">------</span> <a href="javascript:void(0)" style="font-size:11px;color:var(--dim-2)" onclick="copyPwd('dev-t120')">复制</a></div>
-        <div class="dev-next" style="font-size:14px">8h <span id="dev-t480">------</span> <a href="javascript:void(0)" style="font-size:11px;color:var(--dim-2)" onclick="copyPwd('dev-t480')">复制</a></div>
-        <div class="dev-next" style="font-size:14px">24h <span id="dev-t1440">------</span> <a href="javascript:void(0)" style="font-size:11px;color:var(--dim-2)" onclick="copyPwd('dev-t1440')">复制</a></div>
-      </div>
-      <p class="muted" style="margin:0">客服密码</p>
-      <div class="dev-next" id="dev-cs" style="font-size:18px">------</div>
-      <p class="muted" style="margin:8px 0 0;font-size:12px">下一个周期主页密码</p>
-      <div class="dev-next" id="dev-next" style="font-size:18px">------</div>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn" onclick="copyPwd('dev-cur')">复制主页密码</button>
-        <button class="btn ghost" onclick="copyPwd('dev-cs')">复制客服密码</button>
-      </div>
-      <div style="margin-top:12px;text-align:center">
-        <img src="assets/site-qr.png" alt="站点二维码" style="width:104px;height:104px;border-radius:10px;background:#fff;padding:5px">
-        <p class="muted" style="font-size:11px;margin:4px 0 0">扫码打开本站</p>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:8px">
-        <button class="btn ghost" onclick="copySite()">复制站点链接</button>
-        <button class="btn ghost" onclick="copyAd()">复制宣传文案</button>
-      </div>
+      <h3>当前密码</h3>
+      <p id="dev-period"></p>
+      <div class="dev-row"><span>页面</span><b id="dev-cur">------</b><button class="cp" id="dev-cur-cp">复制</button></div>
+      <div class="dev-row"><span>客服</span><b id="dev-cs">------</b><button class="cp" id="dev-cs-cp">复制</button></div>
+      <div class="dev-row"><span>1 小时</span><b id="dev-t60">------</b><button class="cp" id="dev-t60-cp">复制</button></div>
+      <div class="dev-row"><span>2 小时</span><b id="dev-t120">------</b><button class="cp" id="dev-t120-cp">复制</button></div>
+      <div class="dev-row"><span>8 小时</span><b id="dev-t480">------</b><button class="cp" id="dev-t480-cp">复制</button></div>
+      <div class="dev-row"><span>24 小时</span><b id="dev-t1440">------</b><button class="cp" id="dev-t1440-cp">复制</button></div>
+      <p id="dev-until" style="margin-top:12px"></p>
+      <button class="btn" id="dev-close">关闭</button>
     </div>
   </div>
 </div>
+
+<div class="modal" id="contact-modal">
+  <div class="box">
+    <div class="contact-head">
+      <img id="contact-avatar-2" alt="站长头像">
+      <div><b>站长 · 面包糊了怎么办</b><span>PS5 串流 · 独家保姆级教程</span></div>
+    </div>
+    <div id="ct-list"></div>
+    <p class="ct-note"><b>声明：</b>我是独家第一个做出来这种保姆级教程的人，包括教程与排查，都是研究过大量时间与日志的，帮助了很多人。除了教程费以外，全部免费，内置 24h 机器客服，点右下角「卡住了」触发，有需要可以联系我。</p>
+    <p class="ct-warn">本教程为原创付费内容，仅限购买者本人使用，禁止转卖、搬运、拆分传播，违者必究。</p>
+    <button class="btn" id="contact-close" style="margin-top:14px">关闭</button>
+  </div>
+</div>
+
+<div class="modal" id="cs-lock">
+  <div class="box">
+    <h3>输入客服密码</h3>
+    <p>客服密码找站长要（QQ 2143742498），本次会话输一次就好</p>
+    <input id="cs-lock-pwd" type="password" inputmode="numeric" placeholder="客服密码" autocomplete="off" maxlength="8">
+    <div id="cs-lock-err" class="gate-err"></div>
+    <button class="btn" id="cs-lock-ok">打开客服</button>
+    <button class="btn" id="cs-lock-cancel" style="margin-top:8px;background:none">取消</button>
+  </div>
+</div>
+
+<div id="viewer"><img id="viewer-img" alt=""><button class="x" id="viewer-x">×</button></div>
+
+<div id="toast"></div>
 
 <script src="config.js"></script>
 <script>
-(function () {
+/* ==========================================================
+   密码门 / 开发者面板 / 客服 / 评论  （ES5，兼容老 WebView）
+   ========================================================== */
+var SITE = (function () {
   var CFG = window.SITE_CONFIG || {};
+  var SALT = "ps5-remote-xyykx43-v2";
+  var DEV = "520439";
+  var TIERS = [60, 120, 480, 1440];
 
-  async function sha256(s) {
-    var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
-    return Array.from(new Uint8Array(b)).map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
+  /* --- SHA-256（纯 JS，file:// 或老浏览器没有 crypto.subtle 时用） --- */
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function sha256(str) {
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = [], i, j;
+    for (i = 0; i < str.length; i++) bytes.push(str.charCodeAt(i) & 0xff);
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0);
+    bytes.push((bitLen >>> 24) & 255, (bitLen >>> 16) & 255, (bitLen >>> 8) & 255, bitLen & 255);
+
+    for (i = 0; i < bytes.length; i += 64) {
+      var w = [];
+      for (j = 0; j < 16; j++) {
+        w[j] = (bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3];
+      }
+      for (j = 16; j < 64; j++) {
+        var s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+        var s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (j = 0; j < 64; j++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + ch + K[j] + w[j]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = "";
+    for (i = 0; i < 8; i++) hex += ("00000000" + (H[i] >>> 0).toString(16)).slice(-8);
+    return hex;
   }
 
-  var PAGE_SALT = "ps5-remote-xyykx43-v2";
-  var DEV_PASSWORD = "520439";
-  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
-
-  function periodMinutes() {
+  function period() {
     var m = parseInt(CFG.PASSWORD_PERIOD_MINUTES, 10);
     return (m && m >= 5) ? m : 60;
   }
-  // 可按时长生成的密码：1h / 2h / 8h / 24h 四套并存
-  var PWD_TIERS = [60, 120, 480, 1440];
-  async function tierPassword(d, kind, minutes) {
+  function tier(d, kind, minutes) {
     d = d || new Date();
     var bucket = Math.floor(d.getTime() / (minutes * 60000));
-    var key = PAGE_SALT + (kind === "cs" ? "|cs" : "") + "|" + minutes + "|" + bucket;
-    var h = await sha256(key);
-    return String(parseInt(h.slice(0, 8), 16) % 900000 + 100000);
+    var key = SALT + (kind === "cs" ? "|cs" : "") + "|" + minutes + "|" + bucket;
+    return String(parseInt(sha256(key).slice(0, 8), 16) % 900000 + 100000);
   }
-  async function hourlyPassword(d, kind) {
-    return tierPassword(d, kind, periodMinutes());
-  }
+  function pwdNow(kind) { return tier(new Date(), kind, period()); }
 
-  async function unlock() {
-    var btn = document.getElementById("gate-btn");
-    var err = document.getElementById("gate-err");
-    var pwd = document.getElementById("pwd").value.trim();
-    if (!pwd) { err.textContent = "请输入密码"; return; }
-    btn.disabled = true; err.textContent = "验证中…";
-    try {
-      var now = new Date();
-      var mins = [periodMinutes()].concat(PWD_TIERS);
-      var ok = false, hitMin = 0;
-      for (var j = 0; j < mins.length && !ok; j++) {
-        var step = mins[j] * 60000;
-        for (var i = -1; i <= 1 && !ok; i++) {
-          if ((await tierPassword(new Date(now.getTime() + i * step), undefined, mins[j])) === pwd) { ok = true; hitMin = mins[j]; }
-        }
-      }
-      if (ok) {
-        sessionStorage.setItem("ps5-ok", "1");
-        sessionStorage.setItem("ps5-exp", String(Date.now() + hitMin * 60000));
-        enter();
-      } else {
-        err.textContent = "密码错误，密码每小时整点自动更换";
-        document.getElementById("pwd").value = "";
-      }
-    } catch (e) { err.textContent = "验证失败：" + e.message; }
-    btn.disabled = false;
+  /* --- 小工具 --- */
+  function $(id) { return document.getElementById(id); }
+  function toast(t) {
+    var el = $("toast");
+    el.textContent = t; el.className = "on";
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.className = ""; }, 1700);
   }
-
-  function enter() {
-    document.getElementById("gate").style.display = "none";
-    document.getElementById("app").classList.remove("hidden");
-    document.getElementById("cs-fab").style.display = "flex";
-    revealAll();
-    loadComments();
-    progress();
-  }
-
-  document.getElementById("gate-btn").onclick = unlock;
-  document.getElementById("pwd").addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
-  document.getElementById("dev-open").onclick = openDev;
-
-  /* ---------- 开发者选项：查看当前小时密码 ---------- */
-  function openDev() {
-    document.getElementById("dev-ask").classList.remove("hidden");
-    document.getElementById("dev-show").classList.add("hidden");
-    document.getElementById("dev-pwd").value = "";
-    document.getElementById("dev-err").textContent = "";
-    document.getElementById("dev-modal").style.display = "flex";
-    document.getElementById("dev-pwd").focus();
-  }
-  window.closeDev = function () { document.getElementById("dev-modal").style.display = "none"; };
-  window.verifyDev = async function () {
-    var v = document.getElementById("dev-pwd").value.trim();
-    var err = document.getElementById("dev-err");
-    if (v !== DEV_PASSWORD) { err.textContent = "开发者密码错误"; return; }
-    err.textContent = "";
-    document.getElementById("dev-ask").classList.add("hidden");
-    document.getElementById("dev-show").classList.remove("hidden");
-    await refreshDev();
-  };
-  async function refreshDev() {
-    var now = new Date();
-    var period = periodMinutes() * 60000;
-    document.getElementById("dev-period").textContent = "默认周期：" + periodMinutes() + " 分钟（改 config.js 的 PASSWORD_PERIOD_MINUTES）";
-    document.getElementById("dev-cur").textContent = await hourlyPassword(now);
-    document.getElementById("dev-cs").textContent = await hourlyPassword(now, "cs");
-    var labels = {60: "1 小时", 120: "2 小时", 480: "8 小时", 1440: "24 小时"};
-    for (var k in labels) {
-      document.getElementById("dev-t" + k).textContent = await tierPassword(now, undefined, parseInt(k, 10));
-    }
-    document.getElementById("dev-next").textContent = await hourlyPassword(new Date(now.getTime() + period));
-    var ms = period - (now.getTime() % period);
-    document.getElementById("dev-until").textContent = "距更换还有 " + Math.max(1, Math.ceil(ms / 60000)) + " 分钟";
-  }
-  setInterval(function () {
-    var m = document.getElementById("dev-modal");
-    var s = document.getElementById("dev-show");
-    if (m && m.style.display === "flex" && s && !s.classList.contains("hidden")) refreshDev();
-  }, 30000);
-  function copyText(t) {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t);
-    else {
+  function copy(t, msg) {
+    var ok = function () { toast(msg || "已复制"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(ok, function () { fb(); ok(); });
+    } else { fb(); ok(); }
+    function fb() {
       var ta = document.createElement("textarea");
-      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      ta.value = t; ta.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
     }
   }
-  window.copySite = function () {
-    copyText("https://xyykx43.github.io/PS5-/");
-  };
-  window.copyAd = function () {
-    copyText("PS5 远程串流教程：人在外地也能用手机玩家里的 PS5，18 步图文教程 + AI 客服随叫随到，不用公网 IP、不用加速器。官网 https://xyykx43.github.io/PS5-/");
-  };
-  window.copyPwd = function (id) {
-    id = id || "dev-cur";
-    var p = document.getElementById(id).textContent.trim();
-    var btn = window.event && window.event.target;
-    var label = btn && btn.tagName === "A" ? "复制" : (id === "dev-cs" ? "复制客服密码" : "复制主页密码");
-    function done() { if (btn) { btn.textContent = "已复制 ✓"; setTimeout(function () { btn.textContent = label; }, 1600); } }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p).then(done, function () {});
-  };
 
-  /* ---------- 专属客服 ---------- */
-  var TUTORIAL_DOC = [
-    "【教程全文 · 回答以这里为准，教程没写的不要编】",
-    "",
-    "一、朋友远程注册 PS5 教程（让朋友连你的 PS5）",
-    "1 打开 Tailscale，点蓝色 Connect to VPN（用经常在家的设备当基站）",
-    "2 登录页选 Sign in with GitHub（或 Google / 邮箱）",
-    "3 点绿色 Authorize tailscale 授权",
-    "4 授权成功，回到 App",
-    "5 左上角开关连上 VPN",
-    "6 右上角齿轮 → Subnet routing",
-    "7 当基站的设备点 Add route",
-    "8 填 192.168.1.0/24 点 OK（PS5 → 设置 → 网络 → 查看连接状态，IPv4 前三段 + .0/24）",
-    "9 后台批准：login.tailscale.com/admin/machines → 设备右侧三点 → Edit route settings → 勾选 → Save",
-    "10 原理可跳过",
-    "11 打开 PSPlay 点 REGISTER PS",
-    "12 配对成功（提示 not found 点 YES 手填 IP）",
-    "13 回主界面点第二个 REMOTE CONNECT，填 PS5 的 IP",
-    "",
-    "二、远程连接教程（自己连自己，18 步）",
-    "前提：人在 PS5 旁边；多余一台安卓手机/电脑放家里当基站，不能是 iOS；Portal 掌机不行；海外不接。",
-    "1 打开 Tailscale 点蓝色 Connect to VPN",
-    "2 登录选 GitHub（苹果串流最好选 Apple）",
-    "3 点绿色 Authorize Tailscale 授权",
-    "4 授权成功回 App",
-    "5 左上角开关开 VPN",
-    "6 设置里点 Subnet routing",
-    "7 打开开关，基站设备点 Add route（其他设备不用点）",
-    "8 输入 PS5 的 IPv4 前三段 + .0/24，如 192.168.1.0/24",
-    "9 后台 login.tailscale.com/admin/machines 批准：三点 → Edit route settings → 勾选 → Save",
-    "10 基站完成：手机设置→应用管理→Tailscale→电池→无限制",
-    "11 另一台设备下载 Tailscale，登录同一账号",
-    "12 登录界面同样选 GitHub/Apple",
-    "13 设备列表里安卓基站有小绿点就是运行中，点右上角",
-    "14 点 Subnet",
-    "15 打开 Use，不要再点 Add route（第二台只接收）",
-    "16 两台手机都开 VPN，打开 PSPlay（只能用 PSPlay；第一次注册游戏机需同一 WiFi）",
-    "17 点第二个 REMOTE CONNECT，选手动，填 PS5 的 IPv4（不是基站的 /24）",
-    "18 点 OK，用流量测试，能连即成功",
-    "原理：索尼官方要求两台设备第一次连接在同一 WiFi，异地做不到；Tailscale 在你家网络和外面设备间拉隐形网线，基站把你家网段大门打开，不花钱、不用公网 IP。",
-    "",
-    "三、本地连接（同一 WiFi 直连）",
-    "打开 PSPlay 点中间选项 → 注册界面选主机（PS4/PS5）→ 去 PS5 取 8 位配对码填入 → 同一网络配对成功 → 开始玩。",
-    "",
-    "四、注意事项",
-    "1 网段填自己家的，不要照抄 192.168.1.0/24",
-    "2 后台没批准网段＝没生效",
-    "3 8 位配对码只有几分钟有效",
-    "4 Tailscale 和 UU、迅游等加速器会打架，连不上先全关",
-    "5 接收端别开热点",
-    "6 NAT4 基本连不上，换网络或用电脑做基站",
-    "7 Portal 掌机不能串流；iOS 只能接收端不能当基站；海外不接",
-    "8 只有教程费，全程无额外收费（有就是盗版）；官方开源软件无毒不泄露密码",
-    "9 退款：串流成功但画质帧数问题不退（跟网络或 PSPlay 设置有关）；只限设备不允许或没看注意事项",
-    "",
-    "五、常见问题",
-    "一定要 PSPlay：官方 PS Remote Play 免费但首次连接强制同一 WiFi，异地做不到，所以用 PSPlay。",
-    "查 NAT：PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型，1/2/3 都能连，4 连不上。",
-    "填完网段没反应：Tailscale 两步，App 里 Add route 只是声明，还要后台批准。",
-    "基站设备：首选一直开着的电脑（Win/Mac）；安卓必须插电、不息屏、关电池限制、不能带出门。",
-    "配对码报错：8 位码几分钟有效，过期回 PS5 重新点链接设备。",
-    "卡在正在连接：PSPlay 清除数据（不是清缓存），回 PS5 重新拿注册码；确认加速器没同时开。",
-    "和朋友一起玩：你在家登主号玩，朋友串流登副号，PS5 要把主号设成常用主机。",
-    "画质：1080p 60 帧，码率手动 15000–20000，HDR 和超分辨率先关掉，设备烫就加散热。",
-    "封号风险：串流是登录自己账号看自己主机，正常使用不涉及封号；共享账号借玩违反平台条款风险自负。",
-    "",
-    "六、验收：能用密码进下载中心 → 能找到装上软件 → 按教程走完能在外连上 PS5。确认收货后 7 天内免费答疑，掉线免费重连一次。"
+  /* --- 密码门 --- */
+  function unlock() {
+    var pwd = $("pwd").value.replace(/\s/g, "");
+    var err = $("gate-err"), btn = $("gate-btn");
+    if (!pwd) { err.textContent = "请输入密码"; return; }
+    btn.disabled = true; err.textContent = "验证中…";
+    var now = new Date(), mins = [period()].concat(TIERS), ok = false, hit = 0;
+    for (var j = 0; j < mins.length && !ok; j++) {
+      for (var i = -1; i <= 1 && !ok; i++) {
+        if (tier(new Date(now.getTime() + i * mins[j] * 60000), "", mins[j]) === pwd) { ok = true; hit = mins[j]; }
+      }
+    }
+    if (ok) {
+      try {
+        sessionStorage.setItem("ps5-ok", "1");
+        sessionStorage.setItem("ps5-exp", String(Date.now() + hit * 60000));
+      } catch (e) {}
+      enter();
+    } else {
+      err.textContent = "密码不对，密码按周期自动更换，找站长要";
+      $("pwd").value = "";
+      btn.disabled = false;
+    }
+  }
+
+  function enter() {
+    $("gate").style.display = "none";
+    $("app").className = "";
+    if (window.WZ && WZ.start) WZ.start(window.FLOW, { mount: "wz" });
+  }
+
+  /* --- 头像 / 联系方式 / 声明 / 水印 --- */
+  var AVATAR = "data:image/jpeg;base64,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";
+  var CONTACTS = [
+    ["QQ", "2143742498", "QQ 号"],
+    ["微信", "ea7-4398", "微信号"],
+    ["邮箱", "2143742498@qq.com", "邮箱"],
+    ["闲鱼", "面包糊了怎么办", "闲鱼名字"],
+    ["B站", "转生成为蕾姆袜子", "B站名字"]
+  ];
+  function initContact() {
+    $("contact-avatar").src = AVATAR;
+    $("contact-avatar-2").src = AVATAR;
+    var h = "";
+    for (var i = 0; i < CONTACTS.length; i++) {
+      var c = CONTACTS[i];
+      h += '<div class="ct-row"><span class="k">' + esc(c[2]) + '</span><span class="v">' + esc(c[1]) +
+        '</span><button class="cp" data-cp="' + esc(c[1]) + '">复制</button></div>';
+    }
+    $("ct-list").innerHTML = h;
+    $("contact-bar").onclick = function () { $("contact-modal").className = "modal on"; };
+    $("contact-close").onclick = function () { $("contact-modal").className = "modal"; };
+    $("viewer").onclick = function () { $("viewer").className = ""; };
+    $("contact-modal").onclick = function (e) { if (e.target === $("contact-modal")) $("contact-modal").className = "modal"; };
+    var lis = $("ct-list").querySelectorAll("[data-cp]");
+    for (var j = 0; j < lis.length; j++) {
+      (function (b) {
+        b.onclick = function () { copy(b.getAttribute("data-cp"), "已复制"); };
+      })(lis[j]);
+    }
+  }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function initWatermark() {
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='170'>" +
+      "<g transform='rotate(-24 150 85)' fill='white' font-family='sans-serif' font-size='10'>" +
+      "<text x='-20' y='58'>原创付费教程 · 禁止转卖搬运</text>" +
+      "<text x='-20' y='80'>仅限购买者本人使用 · QQ 2143742498</text>" +
+      "<text x='-20' y='102'>独家保姆级教程 · 盗版必究</text>" +
+      "</g></svg>";
+    var el = document.createElement("div");
+    el.id = "wm";
+    el.style.backgroundImage = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
+    document.body.appendChild(el);
+  }
+
+  /* --- 客服密码 --- */
+  var CS_PENDING_CTX = "";
+  function openCSLock(ctx) {
+    CS_PENDING_CTX = ctx || "";
+    var ok = false;
+    try { ok = sessionStorage.getItem("cs-ok") === "1"; } catch (e) {}
+    if (ok) { openCS(CS_PENDING_CTX); return; }
+    $("cs-lock-pwd").value = "";
+    $("cs-lock-err").textContent = "";
+    $("cs-lock").className = "modal on";
+  }
+  function verifyCSLock() {
+    var v = $("cs-lock-pwd").value.replace(/\s/g, "");
+    var now = new Date(), mins = [period()].concat(TIERS), ok = false;
+    for (var j = 0; j < mins.length && !ok; j++) {
+      for (var i = -1; i <= 1 && !ok; i++) {
+        if (tier(new Date(now.getTime() + i * mins[j] * 60000), "cs", mins[j]) === v) ok = true;
+      }
+    }
+    if (!ok) { $("cs-lock-err").textContent = "客服密码不对"; return; }
+    try { sessionStorage.setItem("cs-ok", "1"); } catch (e) {}
+    $("cs-lock").className = "modal";
+    openCS(CS_PENDING_CTX);
+  }
+
+  /* --- 开发者面板 --- */
+  function refreshDev() {
+    var now = new Date(), p = period();
+    $("dev-period").textContent = "周期 " + p + " 分钟（config.js 的 PASSWORD_PERIOD_MINUTES），这个页面靠浏览器时间算，改系统时间会不准";
+    $("dev-cur").textContent = pwdNow();
+    $("dev-cs").textContent = pwdNow("cs");
+    for (var i = 0; i < TIERS.length; i++) $("dev-t" + TIERS[i]).textContent = tier(now, "", TIERS[i]);
+    var left = p - (now.getTime() % (p * 60000));
+    $("dev-until").textContent = "距更换还有 " + Math.max(1, Math.ceil(left / 60000)) + " 分钟";
+  }
+  function openDev() { $("dev-modal").className = "modal on"; $("dev-ask").className = ""; $("dev-show").className = "hidden"; }
+
+  /* --- 客服 --- */
+  var HIST = [], IMG = null, CTX = "";
+  var SYS = [
+    "你是 PS5 远程串流教程的客服，只答 Tailscale + PXPlay 串流相关。",
+    "客户正在按分步教程操作，回答只给「现在点哪里」一句话，不解释原理，不客套。",
+    "客户问为什么时，用两句讲原理就停。",
+    "看截图判断卡在哪一步，直接说下一步，不描述图片。",
+    "退款、账号、价格让他找 QQ 2143742498。",
+    "教程关键点：Tailscale 登录后开 Subnet routing 加网段（PS5 的 IPv4 前三段 + .0/24），然后到 login.tailscale.com/admin/machines 点 Edit route settings 批准；接收端登同一账号后开 Use subnet routes；PXPlay 注册要 8 位码，第一次必须在同一 WiFi；连接时 REMOTE CONNECT 填 PS5 的 IPv4。"
   ].join("\n");
 
-  var CS_SYSTEM = [
-    "你是 PS5 远程串流教程站的专属客服，回答范围是「Tailscale + PSPlay 串流 PS5」相关的所有问题。",
-    "规则：",
-    "1. 范围：凡是串流相关的都答——Tailscale 组网、PSPlay 设置、NAT 类型、配对码、画质延迟、掉线、报错、IP 网段、手机权限。教程里有的以教程为准；教程没写到、但属于串流的问题，按你的知识直接告诉他该点哪里、怎么改，不要推脱、不要让他找站长。",
-    "2. 范围外的话题（其他游戏、其他软件、破解、闲聊、夸奖、跟串流无关的问题）一律只回：只接串流教程相关的问题。",
-    "3. 默认极简：一句话，直接说他现在该点哪里、下一步做什么，不解释、不客套、不重复他的问题。",
-    "4. 只有他明确问「为什么 / 原理 / 什么意思」时，才用两三句讲原理，讲完就停。",
-    "5. 他发图时，看截图判断卡在哪一步，直接说下一步点哪个，不描述图片。",
-    "6. 真正超出串流范围的事（退款、账号交易、价格、买密码）引导加 QQ 2143742498 找站长。",
-    "7. 图看不清就让他重发一张，不编内容。",
-    "",
-    TUTORIAL_DOC
-  ].join("\n");
-
-  var CS_HISTORY = [];
-  var CS_IMG = null;
-
-  function csMsg(role, text, img) {
-    var box = document.getElementById("cs-msgs");
-    var wrap = document.createElement("div");
+  function msg(role, text, img) {
+    var box = $("cs-msgs"), wrap = document.createElement("div");
     wrap.className = "cs-msg " + role;
     if (img) { var im = document.createElement("img"); im.src = img; wrap.appendChild(im); }
-    var t = document.createElement("div");
-    t.textContent = text || "";
-    wrap.appendChild(t);
-    box.appendChild(wrap);
-    box.scrollTop = box.scrollHeight;
+    var t = document.createElement("div"); t.textContent = text || ""; wrap.appendChild(t);
+    box.appendChild(wrap); box.scrollTop = box.scrollHeight;
     return t;
   }
 
-  window.openCSGate = function () {
-    if (sessionStorage.getItem("cs-ok") === "1") { openCS(); return; }
-    document.getElementById("cs-lock").style.display = "flex";
-    document.getElementById("cs-lock-pwd").value = "";
-    document.getElementById("cs-lock-err").textContent = "";
-    document.getElementById("cs-lock-pwd").focus();
-  };
-  window.closeCsLock = function () { document.getElementById("cs-lock").style.display = "none"; };
-  window.verifyCsLock = async function () {
-    var v = document.getElementById("cs-lock-pwd").value.trim();
-    var err = document.getElementById("cs-lock-err");
-    if (!v) { err.textContent = "请输入客服密码"; return; }
-    var now = new Date();
-    var step = periodMinutes() * 60000;
-    var ok = false;
-    for (var i = -1; i <= 1 && !ok; i++) {
-      if ((await hourlyPassword(new Date(now.getTime() + i * step), "cs")) === v) ok = true;
-    }
-    if (ok) {
-      sessionStorage.setItem("cs-ok", "1");
-      closeCsLock();
-      openCS();
-    } else {
-      err.textContent = "密码错误，去开发者选项里查";
-    }
-  };
-  document.getElementById("cs-lock-pwd").addEventListener("keydown", function (e) { if (e.key === "Enter") verifyCsLock(); });
-
-  window.openCS = function () {
-    document.getElementById("cs-panel").classList.add("on");
-    document.body.style.overflow = "hidden";
-    if (!document.getElementById("cs-msgs").childElementCount) {
-      csMsg("bot", "你好，卡在哪一步直接发图或打字问。只答教程内问题，要提取密码请加 QQ 2143742498 找站长。");
-    }
-    document.getElementById("cs-input").focus();
-  };
-  window.closeCS = function () {
-    document.getElementById("cs-panel").classList.remove("on");
-    document.body.style.overflow = "";
-  };
-
-  document.getElementById("cs-file").addEventListener("change", function () {
-    var f = this.files && this.files[0];
-    if (!f) return;
-    this.value = "";
-    var fr = new FileReader();
-    fr.onload = function () {
-      var img = new Image();
-      img.onload = function () {
-        var max = 1000;
-        var w = img.width, h = img.height;
-        if (w > max || h > max) { var s = Math.min(max / w, max / h); w = Math.round(w * s); h = Math.round(h * s); }
-        var c = document.createElement("canvas");
-        c.width = w; c.height = h;
-        c.getContext("2d").drawImage(img, 0, 0, w, h);
-        CS_IMG = c.toDataURL("image/jpeg", 0.72);
-        document.getElementById("cs-input").placeholder = "图片已选，点发送";
-      };
-      img.src = fr.result;
-    };
-    fr.readAsDataURL(f);
-  });
-
-  window.sendCS = async function () {
-    var inp = document.getElementById("cs-input");
-    var text = inp.value.trim();
-    if (!text && !CS_IMG) return;
-    var img = CS_IMG;
-    csMsg("user", text || "[图片]", img);
+  function send() {
+    var inp = $("cs-text"), text = inp.value.trim();
+    if (!text && !IMG) return;
+    if (!window.fetch) { msg("bot", "浏览器太旧，请用 Chrome / 夸克 / QQ 浏览器最新版打开"); return; }
+    if (!CFG.CHAT_ENDPOINT) { msg("bot", "客服还没配置（config.js 里 CHAT_ENDPOINT 为空）"); return; }
+    msg("user", text || "[图片]", IMG);
     var content = [];
     if (text) content.push({ type: "text", text: text });
-    if (img) content.push({ type: "image_url", image_url: { url: img } });
-    CS_HISTORY.push({ role: "user", content: content.length === 1 && content[0].type === "text" ? text : content });
-    if (CS_HISTORY.length > 7) CS_HISTORY = CS_HISTORY.slice(-7);
-    inp.value = ""; CS_IMG = null; inp.placeholder = "卡在哪一步？";
-    var tip = csMsg("bot", "…");
-    if (!CFG.CHAT_ENDPOINT || !(CFG.DEEPSEEK_KEY_B64 || CFG.DEEPSEEK_KEY)) {
-      tip.textContent = "客服未配置（config.js 里 CHAT_ENDPOINT 或 key 为空）。";
-      return;
-    }
-    try {
-      var key = CFG.DEEPSEEK_KEY_B64 ? atob(CFG.DEEPSEEK_KEY_B64) : CFG.DEEPSEEK_KEY;
-      var r = await fetch(CFG.CHAT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-        body: JSON.stringify({
-          model: "deepseek-chat",
-          messages: [{ role: "system", content: CS_SYSTEM }].concat(CS_HISTORY),
-          temperature: 0.2,
-          max_tokens: 300
-        })
-      });
-      if (!r.ok) {
-        tip.textContent = "客服出错了（" + r.status + "），稍后再试。";
-        return;
-      }
-      var data = await r.json();
-      var out = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || data.reply || "没听懂，发图或者换个说法。";
-      tip.textContent = out;
-      CS_HISTORY.push({ role: "assistant", content: out });
-    } catch (e) {
-      tip.textContent = "连接失败，稍后再试。";
-    }
-    var box = document.getElementById("cs-msgs");
-    box.scrollTop = box.scrollHeight;
-  };
-  document.getElementById("cs-input").addEventListener("keydown", function (e) { if (e.key === "Enter") sendCS(); });
-
-  document.querySelectorAll(".tab").forEach(function (t) {
-    t.addEventListener("click", function () {
-      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("on"); });
-      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
-      t.classList.add("on");
-      var p = document.getElementById("p-" + t.dataset.tab);
-      if (p) { p.classList.add("on"); p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
-    });
-  });
-
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px" }) : null;
-  function revealAll() {
-    document.querySelectorAll(".reveal").forEach(function (el) {
-      if (io) io.observe(el); else el.classList.add("in");
+    if (IMG) content.push({ type: "image_url", image_url: { url: IMG } });
+    HIST.push({ role: "user", content: content.length === 1 && content[0].type === "text" ? text : content });
+    if (HIST.length > 6) HIST = HIST.slice(-6);
+    inp.value = ""; inp.placeholder = "卡在哪一步？";
+    var ph = msg("bot", "…");
+    var key = CFG.DEEPSEEK_KEY_B64 ? atob(CFG.DEEPSEEK_KEY_B64) : (CFG.DEEPSEEK_KEY || "");
+    if (!key) { ph.textContent = "客服还没配置 key"; return; }
+    fetch(CFG.CHAT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify({
+        model: "deepseek-chat",
+        messages: [{ role: "system", content: SYS + (CTX ? "\n客户当前卡点：" + CTX : "") }].concat(HIST),
+        temperature: 0.2, max_tokens: 300
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      var out = (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || "没听清，再说一次或发张图。";
+      ph.textContent = out;
+      HIST.push({ role: "assistant", content: out });
+      $("cs-msgs").scrollTop = $("cs-msgs").scrollHeight;
+    }).catch(function (e) {
+      ph.textContent = "客服连不上（" + e.message + "），稍后再试或找 QQ 2143742498";
     });
   }
 
-  function progress() {
-    var bar = document.getElementById("prog");
-    function upd() {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  function openCS(ctx) {
+    CTX = ctx || "";
+    $("cs").className = "on";
+    if (!$("cs-msgs").childNodes.length) {
+      msg("bot", "卡在哪一步了？可以直接说，也可以点左下角「图」发截图。");
     }
-    window.addEventListener("scroll", upd, { passive: true });
-    upd();
   }
 
-  var SUBPWD = { psplay: "ce258c514b7e8faf514768eda59ea754bbef5ee622d47e6391097be0d4a0e181",
-                 ios: "77f2ad5668a81db54c861304272da18100e22393929003cbb81d0b65a08716f6" };
-  var subType = "";
-  window.openSub = function (t) {
-    subType = t;
-    document.getElementById("sub-title").textContent = t === "psplay" ? "解锁 PSPlay 下载" : "解锁 iOS 账号";
-    document.getElementById("sub-pwd").value = "";
-    document.getElementById("sub-err").textContent = "";
-    document.getElementById("sub-modal").style.display = "flex";
-  };
-  window.closeSub = function () { document.getElementById("sub-modal").style.display = "none"; };
-  window.verifySub = async function () {
-    var v = document.getElementById("sub-pwd").value.trim();
-    if ((await sha256(v)) === SUBPWD[subType]) {
-      document.getElementById("sub-" + subType).classList.remove("hidden");
-      closeSub();
-    } else {
-      document.getElementById("sub-err").textContent = "密码错误，请联系客服购买";
-      document.getElementById("sub-pwd").value = "";
-    }
-  };
-  document.getElementById("sub-pwd").addEventListener("keydown", function (e) { if (e.key === "Enter") verifySub(); });
-
-  window.copyQQ = function () {
-    var qq = "2143742498";
-    var btn = document.getElementById("copy-qq");
-    function done() { var o = btn.textContent; btn.textContent = "已复制 ✓"; setTimeout(function () { btn.textContent = o; }, 1600); }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = qq; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = qq; }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(qq).then(done, fallback);
-    } else { fallback(); }
-  };
-
-  window.openViewer = function (src, w, h, cap) {
-    var st = document.getElementById("viewer-stage");
-    st.style.backgroundImage = "url('" + src + "')";
-    st.style.aspectRatio = w + "/" + h;
-    document.getElementById("viewer-cap").textContent = cap || "";
-    document.getElementById("viewer").classList.add("on");
-    document.getElementById("viewer").scrollTop = 0;
-    document.body.style.overflow = "hidden";
-  };
-  window.closeViewer = function () {
-    document.getElementById("viewer").classList.remove("on");
-    document.getElementById("viewer-stage").style.backgroundImage = "";
-    document.body.style.overflow = "";
-  };
-
+  /* --- 评论（点了才加载，避免国内加载失败拖慢页面） --- */
   function loadComments() {
-    var box = document.getElementById("utterances");
-    if (!box || box.dataset.loaded) return;
-    box.dataset.loaded = "1";
-    var go = function () {
-      var s = document.createElement("script");
-      s.src = "https://utteranc.es/client.js";
-      s.setAttribute("repo", "xyykx43/PS5-");
-      s.setAttribute("issue-term", "pathname");
-      s.setAttribute("theme", "github-dark");
-      s.setAttribute("crossorigin", "anonymous");
-      s.async = true;
-      box.appendChild(s);
+    var box = $("utterances");
+    if (!box || box.getAttribute("data-loaded")) return;
+    box.setAttribute("data-loaded", "1");
+    var s = document.createElement("script");
+    s.src = "https://utteranc.es/client.js";
+    s.setAttribute("repo", "xyykx43/PS5-");
+    s.setAttribute("issue-term", "pathname");
+    s.setAttribute("theme", "github-dark");
+    s.setAttribute("crossorigin", "anonymous");
+    s.async = true;
+    box.appendChild(s);
+    setTimeout(function () {
+      if (!box.querySelector("iframe")) {
+        box.innerHTML = '<p style="color:#6f757f;font-size:12px;line-height:1.7">评论加载不出来（GitHub 在国内不稳定），不影响教程使用。</p>';
+      }
+    }, 7000);
+  }
+
+  /* --- 绑定 --- */
+  function init() {
+    $("gate-btn").onclick = unlock;
+    $("pwd").onkeydown = function (e) { if (e.keyCode === 13) unlock(); };
+    $("gate-help").onclick = function () { toast("找站长 QQ 2143742498 要密码"); };
+    $("dev-open").onclick = openDev;
+    $("dev-ok").onclick = function () {
+      if ($("dev-pwd").value.trim() !== DEV) { $("dev-err").textContent = "密码不对"; return; }
+      $("dev-err").textContent = "";
+      $("dev-ask").className = "hidden";
+      $("dev-show").className = "";
+      refreshDev();
     };
-    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 });
-    else setTimeout(go, 1500);
-  }
-
-  ["contextmenu", "dragstart", "selectstart", "copy", "cut"].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      if (e.target.closest && e.target.closest("input,textarea")) return;
-      e.preventDefault();
-    });
-  });
-  // 长按图片/文字也拦一层（部分浏览器不走 touch-callout）
-  var longPressTimer = null;
-  document.addEventListener("touchstart", function (e) {
-    if (e.target.closest && e.target.closest("input,textarea")) return;
-    longPressTimer = setTimeout(function () { e.preventDefault(); }, 600);
-  }, { passive: false });
-  ["touchend", "touchmove", "touchcancel"].forEach(function (ev) {
-    document.addEventListener(ev, function () { clearTimeout(longPressTimer); }, { passive: true });
-  });
-
-  var sessExp = parseInt(sessionStorage.getItem("ps5-exp") || "0", 10);
-  if (sessionStorage.getItem("ps5-ok") === "1" && Date.now() < sessExp) {
-    enter();
-  } else {
-    sessionStorage.removeItem("ps5-ok");
-    sessionStorage.removeItem("ps5-exp");
-  }
-
-  // 会话时间系统：到点自动踢回密码页
-  setInterval(function () {
-    if (sessionStorage.getItem("ps5-ok") !== "1") return;
-    var exp = parseInt(sessionStorage.getItem("ps5-exp") || "0", 10);
-    if (Date.now() >= exp) {
-      sessionStorage.removeItem("ps5-ok");
-      sessionStorage.removeItem("ps5-exp");
-      location.reload();
+    $("dev-close").onclick = function () { $("dev-modal").className = "modal"; };
+    var cps = { "dev-cur-cp": "dev-cur", "dev-cs-cp": "dev-cs", "dev-t60-cp": "dev-t60", "dev-t120-cp": "dev-t120", "dev-t480-cp": "dev-t480", "dev-t1440-cp": "dev-t1440" };
+    for (var id in cps) {
+      (function (btnId, valId) {
+        $(btnId).onclick = function () { copy($(valId).textContent.trim()); };
+      })(id, cps[id]);
     }
-  }, 30000);
+    $("cs-fab").onclick = function () { openCSLock(window.WZ ? WZ.context() : ""); };
+    $("cs-lock-ok").onclick = verifyCSLock;
+    $("cs-lock-cancel").onclick = function () { $("cs-lock").className = "modal"; };
+    $("cs-lock-pwd").onkeydown = function (e) { if (e.keyCode === 13) verifyCSLock(); };
+    initContact();
+    initWatermark();
+    $("cs-close").onclick = function () { $("cs").className = ""; };
+    $("cs").onclick = function (e) { if (e.target === $("cs")) $("cs").className = ""; };
+    $("cs-send").onclick = send;
+    $("cs-text").onkeydown = function (e) { if (e.keyCode === 13) send(); };
+    $("cs-file-btn").onclick = function () { $("cs-file").click(); };
+    $("cs-file").onchange = function () {
+      var f = this.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var w = img.width, h = img.height, max = 1024;
+          if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          IMG = c.toDataURL("image/jpeg", 0.72);
+          $("cs-text").placeholder = "图片已选，点发送";
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    };
+    $("cmt-load").onclick = function () { this.className = "hidden"; loadComments(); };
+    ["contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        if (e.target && e.target.closest && e.target.closest("input,textarea")) return;
+        e.preventDefault();
+      });
+    });
+    // 恢复会话
+    try {
+      var exp = parseInt(sessionStorage.getItem("ps5-exp") || "0", 10);
+      if (sessionStorage.getItem("ps5-ok") === "1" && Date.now() < exp) enter();
+    } catch (e) {}
+  }
+
+  return { init: init, toast: toast, copy: copy, openCS: openCS, pwdNow: pwdNow };
 })();
+</script>
+<script>
+/* ==========================================================
+   分步引擎：一屏一件事；输入要校验；原理单独弹层
+   ========================================================== */
+var WZ = (function () {
+  var S = { id: null, answers: {}, gates: {}, history: [] };
+  var F = null, ROOT = null, KEY = "ps5-flow-v4";
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function $(id) { return document.getElementById(id); }
+  function ipOnly() {
+    return String(S.answers.ip || "").replace(/\s+/g, "").replace(/\/.*$/, "");
+  }
+  function toNet(ip) {
+    var v = String(ip || "").replace(/\s+/g, "").replace(/\/.*$/, "");
+    if (!v) return "";
+    var p = v.split(".");
+    if (p.length >= 3) return p[0] + "." + p[1] + "." + p[2] + ".0/24";
+    return v + ".0/24";
+  }
+  function tpl(s) {
+    if (!s) return "";
+    return String(s).replace(/\{ip\}/g, ipOnly() || "（上一步没填）")
+      .replace(/\{net\}/g, S.answers.net || "192.168.1.0/24");
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ id: S.id, a: S.answers, h: S.history })); } catch (e) {}
+  }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+
+  function dots(n) {
+    if (!n.step || !n.total) return "";
+    var out = "", i;
+    for (i = 1; i <= n.total; i++) out += '<i class="' + (i === n.step ? "on" : (i < n.step ? "done" : "")) + '"></i>';
+    return out;
+  }
+
+  function figHtml(f) {
+    if (!f) return "";
+    var body = f.src
+      ? '<img src="' + esc(f.src) + '" alt="">'
+      : '<div class="ph"><div class="in"><em>图片位</em><br>' + esc(f.slot || "") + "</div></div>";
+    var ring = f.ring
+      ? '<span class="ring" style="position:absolute;left:' + f.ring.x + '%;top:' + f.ring.y + '%;width:' + f.ring.w + '%;height:' + f.ring.h + '%;border:2px solid #ff5f52;border-radius:12px"></span>'
+      : "";
+    return '<figure class="fig' + (f.src ? " zoom" : "") + '">' + body + ring + (f.src ? '<span class="zoomtag">点图放大</span>' : '') +
+      '<figcaption>' + esc(tpl(f.cap)) + "</figcaption></figure>";
+  }
+
+  function bulletsHtml(list, numbered) {
+    if (!list || !list.length) return "";
+    var nums = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⑪","⑫"];
+    var h = '<ul class="list">', i;
+    for (i = 0; i < list.length; i++) {
+      var b = list[i]; if (typeof b === "string") { b = { text: b }; }
+      var ico = numbered ? '<b class="lnum">' + (nums[i] || (i + 1) + ".") + "</b>" : (IC.b[b.icon || "dot"] || IC.b.dot);
+      h += "<li>" + ico + tpl(b.text || "") + "</li>";
+    }
+    return h + "</ul>";
+  }
+
+  function foldsHtml(list) {
+    if (!list || !list.length) return "";
+    var h = '<div class="faq">', i;
+    for (i = 0; i < list.length; i++) {
+      h += "<details><summary>" + esc(tpl(list[i].q)) + "</summary><p>" + tpl(list[i].a) + "</p></details>";
+    }
+    return h + "</div>";
+  }
+
+  function inputHtml(n) {
+    var v = S.answers[n.field] || "";
+    return '<div class="field" id="field"><label>' + esc(n.label || "填一下") + "</label>" +
+      '<input id="fld" type="text" inputmode="' + (n.field === "ip" ? "decimal" : "text") + '" autocomplete="off" spellcheck="false" placeholder="' + esc(n.placeholder || "") + '" value="' + esc(v) + '">' +
+      '<div class="hint" id="fhint">' + esc(n.hint || "") + "</div></div>";
+  }
+
+  function actionsHtml(n) {
+    var cs = n.choices || [], tiles = [], ctas = [], quiets = [], i;
+    for (i = 0; i < cs.length; i++) {
+      if (cs[i].kind === "quiet") quiets.push([cs[i], i]);
+      else if (n.layout === "grid") tiles.push([cs[i], i]);
+      else ctas.push([cs[i], i]);
+    }
+    var h = "";
+    if (tiles.length) {
+      h += '<div class="grid">';
+      for (i = 0; i < tiles.length; i++) {
+        var c = tiles[i][0];
+        h += '<button class="tile' + (c.wide ? " wide" : "") + '" data-i="' + tiles[i][1] + '">' + IC[c.icon || "arrow"] +
+          (c.wide ? '<span class="tx"><span class="t">' + esc(c.label) + "</span>" + (c.sub ? '<span class="s">' + esc(c.sub) + "</span>" : "") + "</span>"
+                  : '<span class="t">' + esc(c.label) + "</span>" + (c.sub ? '<span class="s">' + esc(c.sub) + "</span>" : "")) +
+          "</button>";
+      }
+      h += "</div>";
+    }
+    for (i = 0; i < ctas.length; i++) {
+      var cc = ctas[i][0];
+      var dis = (cc.gate || n.type === "input" || n.gate) ? " disabled" : "";
+      h += '<button class="cta" data-i="' + ctas[i][1] + '"' + dis + ">" +
+        '<span class="t">' + esc(cc.label) + (cc.sub ? '<span class="s">' + esc(cc.sub) + "</span>" : "") + "</span>" + IC.arrow + "</button>";
+    }
+    for (i = 0; i < quiets.length; i++) {
+      h += '<button class="quiet" data-i="' + quiets[i][1] + '">' + esc(quiets[i][0].label) + "</button>";
+    }
+    return h;
+  }
+
+  function linksHtml(n) {
+    if (!n.links) return "";
+    var h = "", i;
+    for (i = 0; i < n.links.length; i++) {
+      var l = n.links[i];
+      h += '<a class="linkcard" href="' + esc(l.href) + '" target="_blank" rel="noopener">' +
+        "<span><span class=\"lt\">" + esc(l.label) + '</span><span class="ls">' + esc(l.sub || "") + "</span></span>" + IC.arrow + "</a>";
+    }
+    return h;
+  }
+
+  function dlHtml(n) {
+    if (!n.downloads) return "";
+    var h = '<div class="dl">', i;
+    for (i = 0; i < n.downloads.length; i++) {
+      var d = n.downloads[i];
+      h += '<a href="' + esc(d.href) + '" target="_blank" rel="noopener"' + (d.copy ? ' data-copylink="' + esc(d.href) + '"' : "") + ">" +
+        IC[d.icon || "download"] + '<span style="flex:1"><span class="t">' + esc(d.label) + "</span>" +
+        (d.sub ? '<span class="s">' + esc(d.sub) + "</span>" : "") + "</span>" +
+        (d.tag ? '<span class="tag">' + esc(d.tag) + "</span>" : "") + "</a>";
+    }
+    return h + "</div>";
+  }
+
+  function render(id, dir) {
+    S.id = id;
+    var n = F.nodes[id];
+    if (S.answers.ip) S.answers.net = toNet(S.answers.ip);
+    var body = "", i;
+    if (n.body) for (i = 0; i < n.body.length; i++) body += '<p class="sub">' + tpl(n.body[i]) + "</p>";
+
+    ROOT.innerHTML =
+      '<div class="head"><span class="dots">' + dots(n) + "</span>" +
+        (n.stage && n.phase !== "end" ? '<span class="stage">' + esc(n.stage) + "</span>" : "") + "</div>" +
+      '<article class="card stagger ' + (dir === "back" ? "enter-back" : "enter-fwd") + '">' +
+        (n.kicker ? '<p class="kicker">✦ ' + esc(n.kicker) + "</p>" : "") +
+        "<h1>" + esc(tpl(n.title)) + "</h1>" + body +
+        (n.copynet ? '<div class="copyrow"><code id="netval">' + esc(S.answers.net || "192.168.1.0/24") + '</code><button data-copynet="1">复制</button></div>' : "") +
+        (n.copyip ? '<div class="copyrow"><code id="ipval">' + esc(ipOnly() || "192.168.1.224") + '</code><button data-copyip="1">复制</button></div>' : "") +
+        (n.cmd ? '<div class="cmd"><code>' + esc(tpl(n.cmd)) + '</code><button data-copycmd="1">复制</button></div>' : "") +
+        (n.cmdTpl ? '<div class="cmd"><code id="cmdtxt">' + esc(tpl(n.cmdTpl)) + '</code><button data-copycmd="1">复制</button></div>' : "") +
+        linksHtml(n) + dlHtml(n) +
+        bulletsHtml(n.bullets, n.numbered) + figHtml(n.fig) +
+        (n.tip ? '<p class="tip"><i class="star">✦</i><span>' + tpl(n.tip) + "</span></p>" : "") +
+        (n.type === "input" ? inputHtml(n) : "") +
+        (n.gate ? '<label class="gate" id="gateLab"><input type="checkbox" id="gateBox"><span>' + esc(n.gateLabel || "装好了，也打开过一次") + "</span></label>" : "") +
+        actionsHtml(n) +
+        (n.why ? '<div class="why"><button data-why="1">这一步到底在干什么？</button></div>' : "") +
+        foldsHtml(n.folds) +
+      "</article>" +
+      '<div class="bar">' +
+        (S.history.length ? '<button class="back" data-act="back">' + IC.left + "<span>上一步</span></button>" : "<span></span>") +
+        '<span class="sp"></span>' + (n.phase === "end" ? "" : '<button class="help" data-act="help">卡在这一步？</button>') +
+      "</div>";
+
+    // 客服只在教程过程出现，配置完成后收起
+    var fab = document.getElementById("cs-fab");
+    if (fab) fab.className = n.phase === "end" ? "hidden" : "";
+    var br = document.getElementById("brand-right");
+    if (br) {
+      if (n.phase === "end") br.textContent = "已完成";
+      else if (n.step && n.total) br.textContent = (n.step < 10 ? "0" : "") + n.step + " / " + n.total;
+      else br.textContent = "分步教程";
+    }
+    var cm = document.getElementById("comments");
+    if (cm && n.phase === "end") cm.className = "";
+    var ft = document.getElementById("foot");
+    if (ft) ft.className = n.phase === "end" ? "foot" : "foot hidden";
+
+    bind(n);
+    if (n.type === "input") bindInput(n);
+    if (window.scrollTo) window.scrollTo(0, 0);
+    save();
+  }
+
+  function bindInput(n) {
+    var fld = $("fld"), fhint = $("fhint"), field = $("field"), cta = ROOT.querySelector(".cta");
+    function validate() {
+      var v = fld.value.replace(/\s/g, "");
+      var ok = false;
+      ok = v.length > 0;
+      S.answers[n.field] = ok ? v : "";
+      if (n.field === "ip") { S.answers.ip = v; S.answers.net = toNet(v); }
+      field.className = "field" + (v ? (ok ? " ok" : " bad") : "");
+      fhint.textContent = !v ? (n.hint || "") : (ok ? "可以了，点下面的按钮" : "");
+      if (cta) cta.disabled = !ok;
+      save();
+    }
+    fld.oninput = validate;
+    fld.onchange = validate;
+    validate();
+  }
+
+  function go(id, dir) {
+    if (!F.nodes[id]) return;
+    if (S.id) { S.history.push(S.id); if (S.history.length > 90) S.history.shift(); }
+    render(id, dir || "fwd");
+  }
+  function back() {
+    if (!S.history.length) return;
+    render(S.history.pop(), "back");
+  }
+
+  function start(flow, opt) {
+    F = flow; ROOT = $(opt.mount || "wz");
+    var saved = load(), resume = saved && saved.id && flow.nodes[saved.id];
+    if (resume) { S.answers = saved.a || {}; S.history = saved.h || []; render(saved.id, "fwd"); }
+    else render(flow.start, "fwd");
+  }
+
+  function deviceLine() {
+    var a = S.answers, o = [];
+    if (a.goal) o.push("目的=" + a.goal);
+    if (a.base) o.push("基站=" + a.base);
+    if (a.client) o.push("接收端=" + a.client);
+    if (a.ip) o.push("PS5=" + a.ip);
+    if (a.net) o.push("网段=" + a.net);
+    return o.length ? o.join("，") : "还没选";
+  }
+  function context() {
+    var n = F.nodes[S.id] || {};
+    return "步骤：" + (n.title || "") + "（" + (n.stage || "") + "）；" + deviceLine();
+  }
+
+  function bind(n) {
+    var fimg = ROOT.querySelector(".fig.zoom img");
+    if (fimg) {
+      fimg.parentNode.onclick = function () {
+        var v = document.getElementById("viewer");
+        if (!v) return;
+        document.getElementById("viewer-img").src = fimg.src;
+        v.className = "on";
+      };
+    }
+    var nodes = ROOT.querySelectorAll("[data-i]"), i;
+    for (i = 0; i < nodes.length; i++) {
+      (function (b) {
+        b.onclick = function () {
+          if (b.disabled) return;
+          var c = n.choices[+b.getAttribute("data-i")];
+          if (!c) return;
+          if (c.set) for (var k in c.set) S.answers[k] = c.set[k];
+          var nx = typeof c.next === "function" ? c.next(S.answers) : c.next;
+          if (nx) go(nx, "fwd");
+        };
+      })(nodes[i]);
+    }
+    var gb = ROOT.querySelector("#gateBox");
+    if (gb) {
+      gb.onchange = function () {
+        var lab = ROOT.querySelector("#gateLab");
+        if (lab) lab.className = "gate" + (gb.checked ? " on" : "");
+        var cs2 = ROOT.querySelectorAll(".cta");
+        for (var q = 0; q < cs2.length; q++) cs2[q].disabled = !gb.checked;
+      };
+    }
+    var cpn = ROOT.querySelector("[data-copynet]");
+    if (cpn) cpn.onclick = function () { SITE.copy(S.answers.net || "", "网段已复制，去弹窗粘贴"); };
+    var cpi = ROOT.querySelector("[data-copyip]");
+    if (cpi) cpi.onclick = function () { SITE.copy(ipOnly() || "", "IP 已复制，去粘贴"); };
+    var cpc = ROOT.querySelector("[data-copycmd]");
+    if (cpc) cpc.onclick = function () { SITE.copy(tpl(n.cmd || n.cmdTpl || ""), "命令已复制"); };
+
+    var why = ROOT.querySelector("[data-why]");
+    if (why) why.onclick = function () { showWhy(n.why, n.title); };
+    var acts = ROOT.querySelectorAll("[data-act]");
+    for (i = 0; i < acts.length; i++) {
+      (function (b) {
+        b.onclick = function () {
+          var a = b.getAttribute("data-act");
+          if (a === "back") back();
+          if (a === "help") SITE.openCS(context());
+        };
+      })(acts[i]);
+    }
+  }
+
+  function showWhy(text, title) {
+    var box = document.getElementById("why-box");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "why-box";
+      box.className = "modal";
+      box.innerHTML = '<div class="box"><h3 id="why-t"></h3><p id="why-p" style="color:#b9bfc8;font-size:13px;line-height:1.75"></p>' +
+        '<button class="btn" id="why-c">知道了</button></div>';
+      document.body.appendChild(box);
+      box.onclick = function (e) { if (e.target === box) box.className = "modal"; };
+      document.getElementById("why-c").onclick = function () { box.className = "modal"; };
+    }
+    document.getElementById("why-t").textContent = title || "这一步在干什么";
+    document.getElementById("why-p").textContent = text;
+    box.className = "modal on";
+  }
+
+  return { start: start, go: go, back: back, context: context, state: S };
+})();
+</script>
+<script>
+/* 图标 */
+var IC = (function () {
+  function s(inner, cls) {
+    return '<svg class="' + (cls || "") + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+  }
+  var i = {
+    android: s('<rect x="13" y="16" width="22" height="18" rx="6"/><circle cx="19.5" cy="24" r="1.2" fill="currentColor" stroke="none"/><circle cx="28.5" cy="24" r="1.2" fill="currentColor" stroke="none"/><path d="M17 16l-2-4M31 16l2-4M17 34v4M31 34v4M19 38h10"/>'),
+    phone: s('<rect x="16" y="7" width="16" height="34" rx="4"/><path d="M21.5 10.5h5"/><circle cx="24" cy="36.5" r="1.1" fill="currentColor" stroke="none"/>'),
+    windows: s('<rect x="9" y="9" width="13" height="13" rx="1.5"/><rect x="26" y="9" width="13" height="13" rx="1.5"/><rect x="9" y="26" width="13" height="13" rx="1.5"/><rect x="26" y="26" width="13" height="13" rx="1.5"/>'),
+    mac: s('<rect x="9" y="12" width="30" height="20" rx="2.5"/><path d="M6 36h36l-2.5-4h-31z"/>'),
+    deck: s('<rect x="6" y="16" width="36" height="17" rx="6"/><circle cx="15" cy="24.5" r="3.2"/><path d="M19 24.5h10"/><circle cx="34" cy="21.5" r="1.6"/><circle cx="38" cy="24.5" r="1.6"/><circle cx="34" cy="27.5" r="1.6"/>'),
+    globe: s('<circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c5 4.5 7.5 10 7.5 16S29 35.5 24 40c-5-4.5-7.5-10-7.5-16S19 12.5 24 8z"/>'),
+    gamepad: s('<path d="M14 19h20a7 7 0 0 1 6.6 9.3l-1 3A3.4 3.4 0 0 1 34 31l-4-3H18l-4 3a3.4 3.4 0 0 1-5.6.3l-1-3A7 7 0 0 1 14 19z"/><path d="M18 24h4M20 22v4"/><circle cx="31" cy="23.5" r="1.3" fill="currentColor" stroke="none"/>'),
+    wifi: s('<path d="M8 20a24 24 0 0 1 32 0"/><path d="M13.5 26a16 16 0 0 1 21 0"/><path d="M19 31.5a8.5 8.5 0 0 1 10 0"/><circle cx="24" cy="37" r="1.6" fill="currentColor" stroke="none"/>'),
+    check: s('<path d="M11 25l8 8 18-19"/>'),
+    download: s('<path d="M24 9v20M16.5 22.5L24 30l7.5-7.5"/><path d="M10 32v4a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-4"/>'),
+    arrow: s('<path d="M21 12l12 12-12 12"/><path d="M33 24H11"/>'),
+    left: s('<path d="M27 12L15 24l12 12"/><path d="M15 24h22"/>'),
+    ps5: s('<rect x="14" y="8" width="20" height="32" rx="4"/><path d="M20 28h8M20 33h5"/>'),
+    tv: s('<rect x="7" y="11" width="34" height="22" rx="3"/><path d="M18 39h12M24 33v6"/>'),
+    alert: s('<path d="M24 10l16 28H8z"/><path d="M24 20v8"/><circle cx="24" cy="33" r="1.2" fill="currentColor" stroke="none"/>'),
+    key: s('<circle cx="19" cy="22" r="8"/><path d="M25 28l10 10M30 33l4-4M34 37l3-3"/>'),
+    clock: s('<circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/>'),
+    link: s('<path d="M20 28l8-8"/><path d="M25 15l2-2a6 6 0 1 1 8 8l-2 2"/><path d="M23 33l-2 2a6 6 0 1 1-8-8l2-2"/>')
+  };
+  i.b = {
+    dot: s('<circle cx="24" cy="24" r="3.4" fill="currentColor" stroke="none"/>'),
+    download: s('<path d="M24 9v20M16.5 22.5L24 30l7.5-7.5"/><path d="M10 32v4a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-4"/>'),
+    wifi: s('<path d="M8 20a24 24 0 0 1 32 0"/><path d="M13.5 26a16 16 0 0 1 21 0"/><path d="M19 31.5a8.5 8.5 0 0 1 10 0"/><circle cx="24" cy="37" r="1.6" fill="currentColor" stroke="none"/>'),
+    check: s('<path d="M11 25l8 8 18-19"/>'),
+    phone: s('<rect x="16" y="7" width="16" height="34" rx="4"/>'),
+    key: s('<circle cx="19" cy="22" r="8"/><path d="M25 28l10 10"/>'),
+    clock: s('<circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/>'),
+    warn: s('<path d="M24 10l16 28H8z"/><path d="M24 20v8"/>'),
+    link: s('<path d="M20 28l8-8"/><path d="M25 15l2-2a6 6 0 1 1 8 8l-2 2"/><path d="M23 33l-2 2a6 6 0 1 1-8-8l2-2"/>'),
+    tv: s('<rect x="7" y="11" width="34" height="22" rx="3"/>')
+  };
+  return i;
+})();
+
+/* Tailscale 安卓包（1.106.4，2026-12 最新）与国内镜像 */
+var APK = "https://github.com/tailscale/tailscale-android/releases/download/1.106.4-t88274021a-g546ee14c9/tailscale-android-universal-1.106.4.apk";
+
+var FLOW = { start: "g0", nodes: {
+
+g0: { stage: "开始", step: 1, total: 15, kicker: "先问一句", phase: "run",
+  title: "你想怎么玩？", body: ["选一个，后面只走这一条路。"], layout: "grid",
+  choices: [
+    { label: "在外面连家里", sub: "自己远程玩", icon: "globe", wide: true, set: { goal: "在外面连家里", who: "self" }, next: "p1" },
+    { label: "让朋友连我", sub: "朋友异地玩你的机", icon: "gamepad", wide: true, set: { goal: "让朋友连我", who: "friend" }, next: "p1" },
+    { label: "就在家里玩", sub: "同一 WiFi，不用这套", icon: "wifi", wide: true, set: { goal: "家里玩", who: "local" }, next: "l0" }
+  ]
+},
+
+p1: { stage: "开始", step: 2, total: 15, kicker: "开始之前", phase: "run",
+  title: "要准备的东西", body: ["先把这些备齐，后面就顺啦；缺一样的话，下一步可能会卡住哦。"],
+  bullets: [
+    { icon: "phone", text: "一台能装 App 的手机或平板（安卓 / iOS 都行）" },
+    { icon: "key", text: "一个<b>账号</b>：用邮箱、GitHub、微软或苹果账号都能登，一分钟" },
+    { icon: "download", text: "一款能<b>手动填 IP</b> 的串流软件，推荐 <b>PXPlay</b>；iOS 需自己买解锁版，安卓可以找我要，但要给好评" },
+    { icon: "tv", text: "PS5 已开机，并已打开<b>远程游玩</b>（设置 → 系统 → 远程游玩，第 5 步会一步步带你开）" },
+    { icon: "wifi", text: "家里网络 NAT 1/2/3 都能连（NAT4 不行）" },
+    { icon: "clock", text: "一台常年开着的设备当<b>基站</b>：旧手机或电脑都行 <b style=\"color:#e8c07a\">— 这是最重要的一项，缺了后面全做不了</b>" }
+  ],
+  folds: [
+    { q: "怎么查 NAT 类型？", a: "PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。1/2/3 都能连，4 基本连不上。" },
+    { q: "Tailscale 账号怎么来？", a: "装好后选 Sign in，用 GitHub / Google / 微软 / 邮箱授权一次，免费版够用。" },
+    { q: "PXPlay 在哪买？", a: "安卓在 Google Play 搜 PXPlay；iOS 要港区 App Store，没有账号找我。" },
+    { q: "哪些设备不行？", a: "Portal 串流掌机不行（装不了软件）；iPhone / iPad 不能当基站；海外的先别买。" },
+    { q: "基站用哪台？", a: "常年开着的电脑最稳；只能用手机就选一台不用的安卓，常年开着、别带出门。" }
+  ],
+  why: "先说清楚要买什么、要准备什么，后面就不会做到一半发现缺东西。NAT 类型只影响打洞，1/2/3 都能用。",
+  choices: [{ label: "都齐了，开始", next: "q1" }, { label: "NAT4 是什么意思？", kind: "quiet", next: "x-nat" }]
+},
+
+"x-nat": { stage: "说明", phase: "run", title: "NAT4 就是打不通",
+  body: ["运营商级 / 对称 NAT，打洞必失败，串流基本连不上。开 IPv6、要公网 IP，或者换网络。"],
+  choices: [{ label: "知道了", next: "p1" }]
+},
+
+q1: { stage: "开始", step: 3, total: 15, kicker: "第一件事", phase: "run",
+  title: "你装过 Tailscale 吗？", body: ["手机或电脑里，有没有这个 App。"], layout: "grid",
+  choices: [
+    { label: "装过", sub: "直接往下走", icon: "check", set: { hasTS: "有" }, next: "b0" },
+    { label: "没装过", sub: "我先给你下载", icon: "download", set: { hasTS: "没有" }, next: "dl" },
+    { label: "不确定", kind: "quiet", next: "x-q1" }
+  ]
+},
+
+"x-q1": { stage: "慢一点", phase: "run", title: "翻一下就知道",
+  body: ["桌面或应用列表里找蓝白色的 Tailscale；电脑看右下角托盘。没有就回去点「没装过」。"],
+  choices: [{ label: "知道了", next: "q1" }]
+},
+
+dl: { stage: "开始", step: 3, total: 15, kicker: "下载", phase: "run",
+  title: "先把 Tailscale 装上",
+  body: ["安卓 1.106.4，约 108MB，建议连 WiFi 下。国内镜像时快时慢，哪个能下用哪个。"],
+  downloads: [
+    { label: "安卓 · 国内镜像 A", sub: "ghfast.top，一般最快", tag: "优先", icon: "download", href: "https://ghfast.top/" + APK },
+    { label: "安卓 · 国内镜像 B", sub: "gh-proxy.com，慢一点的备用", tag: "备用", icon: "download", href: "https://gh-proxy.com/" + APK },
+    { label: "安卓 · GitHub 官方", sub: "有加速器 / 海外用这个", tag: "官方", icon: "android", href: APK },
+    { label: "电脑版", sub: "Windows 官方下载页", tag: "电脑", icon: "windows", href: "https://tailscale.com/download" }
+  ],
+  tip: "装好打开一次再点继续；安卓会提示安装未知来源应用，允许就行。",
+  gate: true, gateLabel: "我已经装好，也打开过一次了",
+  why: "Tailscale 是开源的组网工具，官方包免费。国内直连 GitHub 很慢，所以给了镜像，三个链接是同一个安装包。",
+  choices: [{ label: "装好也打开过了", next: "b0" }]
+},
+
+b0: { stage: "基站", step: 4, total: 15, kicker: "关于设备", phase: "run",
+  title: "用哪台设备一直开着？", body: ["能装 App 就行，型号无所谓。旧手机、电脑都算。"], layout: "grid",
+  choices: [
+    { label: "安卓手机", sub: "最省事", icon: "android", wide: true, set: { base: "安卓手机" }, next: "b1" },
+    { label: "Windows 电脑", sub: "更稳，多两步", icon: "windows", wide: true, set: { base: "Windows" }, next: "b1" }
+  ]
+},
+
+b1: { stage: "基站", step: 5, total: 15, phase: "run",
+  title: "在 PS5 上打开远程游玩",
+  body: ["这一步记得开一下哦，很多人后面卡住就是因为这里没开。"],
+  numbered: true,
+  bullets: [
+    { icon: "check", text: "按一下手柄上的 <b>PS 键</b>，回到 PS5 主界面" },
+    { icon: "check", text: "用方向键往右上角走，找到<b>齿轮图标</b>（设置），按 <b>X 键</b>进去" },
+    { icon: "check", text: "设置列表里往下翻，找到<b>系统</b>，按 X 进去" },
+    { icon: "check", text: "在系统里找到<b>远程游玩</b>，按 X 进去" },
+    { icon: "check", text: "看到<b>启用远程游玩</b>那一项，按 X 把开关打开，变成<b>亮起/打勾</b>状态" },
+    { icon: "check", text: "按 <b>O 键</b>返回上一层，设置会自动保存" },
+    { icon: "check", text: "顺便看一眼：同一页里还有「关联设备」，后面拿到 8 位码用的就是它" }
+  ],
+  why: "远程游玩关着的话，后面 PXPlay 怎么填都连不上，这是第一道开关。",
+  choices: [
+    { label: "开好了", next: "b2" },
+    { label: "找不到这个菜单", kind: "quiet", next: "x-b1" }
+  ]
+},
+
+"x-b1": { stage: "慢一点", phase: "run", title: "远程游玩菜单位置",
+  body: ["PS5 主界面右上角的齿轮图标就是「设置」。进去后自上而下能找到：账户、网络、系统、显示……；<b>远程游玩在「系统」里</b>，不在「网络」里，也不在「用户和账户」里。进去后第一项就是「启用远程游玩」。"],
+  choices: [{ label: "找到了，回去", next: "b1" }]
+},
+
+aW: { stage: "基站", step: 7, total: 15, phase: "run",
+  title: "打开 Tailscale，点 Log in",
+  body: ["第一次打开会看到这个欢迎页，点中间蓝色的 <b>Log in</b>（红圈），就会跳到登录页啦。"],
+  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "图：Welcome to Tailscale 欢迎页，红圈是 Log in 按钮" },
+  tip: "已经登录过的手机不会出现这个页面，直接去下一步。",
+  choices: [
+    { label: "点了，到登录页了", next: "aL" },
+    { label: "已经登录过了 / 没有这个页面", kind: "quiet", next: "aC" }
+  ]
+},
+
+aL: { stage: "基站", step: 7, total: 15, phase: "run",
+  title: "打开 Tailscale，先登录",
+  body: ["点了 Log in 之后就是这个登录页，选一种方式登录就好。"],
+  bullets: [
+    { icon: "check", text: "在输入框填<b>邮箱</b>，点下面深色的 <b>Sign in</b>" },
+    { icon: "check", text: "或者点下面的 <b>Sign in with GitHub / Google / Microsoft / Apple</b> 任一个" },
+    { icon: "check", text: "没账号就点最下面 tailscale.com 去注册一个，免费" }
+  ],
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：Tailscale 登录页。上面填邮箱点 Sign in，或点下面的 GitHub / Google / 微软 / Apple" },
+  tip: "这里登的账号，后面接收端和后台都要用同一个。",
+  why: "登录是把这台手机拉进你的私有网络，账号就是你家的门牌。",
+  choices: [
+    { label: "登录好了", next: "aC" },
+    { label: "点不动 / 登不上", kind: "quiet", next: "x-a1" }
+  ]
+},
+
+"x-a1": { stage: "慢一点", phase: "run", title: "登录不上怎么办",
+  body: ["点按钮没反应：用手机自带浏览器打开授权页再试；国内优先用邮箱或 GitHub 登录。还不行就卸载重装 Tailscale。"],
+  choices: [{ label: "回去再试", next: "aL" }]
+},
+
+aC: { stage: "基站", step: 7, total: 15, phase: "run",
+  title: "连上，然后点右上角图标",
+  body: ["登录完回到主界面，按图里两处操作："],
+  bullets: [
+    { icon: "check", text: "左上角开关点一下打开，下面显示 <b>Connected</b>" },
+    { icon: "check", text: "点右上角<b>橙色图标</b>（图里箭头指的地方）进入设置" }
+  ],
+  fig: { src: "assets/tutor/android-base/02-connected-settings.jpg", cap: "图：上面是连接状态，箭头指右上角要点的图标" },
+  choices: [
+    { label: "进设置页了", next: "aS" },
+    { label: "开关打不开 / 没显示 Connected", kind: "quiet", next: "x-conn" }
+  ]
+},
+
+"x-conn": { stage: "慢一点", phase: "run", title: "开关打不开先看这三项",
+  body: ["① 手机连上 WiFi 或流量；② 系统设置里允许 Tailscale 建 VPN；③ 电池优化先关掉。还不行就重启 App 再登一次。"],
+  choices: [{ label: "回去再试", next: "aC" }]
+},
+
+w1: { stage: "基站", step: 7, total: 15, phase: "run",
+  title: "Windows：装上 Tailscale 并登录",
+  body: ["还没装 Tailscale 的话，先点下面下载 Windows 安装包（装完会自动打开）；装过了就跳到第 2 步。", "编号步骤按顺序做："],
+  numbered: true,
+  bullets: [
+    { text: "装完自动弹出 Tailscale 窗口；没弹出就用开始菜单搜索 <b>Tailscale</b> 打开" },
+    { text: "点窗口里的 <b>Sign in</b>（或托盘图标右键 → <b>Log in</b>）" },
+    { text: "浏览器会弹出登录页，选和手机基站<b>同一个账号</b>（GitHub 对 GitHub、邮箱对邮箱）" },
+    { text: "授权完回到电脑，托盘出现 Tailscale 图标、显示 Connected 就连上了" }
+  ],
+  downloads: [
+    { label: "Windows 安装包 · 官方直链", sub: "tailscale-setup-latest.exe，约 60MB", tag: "推荐", icon: "windows", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" },
+    { label: "官方下载页（备用）", sub: "tailscale.com/download", tag: "备用", icon: "download", href: "https://tailscale.com/download" }
+  ],
+  fig: { src: "assets/tutor/win-base/01-tray.jpg", cap: "图：右下角任务栏，先点 ^ 展开隐藏图标，再点红圈里的 Tailscale（示意图）" },
+  tip: "托盘图标变亮/出现 Connected 就说明登录成功了。",
+  choices: [
+    { label: "登录了", next: "w2" },
+    { label: "托盘找不到", kind: "quiet", next: "x-w1" }
+  ]
+},
+
+"x-w1": { stage: "慢一点", phase: "run", title: "托盘里找不到 Tailscale",
+  body: ["① 开始菜单搜 Tailscale 把它打开一次；② 右下角可能有向上箭头 ^，点开隐藏图标面板才能看到（就是图中红圈那个）；③ 还是没登录的话，右键图标选 Log in 再登一次。"],
+  choices: [{ label: "回去再看", next: "w1" }]
+},
+
+w2: { stage: "基站", step: 7, total: 15, phase: "run",
+  title: "Windows：开 IP 转发",
+  body: ["这一步不开，电脑会宣告网段但不转发。管理员 CMD 粘贴下面这条，然后重启电脑。"],
+  cmd: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" /v IPEnableRouter /t REG_DWORD /d 1 /f',
+  fig: { src: "assets/tutor/win-base/02-cmd-admin.jpg", cap: "图：管理员命令提示符里跑完，看到「操作成功完成。」就对了（示意图）" },
+  tip: "重启之后才生效；重启完看一眼托盘，Tailscale 要还是 Connected 状态。",
+  why: "Windows 默认不转发别人的包；开了 IP 转发，PS5 的流量才能借这台电脑进出。",
+  choices: [
+    { label: "跑完并重启了", next: "w3" },
+    { label: "不会开管理员 CMD", kind: "quiet", next: "x-w2" }
+  ]
+},
+
+"x-w2": { stage: "慢一点", phase: "run", title: "命令行怎么开",
+  body: ["开始菜单搜 cmd → 右键「命令提示符」→ 点「以管理员身份运行」→ 粘贴 → 回车。看到「操作成功完成。」就对了。"],
+  fig: { src: "assets/tutor/win-base/05-open-cmd-admin.jpg", cap: "图：开始菜单搜 cmd，右键选「以管理员身份运行」（示意图）" },
+  choices: [{ label: "回去试", next: "w2" }]
+},
+
+b2: { stage: "基站", step: 6, total: 15, kicker: "关键一步", phase: "run",
+  title: "把 PS5 的 IP 记下来", type: "input", field: "ip",
+  body: ["PS5 主界面 → 右上角齿轮（设置）→ <b>网络</b> → <b>查看连接状态</b>。", "找到 <b>IPv4 地址</b> 那一行（图里红圈），照着屏幕上的数字填进来就好，一个点一个点输。"],
+  fig: { src: "assets/tutor/android-base/06-ps5-ipv4.jpg", cap: "图：PS5「查看连接状态」，红圈里就是 IPv4 地址（示例值 192.168.1.224）" },
+  label: "PS5 的 IPv4", placeholder: "192.168.1.224",
+  hint: "照着屏幕上的数字输就好，不用自己算网段，下一步会自动帮你生成",
+  why: "后面 PXPlay 和网段都要用这串 IP，填错一个数字就会连不上。",
+  choices: [{ label: "填好了，下一步", next: function (a) { return a.base === "Windows" ? "w1" : "aW"; } }]
+},
+
+aS: { stage: "基站", step: 8, total: 15, phase: "run",
+  title: "设置页点 Subnet routing",
+  body: ["往下翻，找到红圈里的 <b>Subnet routing</b>，点进去。"],
+  fig: { src: "assets/tutor/android-base/03-settings-subnet-routing.jpg", cap: "图：设置页，红圈是 Subnet routing" },
+  choices: [
+    { label: "进去了", next: "aSub" },
+    { label: "找不到这一项", kind: "quiet", next: "x-settings" }
+  ]
+},
+
+"x-settings": { stage: "慢一点", phase: "run", title: "Subnet routing 在设置里的位置",
+  body: ["在 Tailnet lock 下面、Permissions 上面，大约页面中下部；把设置页往上滑一滑。"],
+  choices: [{ label: "回去找", next: "aS" }]
+},
+
+aSub: { stage: "基站", step: 8, total: 15, phase: "run",
+  title: "点 Add route",
+  body: ["进到 Subnet routes 页面，往下看，红圈那个 <b>+ Add route</b> 点一下。", "最上面 Use Tailscale subnets 的开关不用动。"],
+  fig: { src: "assets/tutor/android-base/04-subnet-routes.jpg", cap: "图：Subnet routes 页面，红圈是 + Add route" },
+  choices: [
+    { label: "点了", next: "aR" },
+    { label: "页面里没有 Add route", kind: "quiet", next: "x-sub" }
+  ]
+},
+
+"x-sub": { stage: "慢一点", phase: "run", title: "Add route 在页面下半截",
+  body: ["标题 Advertised routes 下面就是 + Add route；没有的话，去应用商店把 Tailscale 更新到最新版再来。"],
+  choices: [{ label: "回去看", next: "aSub" }]
+},
+
+aR: { stage: "基站", step: 8, total: 15, kicker: "关键一步", phase: "run",
+  title: "复制网段，粘贴进弹窗", copynet: true,
+  body: ["网段已经按你的 PS5 IP 自动算好啦，把下面这串<b>复制</b>，粘贴到弹窗里就好。", "你填的 PS5：<b>{ip}</b>"],
+  fig: { src: "assets/tutor/android-base/05-add-route-dialog.jpg", cap: "图：弹窗里粘贴后点红圈里的 OK" },
+  hint: "自动规则：PS5 的 IP 最后一段换成 0/24",
+  why: "网段告诉 Tailscale 你家这一整段设备都要能访问，.0/24 表示 192.168.1.1 到 192.168.1.254 这一整段。",
+  choices: [
+    { label: "粘贴好，点过 OK 了", next: "b3a" },
+    { label: "网段和 IP 有什么区别？", kind: "quiet", next: "x-route" }
+  ]
+},
+
+"x-route": { stage: "慢一点", phase: "run", title: "IP 是一台，网段是一段",
+  body: ["{ip} 是 PS5 自己；192.168.1.0/24 是「192.168.1.x 这一整段」。末尾要是 0，不是 224 哦。"],
+  choices: [{ label: "懂了，回去填", next: "aR" }]
+},
+
+w3: { stage: "基站", step: 8, total: 15, kicker: "关键一步", phase: "run",
+  title: "Windows：复制命令跑一下", copynet: true,
+  body: ["开始菜单搜 <b>PowerShell</b> → 右键「Windows PowerShell」→ 选<b>以管理员身份运行</b> → 粘贴下面这条命令，回车（网段已按你的 PS5 IP 自动生成）。"],
+  cmdTpl: "tailscale up --advertise-routes={net}",
+  fig: { src: "assets/tutor/win-base/03-powershell-routes.jpg", cap: "图：管理员 PowerShell 里粘贴命令回车，没有报错就是成功（示意图，示例网段 192.168.1.0/24）" },
+  hint: "自动规则：PS5 的 IP 最后一段换成 0/24",
+  why: "Windows 版没有 App 里的 Add route 按钮，只能在命令行宣告，效果一样。",
+  choices: [
+    { label: "跑完了", next: "b3a" },
+    { label: "不会开管理员 PowerShell", kind: "quiet", next: "x-ps" },
+    { label: "提示找不到命令", kind: "quiet", next: "x-w3" }
+  ]
+},
+
+"x-ps": { stage: "慢一点", phase: "run", title: "怎么打开管理员 PowerShell",
+  body: ["① 点任务栏的开始按钮（四个方块）；② 直接打字搜索 <b>PowerShell</b>；③ 在结果里右键「Windows PowerShell」（或「终端」）→ 点<b>以管理员身份运行</b>；④ 弹出「是否允许此应用对你的设备进行更改」点<b>是</b>；⑤ 窗口标题前面带「管理员」就对了。"],
+  choices: [{ label: "打开了，回去粘贴", next: "w3" }]
+},
+
+"x-w3": { stage: "慢一点", phase: "run", title: "找不到 tailscale 命令",
+  body: ["关掉 PowerShell 重开；还不行用完整路径：C:\\Program Files\\Tailscale\\tailscale.exe up --advertise-routes={net}"],
+  choices: [{ label: "回去试", next: "w3" }]
+},
+
+b3a: { stage: "基站", step: 9, total: 15, phase: "run",
+  title: "打开后台，点蓝色 Subnets 那台的三个点",
+  body: ["用任意设备（手机 / 电脑都行）打开后台（链接在下面），登录同一个账号。", "在设备列表找到带<b>蓝色 Subnets 标签</b>的那台（不一定是安卓，哪台都行）。", "<b>蓝色标签不用点</b>，点它右边那个 <b>⋯</b>（红圈）就好。"],
+  tip: "后台要用和 App 里<b>一样的方式</b>登录（App 用 GitHub，网页也点 GitHub；邮箱对邮箱），不然进的是另一个账号，会看不到设备。",
+  fig: { src: "assets/tutor/android-base/07-machines-list.jpg", cap: "图：Machines 列表，蓝色 Subnets 标签不用点，点红圈里的 ⋯" },
+  links: [{ label: "打开 Tailscale 后台", sub: "login.tailscale.com/admin/machines", href: "https://login.tailscale.com/admin/machines" }],
+  why: "App 里 Add route 只是声明，后台点同意才真的放行。",
+  choices: [
+    { label: "点开了菜单", next: "b3b" },
+    { label: "找不到蓝色 Subnets 标签", kind: "quiet", next: "x-b3" }
+  ]
+},
+
+b3b: { stage: "基站", step: 9, total: 15, phase: "run",
+  title: "点 Edit route settings",
+  body: ["弹出菜单里，点红下划线那项 <b>Edit route settings…</b>"],
+  fig: { src: "assets/tutor/android-base/08-machines-menu.jpg", cap: "图：菜单，红线标的是 Edit route settings…" },
+  choices: [{ label: "点开了", next: "b3c" }]
+},
+
+b3c: { stage: "基站", step: 9, total: 15, phase: "run",
+  title: "勾上网段，点 Save",
+  body: ["窗口里 Subnet routes 下面，勾上你刚填的那个网段（红圈）。", "再点右下角红圈里的 <b>Save</b>。"],
+  fig: { src: "assets/tutor/android-base/09-approve-modal.jpg", cap: "图：勾上 192.168.1.0/24，点右下角 Save" },
+  tip: "回到设备列表看到 <b>Subnets</b> 蓝标就生效了。",
+  choices: [
+    { label: "点过 Save 了", next: function (a) { return a.base === "Windows" ? "w4" : "a3"; } },
+    { label: "找不到网段勾选框", kind: "quiet", next: "x-b3" }
+  ]
+},
+
+"x-b3": { stage: "慢一点", phase: "run", title: "看不到蓝色 Subnets 标签",
+  body: ["说明前面 Add route 那步没生效：回 App 里确认网段已经加进去（Subnet routes 页面能列出 192.168.x.0/24），后台刷新一下再看。蓝色标签就是「这台设备宣告了网段」。"],
+  choices: [{ label: "回去再试", next: "b3a" }]
+},
+
+a3: { stage: "基站", step: 10, total: 15, phase: "run",
+  title: "让手机一直醒着",
+  body: ["手机息屏后系统容易把后台关掉，Tailscale 一断，外面就连不上啦。跟着下面一步步放开省电限制就好。"],
+  numbered: true,
+  bullets: [
+    { icon: "check", text: "打开手机<b>设置</b>（下拉通知栏里的齿轮也行）" },
+    { icon: "check", text: "找到<b>应用</b>或<b>应用管理</b>，点进去" },
+    { icon: "check", text: "在列表里找 <b>Tailscale</b>（找不到就在顶部搜索框搜名字）" },
+    { icon: "check", text: "点进它的<b>应用信息</b>，找<b>电池</b>或<b>省电策略</b>" },
+    { icon: "check", text: "选<b>无限制 / 不限制 / 允许后台活动</b>（不同手机叫法不同）" },
+    { icon: "check", text: "回到应用信息页，把<b>自启动</b>（或「允许后台运行」）打开" },
+    { icon: "check", text: "再回到<b>最近任务</b>界面，把 Tailscale 的卡片下拉/长按锁定，防止被系统清掉" },
+    { icon: "check", text: "最后回到 Tailscale 看一眼，开关还是 <b>Connected</b> 就对了" }
+  ],
+  tip: "长期放着，别带出门。它一休眠，你在外面立刻断。",
+  why: "安卓省电会掐掉后台网络，Tailscale 掉线后整条链路就断了，所以要把电池限制关掉。",
+  choices: [{ label: "设好了", next: "v0" }, { label: "手机没这个选项", kind: "quiet", next: "v0" }]
+},
+
+v0: { stage: "基站", step: 10, total: 15, kicker: "这一段收尾", phase: "run",
+  title: "基站这边齐了",
+  body: ["Tailscale 在线、网段已批准、PS5 的 IP 记下了，这就够了。"],
+  bullets: [
+    { icon: "check", text: "Tailscale 是 <b>Connected</b>，设备列表有绿点" },
+    { icon: "check", text: "后台那条网段是 <b>Approved</b>" },
+    { icon: "check", text: "PS5 的 IP：<b>{ip}</b>" }
+  ],
+  folds: [
+    { q: "为什么非要这么绕？", a: "索尼要求第一次连接两台设备在同一个 WiFi，人在外地做不到。Tailscale 在你家网络和外面设备之间拉一条隐形网线，能装软件的那台设备当基站，把你家网段的大门打开。不花钱、不用公网 IP。" },
+    { q: "最容易踩的 6 个坑", a: "① 网段照抄别人家的；② 后台没批准；③ 8 位码过期；④ Tailscale 和加速器打架；⑤ 接收端开热点；⑥ NAT4 基本连不上。" }
+  ],
+  choices: [
+    { label: "去连手机", next: function (a) { return a.who === "friend" ? "f0" : "c0"; } },
+    { label: "有一步没做成", kind: "quiet", next: "t0" }
+  ]
+},
+
+w4: { stage: "基站", step: 10, total: 15, phase: "run",
+  title: "让电脑不要睡着",
+  body: ["设置 → 系统 → <b>电源和电池</b> → 屏幕和睡眠 →「使我的设备在以下时间后进入睡眠状态」改成 <b>从不</b>。笔记本会有「接通电源时 / 使用电池时」两栏，都改成从不。"],
+  fig: { src: "assets/tutor/win-base/04-power-sleep.jpg", cap: "图：设置 → 系统 → 电源和电池，把睡眠改成「从不」（示意图）" },
+  tip: "笔记本记得插着电，合盖的话把「合盖时」也设成不采取任何操作。",
+  why: "电脑一睡眠，Tailscale 就掉线，你在外面立刻连不上。",
+  choices: [
+    { label: "设好了", next: "v0" },
+    { label: "还是连不上，放行防火墙", kind: "quiet", next: "wF" }
+  ]
+},
+
+wF: { stage: "基站", step: 10, total: 15, phase: "run",
+  title: "Windows：放行防火墙（可选）",
+  body: ["后台批准了还连不上，多半是 Windows 防火墙拦了 Tailscale。管理员 PowerShell 粘贴下面这条，回车即可。"],
+  cmd: 'netsh advfirewall firewall add rule name="Tailscale" dir=in action=allow program="C:\\Program Files\\Tailscale\\tailscaled.exe" enable=yes profile=any',
+  tip: "看到「确定。」就是加好了。",
+  choices: [
+    { label: "加好了，回去", next: "w4" },
+    { label: "还是连不上", kind: "quiet", next: "t0" }
+  ]
+},
+
+/* ---------- 接收端 ---------- */
+c0: { stage: "接收端", step: 11, total: 15, kicker: "最后一段", phase: "run",
+  title: "你拿什么连？", body: ["第一次注册记得在家里、PS5 旁边做哦，之后出门才能连。"], layout: "grid",
+  choices: [
+    { label: "安卓手机", sub: "PXPlay", icon: "android", set: { client: "安卓" }, next: "c1" },
+    { label: "iPhone / iPad", sub: "要外区账号", icon: "phone", set: { client: "iOS" }, next: "i1" },
+  ]
+},
+
+c1: { stage: "接收端", step: 11, total: 15, phase: "run",
+  title: "装 PXPlay 和 Tailscale", body: ["安卓可以在 Google Play 买 PXPlay，也可以找我要（给个好评就好）；装不上的话下面有免费替代。这台手机如果还没装 Tailscale，下面也有链接，和基站用同一个 App。"],
+  downloads: [
+    { label: "Google Play · PXPlay", sub: "需外网环境", tag: "正版", icon: "android", href: "https://play.google.com/store/apps/details?id=psplay.grill.com" },
+    { label: "Chiaki-ng · 免费替代", sub: "开源，功能少一些", tag: "免费", icon: "download", href: "https://github.com/streetpea/chiaki-ng/releases" },
+    { label: "Tailscale · 接收端没装先下", sub: "国内镜像，和基站同一个 App", tag: "备用", icon: "download", href: "https://ghfast.top/" + APK }
+  ],
+  why: "官方 App 异地用不了，因为它靠 PSN 找主机；PXPlay 可以直接填 IP，所以远程都用它。",
+  choices: [{ label: "装好了", next: "cW" }]
+},
+
+/* 安卓接收端：打开 → Log in → 登录同账号 → 设置 → 开使用子网 */
+
+cW: { stage: "接收端", step: 12, total: 15, phase: "run",
+  title: "打开 Tailscale，点 Log in",
+  body: ["接收端第一次打开也是欢迎页，点中间蓝色的 <b>Log in</b>（红圈），就会跳到登录页啦。"],
+  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "图：Welcome to Tailscale，红圈是 Log in 按钮" },
+  choices: [
+    { label: "点了，到登录页了", next: "c2" },
+    { label: "已经登录过了 / 没有这个画面", kind: "quiet", next: "cS" }
+  ]
+},
+
+/* 安卓接收端：登录后开「使用子网」 */
+cS: { stage: "接收端", step: 12, total: 15, phase: "run",
+  title: "登录后，点右上角橙色图标",
+  body: ["登录完回到主界面：左上角开关打开，下面显示 <b>Connected</b>（没连就点一下开关）。", "然后点右上角<b>箭头指的橙色图标</b>进设置。"],
+  fig: { src: "assets/tutor/android-client/03-connected-settings.jpg", cap: "图：登录后的主界面，箭头指右上角要点的橙色图标（进设置）" },
+  tip: "登录后的主界面和设备列表，右上角都有这个图标。",
+  choices: [
+    { label: "进设置了", next: "cS2" },
+    { label: "找不到齿轮 / 没反应", kind: "quiet", next: "x-cS" }
+  ]
+},
+
+"x-cS": { stage: "慢一点", phase: "run", title: "齿轮在右上角",
+  body: ["登录后的主界面右上角就是齿轮；点不动就把 App 划掉重启，再登录一次。"],
+  choices: [{ label: "回去找", next: "cS" }]
+},
+
+cS2: { stage: "接收端", step: 13, total: 15, phase: "run",
+  title: "点 Subnet routing",
+  body: ["在设置页往下找，点红圈里的 <b>Subnet routing</b>。"],
+  fig: { src: "assets/tutor/android-client/01-settings-subnet-routing.jpg", cap: "图：Settings 页，红圈是 Subnet routing" },
+  choices: [
+    { label: "进去了", next: "cS3" },
+    { label: "找不到这一项", kind: "quiet", next: "x-cS2" }
+  ]
+},
+
+"x-cS2": { stage: "慢一点", phase: "run", title: "Subnet routing 在设置里的位置",
+  body: ["在 Tailnet lock 下面、Permissions 上面；把设置页往上滑一滑，一般在页面中下部。"],
+  choices: [{ label: "回去找", next: "cS2" }]
+},
+
+cS3: { stage: "接收端", step: 13, total: 15, phase: "run",
+  title: "打开 Use Tailscale subnets",
+  body: ["把最上面 <b>Use Tailscale subnets</b> 点开（图里红圈），变成蓝色就好啦。", "下面的 <b>Add route 不用点</b>哦——那是基站要做的，接收端只开上面这个开关就好。"],
+  fig: { src: "assets/tutor/android-client/02-use-subnets.jpg", cap: "图：Subnet routes 页，红圈是 Use Tailscale subnets，下面的 Add route 不用碰" },
+  why: "基站把家里的网段宣告出来了，接收端点这个开关表示「我要用这些网段」，流量才会交给基站。",
+  choices: [
+    { label: "打开了", next: "c4" },
+    { label: "开关点不开", kind: "quiet", next: "x-cS3" }
+  ]
+},
+
+"x-cS3": { stage: "慢一点", phase: "run", title: "开关打不开",
+  body: ["先确认已经登录同一个账号；登好再回来开这个开关。打不开时退出 App 重进一次。"],
+  choices: [{ label: "回去试", next: "cS3" }]
+},
+
+i1: { stage: "接收端", step: 11, total: 15, phase: "run",
+  title: "iPhone：在外区商店下 Tailscale 和 PXPlay",
+  body: ["国区 App Store 没有 Tailscale，也没有 PXPlay，要用<b>美区或港区</b>的 Apple ID 去下。", "自己有外区账号就用自己的；没有的话可以联系我拿一个，<b>账号不免费</b>（QQ 2143742498）。"],
+  bullets: [
+    { icon: "check", text: "打开 App Store，点右上角<b>头像</b>，滑到最下面点<b>退出登录</b>" },
+    { icon: "check", text: "用<b>美区或港区 Apple ID</b> 登录 App Store（只在 App Store 里登）" },
+    { icon: "check", text: "在 App Store 搜 <b>Tailscale</b>，下载安装" },
+    { icon: "check", text: "再搜 <b>PXPlay</b>，购买并下载（解锁版，要花钱）" },
+    { icon: "check", text: "两个都装好后，切回<b>自己的 Apple ID</b> 就行" }
+  ],
+  tip: "千万记得：只在 App Store 里换账号，别去「设置 → iCloud」登录，会锁机的。没有外区账号可以找我买一个（不免费的）。",
+  why: "iOS 只能从 App Store 装软件，所以得先换成外区商店；Tailscale 和 PXPlay 国区都没有。",
+  choices: [
+    { label: "两个都装好了", next: "iW" },
+    { label: "没有外区账号 / 不会换", kind: "quiet", next: "x-i1" }
+  ]
+},
+
+"x-i1": { stage: "慢一点", phase: "run", title: "没有美区/港区账号怎么办",
+  body: ["自己在 App Store 里注册外区账号比较麻烦，可以直接联系我 <b>QQ 2143742498</b> 拿一个美区/港区账号，<b>不免费</b>，按个卖。", "拿到后按上一页第 1~3 步操作，只在 App Store 里登录，千万别碰 iCloud。"],
+  choices: [{ label: "回去照着做", next: "i1" }]
+},
+
+iW: { stage: "接收端", step: 12, total: 15, phase: "run",
+  title: "iPhone：打开 Tailscale，点 Log in",
+  body: ["第一次打开是这个欢迎页：点中间蓝色的 <b>Log in</b> 按钮（红圈），才会跳到登录页。"],
+  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "图：Welcome to Tailscale 欢迎页，红圈是 Log in 按钮" },
+  choices: [
+    { label: "点了，到登录页了", next: "iL" },
+    { label: "已经登录过了 / 没有这个画面", kind: "quiet", next: "iS" }
+  ]
+},
+
+iL: { stage: "接收端", step: 12, total: 15, phase: "run",
+  title: "iPhone：登同一个账号",
+  body: ["登录方式和基站一样，要登<b>同一个账号</b>哦，这样才看得到家里那台基站。"],
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：登录页，和基站登同一个账号" },
+  tip: "登录后如果弹出「添加 VPN 配置」，点允许；顶部状态栏出现 <b>VPN</b> 图标才算连上，没出现就回首页把开关打开。",
+  choices: [
+    { label: "登录了", next: "iS" },
+    { label: "看不到基站", kind: "quiet", next: "x-c2" }
+  ]
+},
+
+c2: { stage: "接收端", step: 12, total: 15, phase: "run",
+  title: "登同一个账号", body: ["登录方式和基站一样，要登<b>同一个账号</b>哦，这样才看得到家里那台基站。"],
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：登录页，和基站登同一个账号" },
+  choices: [
+    { label: "登录了", next: "cS" },
+    { label: "看不到基站", kind: "quiet", next: "x-c2" }
+  ]
+},
+
+"x-c2": { stage: "慢一点", phase: "run", title: "先确认是同一个账号",
+  body: ["同一个邮箱 / GitHub 登进去，基站那台要有绿色在线点。"],
+  choices: [{ label: "回去看", next: "c2" }]
+},
+
+iS: { stage: "接收端", step: 13, total: 15, phase: "run",
+  title: "iPhone：打开「使用子网」",
+  body: ["Tailscale → 右上角头像 / 设置 → 点 <b>Subnet Routing</b>（图里中间那行）→ 把<b>使用子网 / Use subnets</b>打开。", "<b>Add route 不用点</b>哦，那是基站要做的。"],
+  fig: { src: "assets/tutor/ios-client/04-settings-subnet.jpg", cap: "图：iOS 的 Tailscale 设置页，点 Subnet Routing" },
+  tip: "开关打开后再往下走。",
+  choices: [
+    { label: "打开了", next: "c4" },
+    { label: "找不到这个选项", kind: "quiet", next: "x-c3" }
+  ]
+},
+
+"x-c3": { stage: "慢一点", phase: "run", title: "iOS 入口在右上角头像",
+  body: ["Tailscale 首页右上角点头像（或设置）→ 找 Subnet routing → 打开使用子网开关。"],
+  choices: [{ label: "回去找", next: "iS" }]
+},
+
+c4: { stage: "接收端", step: 14, total: 15, phase: "run",
+  title: "注册 PS5（8 位码）",
+  body: ["这一步其实很简单：手机和 PS5 连<b>同一个 WiFi</b>（同一个路由器）就好，手机先别用流量。", "之前已经用 PXPlay 注册过这台 PS5 的话，直接点下面「已经注册过了」跳过就行。"],
+  bullets: [
+    { icon: "check", text: "手机连上家里的 WiFi，跟 PS5 是同一个路由器" },
+    { icon: "check", text: "打开 PXPlay，点主界面的 <b>REGISTER</b>（注册主机）" },
+    { icon: "check", text: "PS5 主界面 → 设置 → 系统 → 远程游玩 → <b>关联设备</b>，屏幕会出现 8 位配对码" },
+    { icon: "check", text: "把这 8 位数字填进 PXPlay，点 <b>OK / 确认</b>" },
+    { icon: "check", text: "如果提示 <b>not found</b>：点 YES，手动填 PS5 的 IP：<b>{ip}</b>" },
+    { icon: "check", text: "等它配对完成，主机就会出现在列表里" }
+  ],
+  tip: "码只有几分钟有效，过期回 PS5 重新点「关联设备」。",
+  why: "第一次配对要和 PS5 在同一个局域网，这是索尼的限制；配对成功后出门才能用远程连接。",
+  folds: [
+    { q: "注册失败怎么排？", a: "① 码过期重拿；② 手机要和 PS5 同 WiFi；③ PXPlay 清除数据再来；④ 还不行用手动注册，填 PSN 账号 ID。" }
+  ],
+  choices: [
+    { label: "配对成功", next: function (a) { return a.client === "iOS" ? "iP1" : "c5a"; } },
+    { label: "已经注册过了，跳过", kind: "quiet", next: function (a) { return a.client === "iOS" ? "iP1" : "c5a"; } },
+    { label: "配对失败", kind: "quiet", next: "x-c4" }
+  ]
+},
+
+"x-c4": { stage: "慢一点", phase: "run", title: "配对失败，按顺序排",
+  body: ["回 PS5 重新点「关联设备」拿新码；确认在同一 WiFi；PXPlay 设置里清除数据再来。"],
+  choices: [{ label: "再试一次", next: "c4" }]
+},
+
+c5a: { stage: "接收端", step: 15, total: 15, phase: "run",
+  title: "回到 PXPlay 主页，点远程连接",
+  body: ["注册好之后，回到 PXPlay 的主页面（蓝底、有「本地连接」「远程连接」两个按钮的那页）。", "点下面红圈里的 <b>远程连接</b>。"],
+  fig: { src: "assets/tutor/android-client/04-main-remote.jpg", cap: "图：PXPlay 主页面，红圈是「远程连接」" },
+  why: "本地连接只在同一个 WiFi 下用；在外面玩要用远程连接。",
+  choices: [
+    { label: "点了，弹出输入框", next: "c5b" },
+    { label: "页面不一样 / 没反应", kind: "quiet", next: "x-c5" }
+  ]
+},
+
+"x-c5": { stage: "慢一点", phase: "run", title: "主页面长这样",
+  body: ["PXPlay 打开后是蓝色主页，中间有「本地连接」和「远程连接」两个按钮；没有的话退出重开一次。"],
+  choices: [{ label: "回去看", next: "c5a" }]
+},
+
+c5b: { stage: "接收端", step: 15, total: 15, phase: "run",
+  title: "把之前填的 IP 复制进去", copyip: true,
+  body: ["会弹出一个框：「如果要通过网络玩游戏，请输入 PlayStation 的 IP 或路由器的公共 IP」。", "点下面<b>复制</b>，把第 6 步你填的那个 IPv4 粘进去就好（<b>不带 /24</b>，网段才带），再点红圈里的 <b>确定</b>。"],
+  fig: { src: "assets/tutor/android-client/05-input-ip.jpg", cap: "图：输入 PS5 的 IP（示例 192.168.10.224），红圈是「确定」" },
+  tip: "填错了会连不上；IP 后来变了就回第 6 步再看一眼。",
+  choices: [
+    { label: "填好，点了确定", next: "c5c" },
+    { label: "不知道填哪个 IP", kind: "quiet", next: "x-c5b" }
+  ]
+},
+
+"x-c5b": { stage: "慢一点", phase: "run", title: "填的就是 PS5 的 IP",
+  body: ["这里填的是 PS5 主机自己的 IP（第 6 步让你记的那串，你现在填的是 <b>{ip}</b>），不是基站地址，也不是网段。忘了就回 PS5：设置 → 网络 → 查看连接状态 → IPv4 地址。"],
+  choices: [{ label: "回去填", next: "c5b" }]
+},
+
+c5c: { stage: "接收端", step: 15, total: 15, phase: "run",
+  title: "选「唤醒并连接」或「仅连接」",
+  body: ["如果弹出「唤醒 PlayStation?」：", "PS5 在待机/休息模式 → 点 <b>唤醒并连接</b>（最多等一分钟）；PS5 已经开着 → 点 <b>仅连接</b>。"],
+  fig: { src: "assets/tutor/android-client/06-wake-dialog.jpg", cap: "图：唤醒提示，按 PS5 状态选「仅连接」或「唤醒并连接」" },
+  tip: "用手机流量测，能连上有画面就说明真的通了。",
+  choices: [
+    { label: "连上了，有画面", next: "done" },
+    { label: "连不上", kind: "quiet", next: "t0" }
+  ]
+},
+
+/* iOS 的 PXPlay 远程连接：连接方式→手动→填 IP→唤醒 */
+iP1: { stage: "接收端", step: 15, total: 15, phase: "run",
+  title: "iPhone：远程连接点「手动」",
+  body: ["注册好回到 PXPlay 主页（蓝底、左上角写着「主页」），点下面的 <b>远程连接</b>。", "弹出「连接方式 · 您想如何连接？」时，点中间的 <b>手动</b>。"],
+  fig: { src: "assets/tutor/ios-client/01-connect-method.jpg", cap: "图：连接方式弹窗，选「手动」" },
+  why: "自动会去走索尼的服务器发现主机；手动直接用你填的 IP，远程更稳。",
+  choices: [
+    { label: "点了手动", next: "iP2" },
+    { label: "没有这个弹窗", kind: "quiet", next: "iP1" }
+  ]
+},
+
+iP2: { stage: "接收端", step: 15, total: 15, phase: "run",
+  title: "iPhone：手动远程连接填 IP", copyip: true,
+  body: ["弹出「手动远程连接：如果要通过互联网进行游戏，请输入游戏主机的 IP 或路由器的公共 IP」。", "点下面<b>复制</b>，把第 6 步你填的 IPv4 粘进去，再点 <b>确定</b>。"],
+  fig: { src: "assets/tutor/ios-client/02-manual-ip.jpg", cap: "图：手动远程连接，填 PS5 的 IP，点「确定」" },
+  tip: "填的是 PS5 自己的 IP，不带 /24。",
+  choices: [
+    { label: "填好，点了确定", next: "iP3" },
+    { label: "不知道填哪个 IP", kind: "quiet", next: "x-c5b" }
+  ]
+},
+
+iP3: { stage: "接收端", step: 15, total: 15, phase: "run",
+  title: "iPhone：选「只需连接」或「唤醒并连接」",
+  body: ["弹出「唤醒游戏主机？」：", "PS5 在休息模式 → 点 <b>唤醒并连接</b>（最多等一分钟）；PS5 已经开着 → 点 <b>只需连接</b>。"],
+  fig: { src: "assets/tutor/ios-client/03-wake.jpg", cap: "图：唤醒提示，按 PS5 状态选" },
+  tip: "用手机流量测，能连上有画面就说明通了。",
+  choices: [
+    { label: "连上了，有画面", next: "done" },
+    { label: "连不上", kind: "quiet", next: "t0" }
+  ]
+},
+
+/* ---------- 朋友 ---------- */
+f0: { stage: "朋友", step: 11, total: 15, phase: "run",
+  title: "朋友：装好软件，登同一个账号",
+  body: ["朋友那台手机先在应用商店装好 <b>Tailscale</b> 和 <b>PXPlay</b>（安卓在 Google Play，iPhone 要美区/港区，装法见前面接收端那段）。", "打开 Tailscale，用<b>和基站同一个账号</b>登录（GitHub 对 GitHub、邮箱对邮箱）。"],
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：登录页，朋友登和基站同一个账号" },
+  tip: "只借给信任的人，账号里有你所有设备；用完在后台把这台设备删掉。",
+  choices: [
+    { label: "登录好了", next: "f1" },
+    { label: "看不到基站", kind: "quiet", next: "x-c2" }
+  ]
+},
+
+f1: { stage: "朋友", step: 11, total: 15, phase: "run",
+  title: "朋友：点右上角橙色图标",
+  body: ["登录完回到主界面：左上角开关打开，下面显示 <b>Connected</b>。", "点右上角<b>箭头指的橙色图标</b>进设置。"],
+  fig: { src: "assets/tutor/android-client/03-connected-settings.jpg", cap: "图：登录后的主界面，箭头指右上角要点的橙色图标" },
+  choices: [{ label: "进设置了", next: "f2" }]
+},
+
+f2: { stage: "朋友", step: 12, total: 15, phase: "run",
+  title: "朋友：点 Subnet routing",
+  body: ["在设置页往下找，点红圈里的 <b>Subnet routing</b>。"],
+  fig: { src: "assets/tutor/android-client/01-settings-subnet-routing.jpg", cap: "图：Settings 页，红圈是 Subnet routing" },
+  choices: [{ label: "进去了", next: "f3" }]
+},
+
+f3: { stage: "朋友", step: 13, total: 15, phase: "run",
+  title: "朋友：打开 Use Tailscale subnets",
+  body: ["把最上面 <b>Use Tailscale subnets</b> 点开（图里红圈），变成蓝色就好啦。", "下面的 <b>Add route 不用点</b>哦，那是基站要做的。"],
+  fig: { src: "assets/tutor/android-client/02-use-subnets.jpg", cap: "图：Subnet routes 页，红圈是 Use Tailscale subnets" },
+  choices: [{ label: "打开了", next: "f4" }]
+},
+
+f4: { stage: "朋友", step: 14, total: 15, phase: "run",
+  title: "朋友：注册你的 PS5",
+  body: ["在你家、和 PS5 连<b>同一个 WiFi</b> 注册最稳；已经出门了就在 PXPlay 里手动注册，填 8 位码。"],
+  bullets: [
+    { icon: "check", text: "打开 PXPlay，点 <b>REGISTER</b>" },
+    { icon: "check", text: "PS5 → 设置 → 系统 → 远程游玩 → <b>关联设备</b>，屏幕出现 8 位码" },
+    { icon: "check", text: "把 8 位码填进 PXPlay，点 <b>OK</b>" },
+    { icon: "check", text: "提示 <b>not found</b> 就点 YES，手填 PS5 的 IP：<b>{ip}</b>" }
+  ],
+  tip: "码只有几分钟有效，过期回 PS5 重新点「关联设备」。",
+  choices: [
+    { label: "配对成功", next: "f5a" },
+    { label: "已经注册过了，跳过", kind: "quiet", next: "f5a" },
+    { label: "配对失败", kind: "quiet", next: "x-c4" }
+  ]
+},
+
+f5a: { stage: "朋友", step: 15, total: 15, phase: "run",
+  title: "朋友：远程连接点「远程连接」",
+  body: ["注册好回到 PXPlay 主页，点下面的 <b>远程连接</b>（下面以安卓 PXPlay 为例，iPhone 界面差不多）。"],
+  fig: { src: "assets/tutor/android-client/04-main-remote.jpg", cap: "图：PXPlay 主页面，红圈是「远程连接」" },
+  choices: [{ label: "点了，弹出输入框", next: "f5b" }]
+},
+
+f5b: { stage: "朋友", step: 15, total: 15, phase: "run",
+  title: "朋友：填 PS5 的 IP", copyip: true,
+  body: ["弹出的框里填 PS5 的 IP（点下面<b>复制</b>，不带 /24），再点<b>确定</b>。"],
+  fig: { src: "assets/tutor/android-client/05-input-ip.jpg", cap: "图：手动输入 PS5 的 IP（示例），红圈是「确定」" },
+  choices: [{ label: "填好，点了确定", next: "f5c" }]
+},
+
+f5c: { stage: "朋友", step: 15, total: 15, phase: "run",
+  title: "朋友：选「唤醒并连接」或「仅连接」",
+  body: ["PS5 在待机/休息模式 → 点 <b>唤醒并连接</b>；PS5 已经开着 → 点 <b>仅连接</b>。"],
+  fig: { src: "assets/tutor/android-client/06-wake-dialog.jpg", cap: "图：唤醒提示，按 PS5 状态选" },
+  choices: [
+    { label: "连上了，有画面", next: "done" },
+    { label: "连不上", kind: "quiet", next: "t0" }
+  ]
+},
+
+/* ---------- 本地 ---------- */
+l0: { stage: "本地", phase: "run",
+  title: "在家里玩，不用 Tailscale", body: ["同一 WiFi 下用 PXPlay 直连就行，不用 Tailscale。这段是准备知识和本地注册流程。"],
+  folds: [
+    { q: "要用的两个工具", a: "PXPlay（安卓付费，也可以找我要，给个好评就好）或官方 PS Remote Play（免费）。本地玩两个都能用。" },
+    { q: "NAT 类型怎么查", a: "PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。1/2/3 都能本地串，4 只能同 WiFi。" }
+  ],
+  choices: [{ label: "开始", next: "l1" }]
+},
+
+l1: { stage: "本地", step: 1, total: 5, phase: "run",
+  title: "打开 PXPlay，点 REGISTER PS", body: ["打开 PXPlay，点中间那个 <b>REGISTER PS</b> 按钮。"],
+  fig: { src: "assets/tutor/local/01-register.jpg", cap: "图：PXPlay 主界面，箭头指的 REGISTER PS" },
+  choices: [{ label: "点了", next: "l2" }]
+},
+
+l2: { stage: "本地", step: 2, total: 5, phase: "run",
+  title: "选择你的主机（PS4 / PS5）", body: ["注册界面会让你选主机，选 <b>PlayStation 5</b>。"],
+  fig: { src: "assets/tutor/local/02-choose-console.jpg", cap: "图：Register 界面，左边 PS4、右边 PS5" },
+  choices: [{ label: "选了 PS5", next: "l3" }]
+},
+
+l3: { stage: "本地", step: 3, total: 5, phase: "run",
+  title: "去 PS5 取 8 位配对码", body: ["PS5 → 设置 → 系统 → 远程游玩 → <b>关联设备</b>（启动远程游玩里勾上你要玩的账号，再点配对连接设备），屏幕出现 8 位码。", "把这 8 位数填进 PXPlay 的输入框，点 <b>REGISTER PS5</b>。"],
+  fig: { src: "assets/tutor/local/03-register-code.jpg", cap: "图：PXPlay 的 Register PS5 界面 + PS5 设置路径" },
+  tip: "手机和 PS5 必须在同一个 WiFi 下注册。",
+  choices: [{ label: "填好了", next: "l4" }]
+},
+
+l4: { stage: "本地", step: 4, total: 5, phase: "run",
+  title: "同一网络下配对成功", body: ["同一个网络下配对成功后，直接点主界面第一个 <b>LOCAL CONNECT</b> 就是本地连接。"],
+  fig: { src: "assets/tutor/local/04-paired.jpg", cap: "图：输入配对码后的样子 + 主页 LOCAL CONNECT" },
+  choices: [
+    { label: "配对成功了", next: "l5" },
+    { label: "报错了", kind: "quiet", next: "x-c4" }
+  ]
+},
+
+l5: { stage: "本地", step: 5, total: 5, phase: "run",
+  title: "点 LOCAL CONNECT 开始玩", body: ["点第一个 <b>LOCAL CONNECT</b> 就是本地连接；第二个 REMOTE CONNECT 是远程用的，本地不用管。"],
+  fig: { src: "assets/tutor/local/05-start.jpg", cap: "图：本地连接入口" },
+  choices: [
+    { label: "开了，能玩", next: "doneLocal" },
+    { label: "连不上", kind: "quiet", next: "t0" }
+  ]
+},
+
+doneLocal: { stage: "完成", kicker: "检查一下", phase: "end",
+  title: "本地连上了吗？",
+  body: ["手机和 PS5 在同一个 WiFi 下能连上、能操作，就算跑通啦。"],
+  bullets: [
+    { icon: "check", text: "能进这个页面" },
+    { icon: "check", text: "PXPlay 里配对成功" },
+    { icon: "check", text: "点 LOCAL CONNECT 能进画面" }
+  ],
+  folds: [
+    { q: "画质怎么设置最稳？", a: "1080p、60 帧，码率手动 15000–20000，HDR 和 HEVC 先关掉。" },
+    { q: "配对码老是报错？", a: "码只有几分钟有效；手机和 PS5 必须连同一个 WiFi；PXPlay 清除数据再来。" }
+  ],
+  choices: [
+    { label: "通了，就这样", next: "after" },
+    { label: "没通，帮我看看", kind: "quiet", next: "t0" }
+  ]
+},
+
+/* ---------- 验收 / 售后 ---------- */
+done: { stage: "完成", kicker: "检查一下", phase: "end",
+  title: "能玩了吗？", body: ["三条都对上就算跑通，缺任何一条立刻找我。"],
+  bullets: [
+    { icon: "check", text: "能进这个页面" },
+    { icon: "check", text: "能找到并装上要用的软件" },
+    { icon: "check", text: "按教程走完，能在外面连上 PS5" }
+  ],
+  folds: [
+    { q: "一定要买 PXPlay 吗？", a: "官方 PS Remote Play 免费，但首次连接强制同一 WiFi，异地做不到，所以远程用 PXPlay。" },
+    { q: "怎么查 NAT？", a: "PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。1/2/3 能连，4 基本连不上。" },
+    { q: "为什么填完网段没反应？", a: "App 里 Add route 只是声明，还要去后台 Edit route settings 批准。" },
+    { q: "基站用什么设备？", a: "一直开着的电脑最稳；安卓手机记得长时间开着、电池无限制、别带出门。" },
+    { q: "配对码老是报错？", a: "8 位码几分钟有效；第二次注册要和 PS5 同 WiFi。" },
+    { q: "一直卡在「正在连接」？", a: "PXPlay 清除数据重来；确认 Tailscale 和加速器没同时开。" },
+    { q: "能和朋友一起玩吗？", a: "可以，PS5 把你主号设为常用主机，朋友登副号串流。" },
+    { q: "画质怎么最稳？", a: "1080p 60 帧，码率 15000–20000，HDR 和 HEVC 先关。" },
+    { q: "会不会封号？", a: "串流是自己账号看自己主机，正常使用不涉及封号。" }
+  ],
+  choices: [{ label: "通了，就这样", next: "after" }, { label: "没通，帮我看看", kind: "quiet", next: "t0" }]
+},
+
+after: { stage: "售后", kicker: "售后与联系", phase: "end",
+  title: "之后有问题怎么办", body: ["确认收货不是结束，7 天内我都管。"],
+  bullets: [
+    { icon: "clock", text: "确认收货后 <b>7 天内免费答疑</b>；掉线免费重连一次" },
+    { icon: "warn", text: "不含：路由器故障、PS5 系统更新、NAT4 网络" },
+    { icon: "check", text: "退款：只有设备不允许、没看注意事项、实测跑不通才批" },
+    { icon: "check", text: "串流成功但画面帧数问题不退，那跟组网无关" },
+    { icon: "check", text: "全程只有教程费，没有二次收费" },
+    { icon: "key", text: "担心安全：官方开源软件，不收集密码，链接都从官方来" }
+  ],
+  links: [{ label: "加 QQ 2143742498", sub: "买账号、退款、换密码都找他", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" }],
+  choices: [{ label: "回到开头", next: "g0" }]
+},
+
+/* ---------- 排查 ---------- */
+t0: { stage: "排查", kicker: "先定位", phase: "run",
+  title: "卡在哪一种？", body: ["选一个最像的，我只问这一条线。"], layout: "grid",
+  choices: [
+    { label: "完全连不上", sub: "报错 / 一直转圈", icon: "alert", next: "t1" },
+    { label: "连上但卡", sub: "马赛克 / 掉帧", icon: "wifi", next: "t2" },
+    { label: "玩一会儿断", sub: "掉线重连", icon: "tv", next: "t3" },
+    { label: "注册就失败", sub: "8 位码不过", icon: "phone", next: "t4" }
+  ]
+},
+
+t1: { stage: "排查", phase: "run", title: "连不上，按顺序看",
+  bullets: [
+    { icon: "check", text: "基站 Tailscale 还在线吗（绿点 / Connected）" },
+    { icon: "check", text: "PS5 现在的 IP 变了没，填的是不是新的" },
+    { icon: "check", text: "后台网段还是 <b>Approved</b> 吗" },
+    { icon: "warn", text: "加速器、内网穿透工具是不是还开着" }
+  ],
+  choices: [{ label: "还是不行", next: "t9" }, { label: "好了", next: "done" }]
+},
+
+t2: { stage: "排查", phase: "run", title: "卡、花屏，先看两个数",
+  body: ["PXPlay 顶部看 <b>BT</b> 和 <b>VL</b>：VL 高于 0.5% 是丢包，BT 远低于设定就是码率问题。"],
+  bullets: [
+    { icon: "check", text: "PS5 插网线，比 WiFi 稳" },
+    { icon: "check", text: "码率调到 15–20M，关 HDR / HEVC" },
+    { icon: "warn", text: "手机发烫会降频，别边充边玩太久" }
+  ],
+  choices: [{ label: "好多了", next: "done" }, { label: "还是卡", next: "t9" }]
+},
+
+t3: { stage: "排查", phase: "run", title: "玩一会儿就断",
+  bullets: [
+    { icon: "check", text: "手机电池设无限制 + 自启动；电脑睡眠设从不" },
+    { icon: "check", text: "把 Tailscale 加进后台白名单" },
+    { icon: "warn", text: "WiFi 掉线：靠近路由器或换 5G" }
+  ],
+  choices: [{ label: "改了再看看", next: "done" }, { label: "还是断", next: "t9" }]
+},
+
+t4: { stage: "排查", phase: "run", title: "注册失败",
+  bullets: [
+    { icon: "clock", text: "码过期，回 PS5 重新点" },
+    { icon: "check", text: "要和 PS5 在同一个 WiFi" },
+    { icon: "check", text: "PXPlay 清数据重来" },
+    { icon: "check", text: "用手动注册填 PSN 账号 ID" }
+  ],
+  choices: [{ label: "成功了", next: "done" }, { label: "还是失败", next: "t9" }]
+},
+
+t9: { stage: "排查", phase: "run", title: "到这儿就交给我",
+  body: ["点下面「卡在这一步？」，把那段和截图发给我，我按你这条线继续。"],
+  choices: [{ label: "回开头重来", next: "g0" }]
+}
+
+}};
+
+SITE.init();
 </script>
 </body>
 </html>
