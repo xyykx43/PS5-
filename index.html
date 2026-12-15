@@ -896,7 +896,7 @@ var SITE = (function () {
     } catch (e) {}
   }
 
-  return { init: init, toast: toast, copy: copy, openCS: openCS, pwdNow: pwdNow };
+  return { init: init, toast: toast, copy: copy, openCSLock: openCSLock, pwdNow: pwdNow };
 })();
 </script>
 <script>
@@ -1176,7 +1176,7 @@ var WZ = (function () {
         b.onclick = function () {
           var a = b.getAttribute("data-act");
           if (a === "back") back();
-          if (a === "help") SITE.openCS(context());
+          if (a === "help") SITE.openCSLock(context());
         };
       })(acts[i]);
     }
