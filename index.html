@@ -25,6 +25,7 @@
     background:
       radial-gradient(120% 55% at 50% -8%, rgba(125,146,188,.11), transparent 62%),
       radial-gradient(80% 45% at 100% 0%, rgba(255,95,82,.05), transparent 58%),
+      radial-gradient(70% 40% at 0% 100%, rgba(232,192,122,.035), transparent 60%),
       #0f1013;
     background-attachment:fixed;
     -webkit-user-select:none;-moz-user-select:none;user-select:none;
@@ -33,6 +34,9 @@
   .hidden{display:none!important}
   b,strong{color:#f4f6f8;font-weight:600}
   a{color:inherit}
+  ::selection{background:rgba(190,200,215,.25)}
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-thumb{background:#262a31;border-radius:8px}
 
   /* ---------- 密码门 ---------- */
   #gate{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;
@@ -59,20 +63,20 @@
   .gate-foot a:hover,.gate-foot span:hover{color:#b9bfc8}
 
   /* ---------- 页面骨架 ---------- */
-  #app{max-width:640px;margin:0 auto;padding:14px 18px 0}
-  .brand{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 2px 16px;color:#767c86}
+  #app{max-width:640px;margin:0 auto;padding:14px 18px 86px}
+  .brand{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 2px 10px;color:#767c86}
   .brand svg{width:16px;height:16px;margin-right:8px;color:#9aa0aa}
   .brand span{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase}
   .brand b{margin-left:auto;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#5c616a}
 
   /* ---------- 进度 ---------- */
-  .head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 2px 13px;min-height:16px}
+  .head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 2px 10px;min-height:16px}
   .dots{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
   .dots i{display:block;width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.15);margin-right:6px;
     -webkit-transition:width .5s var(--spring),background .4s ease;transition:width .5s var(--spring),background .4s ease}
   .dots i.done{background:rgba(255,255,255,.24)}
   .dots i.on{width:22px;background:#dfe4ea;background:linear-gradient(90deg,#8f96a1,#e6eaf0)}
-  .stage{margin-left:auto;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#666c76;text-transform:uppercase}
+  .stage{margin-left:auto;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#7e848e;text-transform:uppercase}
 
   /* ---------- 卡片 ---------- */
   .card{position:relative;border-radius:24px;padding:24px 20px 20px;
@@ -83,22 +87,24 @@
   .card:before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;
     background:-webkit-linear-gradient(left,transparent,rgba(255,255,255,.16),transparent);
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
-  .kicker{font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#6b717b;
+  .kicker{font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#7d838d;
     text-transform:uppercase;margin:0 0 13px}
   h1{font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:650;margin:0 0 9px}
-  .sub{color:#9aa0aa;font-size:14.5px;line-height:1.72;margin:0 0 7px}
+  .sub{color:#aab0b9;font-size:14.5px;line-height:1.72;margin:0 0 7px}
   .sub:last-child{margin-bottom:0}
   .sub b{color:#f2f4f7}
 
   /* ---------- 列表（带小图标） ---------- */
   .list{list-style:none;margin:16px 0 0;padding:0}
-  .list li{position:relative;padding-left:26px;color:#c3c9d1;font-size:13.5px;line-height:1.66;margin-bottom:10px}
+  .list li{position:relative;padding-left:26px;color:#ccd2da;font-size:13.5px;line-height:1.66;margin-bottom:10px}
   .list li:last-child{margin-bottom:0}
   .list li svg{position:absolute;left:0;top:2px;width:16px;height:16px;color:#8a9099}
   .list li b{color:#f2f4f7}
 
   /* ---------- 图 ---------- */
-  .fig{margin:18px -4px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0c0e;position:relative}
+  .fig{margin:18px -4px 0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:#0b0c0e;position:relative;
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);transition:border-color .2s}
+  .fig.zoom:active{opacity:.92}
   .fig .ph{position:relative;padding-top:75%;margin:9px;border:1px dashed rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
   .fig .ph .in{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);
     text-align:center;color:#5f646d;font:500 11px/1.9 ui-monospace,Menlo,monospace}
@@ -108,9 +114,9 @@
   @keyframes imgIn{from{opacity:0}to{opacity:1}}
   .fig.zoom{cursor:zoom-in}
   .fig .zoomtag{position:absolute;right:9px;top:9px;font:500 10px/1 ui-monospace,Menlo,monospace;color:#dfe4ea;background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 8px;pointer-events:none}
-  .fig figcaption{font:500 11px/1.55 ui-monospace,Menlo,monospace;color:#6f757f;padding:10px 13px;
+  .fig figcaption{font:500 11px/1.55 ui-monospace,Menlo,monospace;color:#8a9099;padding:10px 13px;
     border-top:1px solid var(--line);background:rgba(255,255,255,.015)}
-  .tip{display:-webkit-box;display:flex;margin:13px 2px 0;color:#757b85;font-size:12.5px;line-height:1.65}
+  .tip{display:-webkit-box;display:flex;margin:13px 2px 0;color:#8c929c;font-size:12.5px;line-height:1.65}
   .tip i{display:block;width:5px;height:5px;border-radius:99px;background:var(--hot);margin:7px 9px 0 0;opacity:.85}
   .tip i.star{width:auto;height:auto;background:none;color:#e8c07a;font-size:11px;line-height:1.9;margin:1px 8px 0 0;opacity:.9}
   .list li b.lnum{position:absolute;left:-1px;top:0;font:600 13px/1.65 ui-monospace,Menlo,monospace;color:#9aa0aa}
@@ -153,7 +159,7 @@
   .cta svg{width:19px;height:19px;opacity:.5;margin-left:10px}
   .cta[disabled]{opacity:.36;cursor:not-allowed;box-shadow:none}
   .quiet{display:block;width:100%;margin:14px 0 0;padding:9px;border:0;background:none;cursor:pointer;
-    font:500 13px/1.5 inherit;color:#6f757f;text-align:center;-webkit-transition:color .2s,transform .15s;transition:color .2s,transform .15s}
+    font:500 13px/1.5 inherit;color:#838994;text-align:center;-webkit-transition:color .2s,transform .15s;transition:color .2s,transform .15s}
   .quiet:active{-webkit-transform:scale(.97);transform:scale(.97)}
   button:focus-visible,a:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
   .faq summary:active{opacity:.7}
@@ -220,7 +226,7 @@
   .faq details[open] summary:before{-webkit-transform:rotate(45deg);transform:rotate(45deg)}
   .faq p{margin:0 0 14px 16px;color:#9aa0aa;font-size:13px;line-height:1.7}
   .why{margin:14px 0 0;text-align:center}
-  .why button{background:none;border:0;font:500 11.5px/1.5 inherit;color:#636974;cursor:pointer;
+  .why button{background:none;border:0;font:500 11.5px/1.5 inherit;color:#7d838d;cursor:pointer;
     text-decoration:underline;text-underline-offset:3px;padding:6px}
   .why button:hover{color:#9aa0aa}
 
@@ -228,16 +234,20 @@
   .bar{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:640px;margin:0 auto;
     display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;
     padding:9px 20px;padding-bottom:calc(9px + env(safe-area-inset-bottom));
-    background:rgba(15,16,19,.94);background:-webkit-linear-gradient(top,rgba(15,16,19,0),rgba(15,16,19,.9) 34%,#0f1013);
-    background:linear-gradient(180deg,rgba(15,16,19,0),rgba(15,16,19,.9) 34%,#0f1013);
+    background:rgba(15,16,19,.94);background:-webkit-linear-gradient(top,rgba(15,16,19,0),rgba(15,16,19,.86) 34%,rgba(15,16,19,.98));
+    background:linear-gradient(180deg,rgba(15,16,19,0),rgba(15,16,19,.86) 34%,rgba(15,16,19,.98));
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
     border-top:1px solid rgba(255,255,255,.04)}
   .back{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:none;border:0;
     padding:10px 2px;font:500 12.5px/1 inherit;color:#b9bfc8;cursor:pointer}
   .back svg{width:15px;height:15px;margin-right:6px;opacity:.8}
   .bar .sp{-webkit-box-flex:1;-webkit-flex:1;flex:1}
-  .help{background:none;border:0;font:500 12px/1 inherit;color:#6f757f;cursor:pointer;padding:10px 2px}
-  .help:hover{color:#cfd4dc}
-  #wz{padding-bottom:86px;margin-top:14px}
+  .help{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;gap:6px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:999px;cursor:pointer;
+    font:500 12px/1 inherit;color:#cfd4dc;padding:8px 12px;-webkit-transition:transform .15s,background .2s;transition:transform .15s,background .2s}
+  .help svg{width:14px;height:14px;color:#9aa0aa}
+  .help:active{-webkit-transform:scale(.97);transform:scale(.97)}
+  #wz{padding-bottom:92px;margin-top:10px}
 
   /* ---------- 切换动效 ---------- */
   .enter-fwd{-webkit-animation:inFwd .48s var(--spring) both;animation:inFwd .48s var(--spring) both}
@@ -258,12 +268,6 @@
   @keyframes rise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 
   /* ---------- 客服 ---------- */
-  #cs-fab{position:fixed;right:16px;bottom:84px;z-index:70;display:-webkit-box;display:flex;
-    -webkit-box-align:center;align-items:center;padding:11px 15px;border:1px solid var(--line2);border-radius:999px;
-    background:#1d2026;background:linear-gradient(180deg,#262a32,#1b1e23);color:#dfe3e8;cursor:pointer;
-    font:500 12.5px/1 inherit;box-shadow:0 14px 34px -18px #000}
-  #cs-fab svg{width:15px;height:15px;margin-right:6px;color:#9aa0aa}
-  #cs-fab:active{-webkit-transform:scale(.97);transform:scale(.97)}
   #cs{position:fixed;inset:0;z-index:300;display:none;background:rgba(0,0,0,.5)}
   #cs.on{display:block}
   .cs-sheet{position:absolute;left:0;right:0;bottom:0;height:74%;max-height:82%;display:-webkit-box;display:flex;
@@ -318,21 +322,32 @@
     -webkit-transition:opacity .22s,-webkit-transform .3s var(--spring);transition:opacity .22s,transform .3s var(--spring)}
   #toast.on{opacity:1;-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
 
-  .foot{margin:26px 0 0;padding:16px 2px 10px;border-top:1px solid var(--line);color:#5c616a;
-    font-size:11px;line-height:1.9}
-  .foot a{color:#767c86;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot{margin:26px 0 0;padding:16px 2px 10px;border-top:1px solid var(--line);color:#7c828c;
+    font-size:11.5px;line-height:1.9}
+  .foot a{color:#8a9099;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  .disclaimer{font-size:11.5px;line-height:1.8;color:#7c828c;margin:0 0 8px}
+  .foot-log{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+  .foot-log summary{cursor:pointer;list-style:none;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;
+    font:500 11.5px/1.7 inherit;color:#9aa0aa}
+  .foot-log summary::-webkit-details-marker{display:none}
+  .foot-log summary:before{content:"＋";margin-right:6px;font-size:12px;color:#7d838d}
+  .foot-log[open] summary:before{content:"－"}
+  .fl-row{display:-webkit-box;display:flex;gap:10px;margin-top:8px;font-size:11px;line-height:1.75;color:#7c828c}
+  .fl-row b{-webkit-flex:none;flex:none;color:#9aa0aa;font:600 10.5px/1.9 ui-monospace,Menlo,monospace}
 
 
   /* ---------- 顶部联系入口 ---------- */
   #contact-bar{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;width:100%;
-    margin:0 0 16px;padding:9px 12px 9px 9px;border-radius:16px;border:1px solid var(--line2);
-    background:rgba(255,255,255,.022);cursor:pointer;font:inherit;color:#eef0f3;text-align:left}
+    margin:0 0 10px;padding:7px 10px 7px 7px;border-radius:14px;border:1px solid var(--line2);
+    background:rgba(255,255,255,.022);cursor:pointer;font:inherit;color:#eef0f3;text-align:left;
+    -webkit-transition:border-color .2s,background .2s;transition:border-color .2s,background .2s}
+  #contact-bar:active{background:rgba(255,255,255,.04)}
   #contact-bar:active{-webkit-transform:scale(.99);transform:scale(.99)}
-  #contact-bar img{width:38px;height:38px;border-radius:12px;object-fit:cover;margin-right:11px;-webkit-flex:none;flex:none;
+  #contact-bar img{width:32px;height:32px;border-radius:10px;object-fit:cover;margin-right:10px;-webkit-flex:none;flex:none;
     border:1px solid rgba(255,255,255,.12)}
   #contact-bar .cb-t{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0}
-  #contact-bar .cb-t b{display:block;font-size:13px;font-weight:600;line-height:1.35}
-  #contact-bar .cb-t span{display:block;font-size:11px;color:#757b85;margin-top:1px}
+  #contact-bar .cb-t b{display:block;font-size:12.5px;font-weight:600;line-height:1.35}
+  #contact-bar .cb-t span{display:block;font-size:10.5px;color:#8a9099;margin-top:1px}
   #contact-bar .cb-a{color:#6b717b;font-size:18px;line-height:1;margin-left:8px}
   .contact-head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-bottom:14px}
   .contact-head img{width:52px;height:52px;border-radius:15px;object-fit:cover;margin-right:12px;
@@ -412,14 +427,15 @@
   <div class="foot hidden" id="foot">
     <p class="disclaimer">本页为个人整理的技术教程，仅供学习交流，严禁二次售卖或公开传播。Tailscale、PlayStation、PXPlay 等产品或服务由其各自官方提供，因网络环境、设备差异、平台政策变化导致的效果差异不作保证；请遵守相关平台条款，勿用于违规用途。</p>
     <p class="disclaimer">客服范围：PS5 串流、Tailscale、PXPlay；购买、换密码、其他问题请联系 QQ 2143742498。</p>
+    <details class="foot-log">
+      <summary>更新日志</summary>
+      <div class="fl-row"><b>2026-12-15</b><span>改为分步向导；新增安卓 / iPhone / Windows 基站图文、朋友 / 本地教程、自动生成网段与一键复制 IP；接入客服排查；页面视觉优化。</span></div>
+      <div class="fl-row"><b>2026-12-14</b><span>全站改版：密码门、顶部联系入口、原创声明与全页水印。</span></div>
+    </details>
   </div>
 </div>
 
 <!-- 客服 -->
-<button id="cs-fab" class="hidden">
-  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H21l-8 7v-7H13a4 4 0 0 1-4-4z"/></svg>
-  卡住了
-</button>
 <div id="cs">
   <div class="cs-sheet">
     <div class="cs-top">
@@ -468,7 +484,7 @@
       <div><b>站长 · 面包糊了怎么办</b><span>PS5 串流 · 独家保姆级教程</span></div>
     </div>
     <div id="ct-list"></div>
-    <p class="ct-note"><b>声明：</b>我是独家第一个做出来这种保姆级教程的人，包括教程与排查，都是研究过大量时间与日志的，帮助了很多人。除了教程费以外，全部免费，内置 24h 机器客服，点右下角「卡住了」触发，有需要可以联系我。</p>
+    <p class="ct-note"><b>声明：</b>我是独家第一个做出来这种保姆级教程的人，包括教程与排查，都是研究过大量时间与日志的，帮助了很多人。除了教程费以外，全部免费，内置 24h 机器客服，点底部「卡住了」触发，有需要可以联系我。</p>
     <p class="ct-warn">本教程为原创付费内容，仅限购买者本人使用，禁止转卖、搬运、拆分传播，违者必究。</p>
     <button class="btn" id="contact-close" style="margin-top:14px">关闭</button>
   </div>
@@ -782,7 +798,6 @@ var SITE = (function () {
         $(btnId).onclick = function () { copy($(valId).textContent.trim()); };
       })(id, cps[id]);
     }
-    $("cs-fab").onclick = function () { openCSLock(window.WZ ? WZ.context() : ""); };
     $("cs-lock-ok").onclick = verifyCSLock;
     $("cs-lock-cancel").onclick = function () { $("cs-lock").className = "modal"; };
     $("cs-lock-pwd").onkeydown = function (e) { if (e.keyCode === 13) verifyCSLock(); };
@@ -989,12 +1004,9 @@ var WZ = (function () {
       "</article>" +
       '<div class="bar">' +
         (S.history.length ? '<button class="back" data-act="back">' + IC.left + "<span>上一步</span></button>" : "<span></span>") +
-        '<span class="sp"></span>' + (n.phase === "end" ? "" : '<button class="help" data-act="help">卡在这一步？</button>') +
+        '<span class="sp"></span>' + (n.phase === "end" ? "" : '<button class="help" data-act="help"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H21l-8 7v-7H13a4 4 0 0 1-4-4z"/></svg><span>卡住了？</span></button>') +
       "</div>";
 
-    // 客服只在教程过程出现，配置完成后收起
-    var fab = document.getElementById("cs-fab");
-    if (fab) fab.className = n.phase === "end" ? "hidden" : "";
     var br = document.getElementById("brand-right");
     if (br) {
       if (n.phase === "end") br.textContent = "已完成";
@@ -2038,7 +2050,7 @@ t4: { stage: "排查", phase: "run", title: "注册失败",
 },
 
 t9: { stage: "排查", phase: "run", title: "到这儿就交给我",
-  body: ["点下面「卡在这一步？」，把那段和截图发给我，我按你这条线继续。"],
+  body: ["点底部「卡住了？」，把那段和截图发给我，我按你这条线继续。"],
   choices: [{ label: "回开头重来", next: "g0" }]
 }
 
