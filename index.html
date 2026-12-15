@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <title>PS5 远程串流 · 分步教程</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23121316%27/%3E%3Ctext x=%2724%27 y=%2733%27 font-size=%2726%27 text-anchor=%27middle%27 fill=%27%23eef0f3%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <style>
   /* ---------- 基础 ---------- */
   :root{
@@ -103,7 +104,8 @@
     text-align:center;color:#5f646d;font:500 11px/1.9 ui-monospace,Menlo,monospace}
   .fig .ph .in em{font-style:normal;display:inline-block;font-size:10px;letter-spacing:.16em;color:#565b64;
     border:1px solid rgba(255,255,255,.09);border-radius:99px;padding:5px 9px;margin-bottom:7px}
-  .fig img{display:block;width:100%;height:auto;background:#0b0c0e}
+  .fig img{display:block;width:auto;max-width:100%;height:auto;max-height:72vh;margin:0 auto;background:#0b0c0e;object-fit:contain;animation:imgIn .45s ease both}
+  @keyframes imgIn{from{opacity:0}to{opacity:1}}
   .fig.zoom{cursor:zoom-in}
   .fig .zoomtag{position:absolute;right:9px;top:9px;font:500 10px/1 ui-monospace,Menlo,monospace;color:#dfe4ea;background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:5px 8px;pointer-events:none}
   .fig figcaption{font:500 11px/1.55 ui-monospace,Menlo,monospace;color:#6f757f;padding:10px 13px;
@@ -151,7 +153,12 @@
   .cta svg{width:19px;height:19px;opacity:.5;margin-left:10px}
   .cta[disabled]{opacity:.36;cursor:not-allowed;box-shadow:none}
   .quiet{display:block;width:100%;margin:14px 0 0;padding:9px;border:0;background:none;cursor:pointer;
-    font:500 13px/1.5 inherit;color:#6f757f;text-align:center;-webkit-transition:color .2s;transition:color .2s}
+    font:500 13px/1.5 inherit;color:#6f757f;text-align:center;-webkit-transition:color .2s,transform .15s;transition:color .2s,transform .15s}
+  .quiet:active{-webkit-transform:scale(.97);transform:scale(.97)}
+  button:focus-visible,a:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+  .faq summary:active{opacity:.7}
+  .dots i.on{animation:dotPop .45s var(--spring)}
+  @keyframes dotPop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
   .quiet:hover{color:#cfd4dc}
 
   /* ---------- 输入校验 ---------- */
@@ -284,14 +291,23 @@
     font:600 12.5px/1 inherit;cursor:pointer;margin-left:8px}
   .cs-input .pic{border:1px solid var(--line2);background:none;color:#9aa0aa;margin-left:0;margin-right:6px;padding:8px 10px}
 
-  /* ---------- 评论 ---------- */
-  #comments{margin:26px 0 0;border-top:1px solid var(--line);padding-top:18px}
-  #comments h4{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#666c76;
-    text-transform:uppercase;margin:0 0 12px}
-  #comments .go{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line2);background:none;
-    color:#b9bfc8;font:500 13px/1 inherit;cursor:pointer}
-  #utterances{min-height:40px}
-  #utterances iframe{width:100%;border:0}
+  /* ---------- 反馈弹层 ---------- */
+  .fb-link{display:inline-block;margin:0 0 10px;font-size:12.5px;color:#9fd0ff;text-decoration:none;letter-spacing:.02em}
+  .fb-link:active{opacity:.7}
+  .disclaimer{font-size:11px;line-height:1.8;color:#5c616a;margin:0 0 8px}
+  .fb-head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-bottom:10px}
+  .fb-ico{width:38px;height:38px;border-radius:12px;margin-right:12px;display:-webkit-box;display:flex;
+    -webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;
+    background:linear-gradient(180deg,#262b33,#1a1d22);border:1px solid var(--line2);color:#e8c07a;font-size:17px}
+  .fb-head b{display:block;font-size:15px}
+  .fb-head span{display:block;font-size:11.5px;color:#8a9099;margin-top:2px}
+  .fb-text{font-size:13px;color:#b9bfc8;line-height:1.75;margin:0 0 14px}
+  .fb-actions{display:-webkit-box;display:flex;gap:8px}
+  .fb-actions a,.fb-actions button{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;text-decoration:none;
+    padding:12px 10px;border-radius:11px;font:600 13px/1 inherit;cursor:pointer}
+  .fb-go{background:linear-gradient(180deg,#f4f6f9,#d9dee5);color:#14161a;border:0}
+  .fb-no{background:none;color:#8a9099;border:1px solid var(--line2)}
+  .fb-actions a:active,.fb-actions button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 
   /* ---------- 开发者面板 ---------- */
   .modal{position:fixed;inset:0;z-index:450;display:none;background:rgba(0,0,0,.62);padding:18px;
@@ -410,15 +426,10 @@
 
   <main id="wz"></main>
 
-  <section id="comments" class="hidden">
-    <h4>评论 / 好评</h4>
-    <button class="go" id="cmt-load">展开评论（需要能访问 GitHub）</button>
-    <div id="utterances"></div>
-  </section>
-
   <div class="foot hidden" id="foot">
-    本页为个人整理，仅供学习交流，严禁二次售卖或公开传播。<br>
-    客服问题范围：PS5 串流、Tailscale、PXPlay；退款与购买请联系 QQ 2143742498。
+    <a class="fb-link" href="https://docs.qq.com/smartsheet/DWUFIY3BCZnZvQUpz" target="_blank" rel="noopener">✦ 使用反馈 / 查看留言 ↗</a>
+    <p class="disclaimer">本页为个人整理的技术教程，仅供学习交流，严禁二次售卖或公开传播。Tailscale、PlayStation、PXPlay 等产品或服务由其各自官方提供，因网络环境、设备差异、平台政策变化导致的效果差异不作保证；请遵守相关平台条款，勿用于违规用途。</p>
+    <p class="disclaimer">客服范围：PS5 串流、Tailscale、PXPlay；购买、换密码、其他问题请联系 QQ 2143742498。</p>
   </div>
 </div>
 
@@ -439,6 +450,21 @@
       <input type="file" id="cs-file" accept="image/*" hidden>
       <input id="cs-text" placeholder="卡在哪一步？可以直接发截图">
       <button id="cs-send">发送</button>
+    </div>
+  </div>
+</div>
+
+<!-- 使用反馈弹层 -->
+<div class="modal" id="fb-modal">
+  <div class="box">
+    <div class="fb-head">
+      <div class="fb-ico">✦</div>
+      <div><b>帮我填个使用反馈吧</b><span>好不好用、哪一步卡了，都可以写进去</span></div>
+    </div>
+    <p class="fb-text">走到这里说明配置已经完成啦～ 打开腾讯文档的反馈表，留一句你的使用感受或者卡住的地方，我会看，也会回来回复。</p>
+    <div class="fb-actions">
+      <a class="fb-go" id="fb-go" href="https://docs.qq.com/smartsheet/DWUFIY3BCZnZvQUpz" target="_blank" rel="noopener">去填反馈 ↗</a>
+      <button class="fb-no" id="fb-no">先不用</button>
     </div>
   </div>
 </div>
@@ -642,6 +668,8 @@ var SITE = (function () {
     }
     $("ct-list").innerHTML = h;
     $("contact-bar").onclick = function () { $("contact-modal").className = "modal on"; };
+    $("fb-no").onclick = function () { $("fb-modal").className = "modal"; try { localStorage.setItem("ps5-fb-v1", "1"); } catch (e) {} };
+    $("fb-go").onclick = function () { $("fb-modal").className = "modal"; try { localStorage.setItem("ps5-fb-v1", "1"); } catch (e) {} };
     $("contact-close").onclick = function () { $("contact-modal").className = "modal"; };
     $("viewer").onclick = function () { $("viewer").className = ""; };
     $("contact-modal").onclick = function (e) { if (e.target === $("contact-modal")) $("contact-modal").className = "modal"; };
@@ -712,7 +740,7 @@ var SITE = (function () {
     "客户正在按分步教程操作，回答只给「现在点哪里」一句话，不解释原理，不客套。",
     "客户问为什么时，用两句讲原理就停。",
     "看截图判断卡在哪一步，直接说下一步，不描述图片。",
-    "退款、账号、价格让他找 QQ 2143742498。",
+    "账号、价格、购买等站长事务让他找 QQ 2143742498。",
     "教程关键点：Tailscale 登录后开 Subnet routing 加网段（PS5 的 IPv4 前三段 + .0/24），然后到 login.tailscale.com/admin/machines 点 Edit route settings 批准；接收端登同一账号后开 Use subnet routes；PXPlay 注册要 8 位码，第一次必须在同一 WiFi；连接时 REMOTE CONNECT 填 PS5 的 IPv4。"
   ].join("\n");
 
@@ -769,26 +797,6 @@ var SITE = (function () {
     }
   }
 
-  /* --- 评论（点了才加载，避免国内加载失败拖慢页面） --- */
-  function loadComments() {
-    var box = $("utterances");
-    if (!box || box.getAttribute("data-loaded")) return;
-    box.setAttribute("data-loaded", "1");
-    var s = document.createElement("script");
-    s.src = "https://utteranc.es/client.js";
-    s.setAttribute("repo", "xyykx43/PS5-");
-    s.setAttribute("issue-term", "pathname");
-    s.setAttribute("theme", "github-dark");
-    s.setAttribute("crossorigin", "anonymous");
-    s.async = true;
-    box.appendChild(s);
-    setTimeout(function () {
-      if (!box.querySelector("iframe")) {
-        box.innerHTML = '<p style="color:#6f757f;font-size:12px;line-height:1.7">评论加载不出来（GitHub 在国内不稳定），不影响教程使用。</p>';
-      }
-    }, 7000);
-  }
-
   /* --- 绑定 --- */
   function init() {
     $("gate-btn").onclick = unlock;
@@ -837,7 +845,6 @@ var SITE = (function () {
       };
       fr.readAsDataURL(f);
     };
-    $("cmt-load").onclick = function () { this.className = "hidden"; loadComments(); };
     ["contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
       document.addEventListener(ev, function (e) {
         if (e.target && e.target.closest && e.target.closest("input,textarea")) return;
@@ -1029,10 +1036,11 @@ var WZ = (function () {
       else if (n.step && n.total) br.textContent = (n.step < 10 ? "0" : "") + n.step + " / " + n.total;
       else br.textContent = "分步教程";
     }
-    var cm = document.getElementById("comments");
-    if (cm && n.phase === "end") cm.className = "";
     var ft = document.getElementById("foot");
     if (ft) ft.className = n.phase === "end" ? "foot" : "foot hidden";
+    if (n.phase === "end" && (id === "done" || id === "doneLocal") && !askedFeedback()) {
+      setTimeout(function () { if (S.id === id) showFeedback(); }, 900);
+    }
 
     bind(n);
     if (n.type === "input") bindInput(n);
@@ -1056,6 +1064,17 @@ var WZ = (function () {
     fld.oninput = validate;
     fld.onchange = validate;
     validate();
+  }
+
+  function askedFeedback() {
+    try { return localStorage.getItem("ps5-fb-v1") === "1"; } catch (e) { return false; }
+  }
+  function showFeedback() {
+    var m = document.getElementById("fb-modal");
+    if (m) m.className = "modal on";
+  }
+  function markFeedback() {
+    try { localStorage.setItem("ps5-fb-v1", "1"); } catch (e) {}
   }
 
   function go(id, dir) {
@@ -2001,16 +2020,19 @@ done: { stage: "完成", kicker: "检查一下", phase: "end",
 },
 
 after: { stage: "售后", kicker: "售后与联系", phase: "end",
-  title: "之后有问题怎么办", body: ["确认收货不是结束，7 天内我都管。"],
+  title: "之后有问题怎么办", body: ["确认收货不是结束，碰到问题都可以找我。"],
   bullets: [
     { icon: "clock", text: "确认收货后 <b>7 天内免费答疑</b>；掉线免费重连一次" },
-    { icon: "warn", text: "不含：路由器故障、PS5 系统更新、NAT4 网络" },
-    { icon: "check", text: "退款：只有设备不允许、没看注意事项、实测跑不通才批" },
-    { icon: "check", text: "串流成功但画面帧数问题不退，那跟组网无关" },
-    { icon: "check", text: "全程只有教程费，没有二次收费" },
+    { icon: "chat", text: "<b>连不上 / 试了几次没通？免费 1 对 1 排查，不收费</b>，直接加 QQ 2143742498 找我" },
+    { icon: "check", text: "排查范围：Tailscale 组网、网段批准、PXPlay 注册、IP 填写、码率设置" },
+    { icon: "warn", text: "路由器、宽带本身故障属于你这边环境，我也会先帮你判断是哪边的问题" },
+    { icon: "check", text: "全程只有教程费，没有二次收费；有额外收费的就是冒充" },
     { icon: "key", text: "担心安全：官方开源软件，不收集密码，链接都从官方来" }
   ],
-  links: [{ label: "加 QQ 2143742498", sub: "买账号、退款、换密码都找他", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" }],
+  links: [
+    { label: "加 QQ 2143742498", sub: "买账号、换密码、约排查都找他", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" },
+    { label: "使用反馈 / 查看留言 ↗", sub: "腾讯文档 · PS5 串流教程反馈", href: "https://docs.qq.com/smartsheet/DWUFIY3BCZnZvQUpz" }
+  ],
   choices: [{ label: "回到开头", next: "g0" }]
 },
 
