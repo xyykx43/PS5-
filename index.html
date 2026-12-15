@@ -291,23 +291,6 @@
     font:600 12.5px/1 inherit;cursor:pointer;margin-left:8px}
   .cs-input .pic{border:1px solid var(--line2);background:none;color:#9aa0aa;margin-left:0;margin-right:6px;padding:8px 10px}
 
-  /* ---------- 反馈弹层 ---------- */
-  .fb-link{display:inline-block;margin:0 0 10px;font-size:12.5px;color:#9fd0ff;text-decoration:none;letter-spacing:.02em}
-  .fb-link:active{opacity:.7}
-  .disclaimer{font-size:11px;line-height:1.8;color:#5c616a;margin:0 0 8px}
-  .fb-head{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-bottom:10px}
-  .fb-ico{width:38px;height:38px;border-radius:12px;margin-right:12px;display:-webkit-box;display:flex;
-    -webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;
-    background:linear-gradient(180deg,#262b33,#1a1d22);border:1px solid var(--line2);color:#e8c07a;font-size:17px}
-  .fb-head b{display:block;font-size:15px}
-  .fb-head span{display:block;font-size:11.5px;color:#8a9099;margin-top:2px}
-  .fb-text{font-size:13px;color:#b9bfc8;line-height:1.75;margin:0 0 14px}
-  .fb-actions{display:-webkit-box;display:flex;gap:8px}
-  .fb-actions a,.fb-actions button{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;text-decoration:none;
-    padding:12px 10px;border-radius:11px;font:600 13px/1 inherit;cursor:pointer}
-  .fb-go{background:linear-gradient(180deg,#f4f6f9,#d9dee5);color:#14161a;border:0}
-  .fb-no{background:none;color:#8a9099;border:1px solid var(--line2)}
-  .fb-actions a:active,.fb-actions button:active{-webkit-transform:scale(.97);transform:scale(.97)}
 
   /* ---------- 开发者面板 ---------- */
   .modal{position:fixed;inset:0;z-index:450;display:none;background:rgba(0,0,0,.62);padding:18px;
@@ -427,7 +410,6 @@
   <main id="wz"></main>
 
   <div class="foot hidden" id="foot">
-    <a class="fb-link" href="https://docs.qq.com/smartsheet/DWUFIY3BCZnZvQUpz" target="_blank" rel="noopener">✦ 使用反馈 / 查看留言 ↗</a>
     <p class="disclaimer">本页为个人整理的技术教程，仅供学习交流，严禁二次售卖或公开传播。Tailscale、PlayStation、PXPlay 等产品或服务由其各自官方提供，因网络环境、设备差异、平台政策变化导致的效果差异不作保证；请遵守相关平台条款，勿用于违规用途。</p>
     <p class="disclaimer">客服范围：PS5 串流、Tailscale、PXPlay；购买、换密码、其他问题请联系 QQ 2143742498。</p>
   </div>
@@ -450,21 +432,6 @@
       <input type="file" id="cs-file" accept="image/*" hidden>
       <input id="cs-text" placeholder="卡在哪一步？可以直接发截图">
       <button id="cs-send">发送</button>
-    </div>
-  </div>
-</div>
-
-<!-- 使用反馈弹层 -->
-<div class="modal" id="fb-modal">
-  <div class="box">
-    <div class="fb-head">
-      <div class="fb-ico">✦</div>
-      <div><b>帮我填个使用反馈吧</b><span>好不好用、哪一步卡了，都可以写进去</span></div>
-    </div>
-    <p class="fb-text">走到这里说明配置已经完成啦～ 打开腾讯文档的反馈表，留一句你的使用感受或者卡住的地方，我会看，也会回来回复。</p>
-    <div class="fb-actions">
-      <a class="fb-go" id="fb-go" href="https://docs.qq.com/smartsheet/DWUFIY3BCZnZvQUpz" target="_blank" rel="noopener">去填反馈 ↗</a>
-      <button class="fb-no" id="fb-no">先不用</button>
     </div>
   </div>
 </div>
@@ -668,8 +635,6 @@ var SITE = (function () {
     }
     $("ct-list").innerHTML = h;
     $("contact-bar").onclick = function () { $("contact-modal").className = "modal on"; };
-    $("fb-no").onclick = function () { $("fb-modal").className = "modal"; try { localStorage.setItem("ps5-fb-v1", "1"); } catch (e) {} };
-    $("fb-go").onclick = function () { $("fb-modal").className = "modal"; try { localStorage.setItem("ps5-fb-v1", "1"); } catch (e) {} };
     $("contact-close").onclick = function () { $("contact-modal").className = "modal"; };
     $("viewer").onclick = function () { $("viewer").className = ""; };
     $("contact-modal").onclick = function (e) { if (e.target === $("contact-modal")) $("contact-modal").className = "modal"; };
@@ -740,7 +705,7 @@ var SITE = (function () {
     "客户正在按分步教程操作，回答只给「现在点哪里」一句话，不解释原理，不客套。",
     "客户问为什么时，用两句讲原理就停。",
     "看截图判断卡在哪一步，直接说下一步，不描述图片。",
-    "账号、价格、购买等站长事务让他找 QQ 2143742498。",
+    "账号、价格、购买等站长事务让他找 QQ 2143742498。客户卡住/连不上，先按步骤帮他排查；提到退款、差评、投诉的，先安抚，让他直接找站长 QQ 2143742498 处理，不替站长承诺。",
     "教程关键点：Tailscale 登录后开 Subnet routing 加网段（PS5 的 IPv4 前三段 + .0/24），然后到 login.tailscale.com/admin/machines 点 Edit route settings 批准；接收端登同一账号后开 Use subnet routes；PXPlay 注册要 8 位码，第一次必须在同一 WiFi；连接时 REMOTE CONNECT 填 PS5 的 IPv4。"
   ].join("\n");
 
@@ -1038,9 +1003,6 @@ var WZ = (function () {
     }
     var ft = document.getElementById("foot");
     if (ft) ft.className = n.phase === "end" ? "foot" : "foot hidden";
-    if (n.phase === "end" && (id === "done" || id === "doneLocal") && !askedFeedback()) {
-      setTimeout(function () { if (S.id === id) showFeedback(); }, 900);
-    }
 
     bind(n);
     if (n.type === "input") bindInput(n);
@@ -1064,17 +1026,6 @@ var WZ = (function () {
     fld.oninput = validate;
     fld.onchange = validate;
     validate();
-  }
-
-  function askedFeedback() {
-    try { return localStorage.getItem("ps5-fb-v1") === "1"; } catch (e) { return false; }
-  }
-  function showFeedback() {
-    var m = document.getElementById("fb-modal");
-    if (m) m.className = "modal on";
-  }
-  function markFeedback() {
-    try { localStorage.setItem("ps5-fb-v1", "1"); } catch (e) {}
   }
 
   function go(id, dir) {
@@ -1981,7 +1932,7 @@ l5: { stage: "本地", step: 5, total: 5, phase: "run",
 
 doneLocal: { stage: "完成", kicker: "检查一下", phase: "end",
   title: "本地连上了吗？",
-  body: ["手机和 PS5 在同一个 WiFi 下能连上、能操作，就算跑通啦。"],
+  body: ["手机和 PS5 在同一个 WiFi 下能连上、能操作，就算跑通啦。确认无误后，在闲鱼买的记得点<b>确认收货</b>；有问题先来找我排查。"],
   bullets: [
     { icon: "check", text: "能进这个页面" },
     { icon: "check", text: "PXPlay 里配对成功" },
@@ -1999,7 +1950,7 @@ doneLocal: { stage: "完成", kicker: "检查一下", phase: "end",
 
 /* ---------- 验收 / 售后 ---------- */
 done: { stage: "完成", kicker: "检查一下", phase: "end",
-  title: "能玩了吗？", body: ["三条都对上就算跑通，缺任何一条立刻找我。"],
+  title: "能玩了吗？", body: ["三条都对上就算跑通。<b>确认无误后</b>，在闲鱼买的记得点<b>确认收货</b>；哪一步卡住了、PXPlay 连不上，先来找我，我帮你排查。"],
   bullets: [
     { icon: "check", text: "能进这个页面" },
     { icon: "check", text: "能找到并装上要用的软件" },
@@ -2023,15 +1974,15 @@ after: { stage: "售后", kicker: "售后与联系", phase: "end",
   title: "之后有问题怎么办", body: ["确认收货不是结束，碰到问题都可以找我。"],
   bullets: [
     { icon: "clock", text: "确认收货后 <b>7 天内免费答疑</b>；掉线免费重连一次" },
-    { icon: "chat", text: "<b>连不上 / 试了几次没通？免费 1 对 1 排查，不收费</b>，直接加 QQ 2143742498 找我" },
+    { icon: "chat", text: "<b>卡住了、PXPlay 连不上、网段批不了，先来找我</b>，免费 1 对 1 帮你排查，不收费" },
     { icon: "check", text: "排查范围：Tailscale 组网、网段批准、PXPlay 注册、IP 填写、码率设置" },
+    { icon: "check", text: "我这边也排查解决不了的，可以找我协商退款，按购买记录处理" },
     { icon: "warn", text: "路由器、宽带本身故障属于你这边环境，我也会先帮你判断是哪边的问题" },
     { icon: "check", text: "全程只有教程费，没有二次收费；有额外收费的就是冒充" },
     { icon: "key", text: "担心安全：官方开源软件，不收集密码，链接都从官方来" }
   ],
   links: [
-    { label: "加 QQ 2143742498", sub: "买账号、换密码、约排查都找他", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" },
-    { label: "使用反馈 / 查看留言 ↗", sub: "腾讯文档 · PS5 串流教程反馈", href: "https://docs.qq.com/smartsheet/DWUFIY3BCZnZvQUpz" }
+    { label: "加 QQ 2143742498", sub: "买账号、换密码、约排查、售后都找他", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" }
   ],
   choices: [{ label: "回到开头", next: "g0" }]
 },
