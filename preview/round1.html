@@ -97,28 +97,10 @@
   .flow-node svg{width:28px;height:28px;color:#d8d1c6}
   .flow-line{position:relative;flex:1;min-width:12px;height:0;border-top:1px solid rgba(238,233,223,.16)}
   .flow-line:after{content:"";position:absolute;right:0;top:-3px;width:5px;height:5px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg)}
-  .sample-line{margin:0;padding:10px 12px;border-left:1px solid var(--accent);border-radius:0 8px 8px 0;background:rgba(184,156,114,.055);color:#cbc3b7;font-size:14px;line-height:1.65}
+  .sample-line{margin:0;padding:10px 12px;border-left:1px solid var(--accent);border-radius:0 8px 8px 0;background:rgba(184,156,114,.055);color:#cbc3b7;font-size:15px;line-height:1.65}
   .sample-line b{color:#e3dacb;font-weight:600}
   .ticket-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line);color:var(--dim2);font-size:11.5px;line-height:1.5}
   .ticket-foot b{color:var(--text);font-weight:600}
-
-  /* B 方案：同一路线样例的暖白票根皮肤 */
-  html[data-plan="B"] .sample-card{padding:18px 18px 15px;border:1px solid rgba(25,22,17,.12);border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:none}
-  html[data-plan="B"] .sample-card:before,html[data-plan="B"] .sample-card:after{content:"";position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--bg);z-index:2}
-  html[data-plan="B"] .sample-card:before{left:-10px}
-  html[data-plan="B"] .sample-card:after{right:-10px}
-  html[data-plan="B"] .sample-top .rc-label{color:#6e6252}
-  html[data-plan="B"] .verified-badge{color:#5f4d33;border-color:rgba(95,77,51,.25)}
-  html[data-plan="B"] .sample-card h3{color:var(--ink)}
-  html[data-plan="B"] .ticket-flow{border-color:rgba(25,22,17,.1);background:rgba(255,255,255,.35)}
-  html[data-plan="B"] .flow-node{color:#4f463a}
-  html[data-plan="B"] .flow-node svg{color:#2e281f}
-  html[data-plan="B"] .flow-line{border-top-color:rgba(25,22,17,.16)}
-  html[data-plan="B"] .flow-line:after{border-color:#7c6646}
-  html[data-plan="B"] .sample-line{color:#5b4e3d;border-left-color:#8f7754;background:rgba(143,119,84,.1)}
-  html[data-plan="B"] .sample-line b{color:#2f281e}
-  html[data-plan="B"] .ticket-foot{border-top-color:rgba(25,22,17,.14);color:#736757}
-  html[data-plan="B"] .ticket-foot b{color:var(--ink)}
 
   /* ---------- 可展开区 ---------- */
   .fold{margin-top:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
@@ -154,7 +136,7 @@
   #progressBar{height:100%;width:0;background:var(--accent);transition:width 220ms var(--spring)}
   .q-count{color:var(--accent);font:500 10.5px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
   .sheet h2{font-size:23px;line-height:1.32;letter-spacing:-.03em;margin:0 0 8px;font-weight:600;color:var(--text)}
-  .q-help{margin:0;color:var(--dim);font-size:14px;line-height:1.7}
+  .q-help{margin:0;color:var(--dim);font-size:15px;line-height:1.7}
   .options{display:grid;gap:9px;margin-top:16px}
   .opt-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;text-align:left;color:var(--text);background:#19191a;border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;transition:border-color var(--dur) ease,background var(--dur) ease,transform 180ms var(--spring)}
   .opt-btn:hover{border-color:rgba(184,156,114,.5);background:#1d1d1f}
@@ -234,17 +216,17 @@
       <div class="b-options">
         <button class="b-opt prefill-opt" type="button" data-prefill="genuine">
           <svg class="b-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.8 5.3l-.8 2.5a2.2 2.2 0 0 1-3.6 1l-2-1.6h-6l-2 1.6a2.2 2.2 0 0 1-3.6-1l-.8-2.5A4 4 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg>
-          <span class="b-opt-main"><span class="b-opt-label">正版机</span><span class="b-opt-sub">能正常登录 PSN</span></span>
+          <span class="b-opt-main"><span class="b-opt-label">正版机</span><span class="b-opt-sub">主机未改动</span></span>
           <span class="b-opt-arrow" aria-hidden="true">›</span>
         </button>
         <button class="b-opt prefill-opt" type="button" data-prefill="jailbroken">
           <svg class="b-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></svg>
-          <span class="b-opt-main"><span class="b-opt-label">已经折腾过</span><span class="b-opt-sub">用折腾环境串流</span></span>
+          <span class="b-opt-main"><span class="b-opt-label">已经折腾过</span><span class="b-opt-sub">主机上已有折腾环境</span></span>
           <span class="b-opt-arrow" aria-hidden="true">›</span>
         </button>
         <button class="b-opt prefill-opt" type="button" data-prefill="unknown">
           <svg class="b-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.2a2.4 2.4 0 1 1 3.8 2c-.9.6-1.5 1.1-1.5 2.1"/><path d="M12 16.8h.01"/></svg>
-          <span class="b-opt-main"><span class="b-opt-label">不确定，教我看</span><span class="b-opt-sub">先给下一条能检查的动作</span></span>
+          <span class="b-opt-main"><span class="b-opt-label">不确定，教我看</span><span class="b-opt-sub">先教你看主机现状</span></span>
           <span class="b-opt-arrow" aria-hidden="true">›</span>
         </button>
       </div>
@@ -598,7 +580,7 @@
       '接收端打开' + client + '，用本地连接先看到 PS5 画面',
       '本地看到可操作画面后，再考虑远程'
     ], 'unverified', '旧站本地分支（' + client + '）',
-      '正版本地组合未验证；12/31 实测只覆盖正版 + Windows + 安卓手机 PXPlay 远程。', '');
+      '正版本地组合未验证；12/31 实测只覆盖已确认的远程组合。', '');
   }
 
   function decideGenuineRemote(a) {
@@ -624,7 +606,7 @@
       : 'Windows 上的官方 Remote Play / PXPlay';
     var steps = baseSteps.concat([
       '接收端开 Use subnet routes（已开可跳过）',
-      '接收端打开' + client + '，远程连接填 PS5 内网 IPv4；关 Wi-Fi 用流量试',
+      '接收端打开' + client + '，远程连接填 PS5 内网 IPv4；手机用流量（平板 / 电脑连手机热点）试',
       '看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
     ]);
     var verified = a.alwaysOn === 'windows' && d === 'android';
@@ -637,7 +619,7 @@
     return route('G-REMOTE-' + a.alwaysOn.toUpperCase() + '-' + d.toUpperCase(),
       '正版机 · ' + client + ' · ' + baseLabel + '基站', steps, 'unverified',
       '旧站 Tailscale 分支（' + baseLabel + '基站 + ' + client + '）',
-      '这个组合未验证；12/31 实测只覆盖正版 Windows 基站 + 安卓手机 PXPlay。',
+      '这个组合未验证；当前实测范围不包含这台接收设备。',
       '公网 IPv4 / IPv6 情况不影响 Tailscale 路径。');
   }
 
@@ -650,7 +632,7 @@
           '已有远程游玩页取 8 位 PIN + Account ID；iPhone 用 PS Remoter',
           '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
         ], 'verified', '12/29–30：14.42 iPhone PS Remoter 本地已连上。',
-          'iPad / 安卓 / PC / 外出未验证；其他固件不套用。', '');
+          '其他设备 / 外出未验证；其他固件不套用。', '');
       }
       if (a.device === 'switch') {
         return route('J-1442-SWITCH-LOCAL', '折腾机 14.42 · Switch · 同一个 WiFi', [
@@ -659,15 +641,15 @@
           '已有远程游玩页取 8 位 PIN + Account ID；Switch 用 Akira 1.2.0',
           '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
         ], 'verified', '12/29–30：14.42 Switch Akira 1.2.0 本地已连上。',
-          'iPad / 安卓 / PC / 外出未验证；其他固件不套用。', '');
+          '其他设备 / 外出未验证；其他固件不套用。', '');
       }
       return check('C-1442-DEVICE', '14.42 本地先核对设备和画面',
-        '14.42 已确认的是 iPhone 与 Switch 本地；你的设备未验证。先核对本地画面和客户端，再回来。', '');
+        '14.42 已确认的本地组合里没有你的设备；先核对本地画面和客户端，再回来。', '');
     }
     if (a.version === '10.01') {
       if (a.device !== 'y700') {
         return check('C-1001-DEVICE', '10.01 先核对 Y700 分支',
-          '10.01 已确认的是 Y700 + 旧 Windows 电脑；你的设备未验证。先核对本地画面和客户端，再回来。', '');
+          '10.01 已确认的是 Y700 组合；你的设备未验证。先核对本地画面和客户端，再回来。', '');
       }
       return route('J-1001-LOCAL', '折腾机 10.01 · Y700 · 同一个 WiFi', [
         '已有折腾环境保持加载；PS5 设置里开启远程游玩并勾当前用户',
@@ -675,7 +657,7 @@
         'Y700 打开遥光 / 千秋，填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接',
         '看到可操作画面后，再考虑外面'
       ], 'verified', '10.01 个案：Y700 + 旧 Windows 电脑已在外面出画面。',
-        '其他安卓型号 / 固件未验证。', '');
+        '其他设备 / 固件未验证。', '');
     }
     if (a.version === '13.40') {
       if (a.device !== 'android' && a.device !== 'y700') {
@@ -707,16 +689,16 @@
     if (a.version === '10.01') {
       if (a.device !== 'y700') {
         return check('C-1001-DEVICE', '10.01 先核对 Y700 分支',
-          '10.01 已确认的是 Y700 + 旧 Windows 电脑；你的设备未验证。先核对本地画面和客户端，再回来。', '');
+          '10.01 已确认的是 Y700 组合；你的设备未验证。先核对本地画面和客户端，再回来。', '');
       }
       if (a.alwaysOn === 'windows') {
         return route('J-1001-REMOTE', '折腾机 10.01 · Y700 · Windows 电脑基站（外面）', [
           '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
           'Y700 打开 Tailscale 的 Use subnet routes（已开可跳过）',
           'PS5 已有折腾环境保持加载；Y700 打开遥光 / 千秋，填 PS5 内网 IP + Account ID + PIN',
-          '关 WiFi 用流量试：看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
+          '手机用流量（平板 / 电脑连手机热点）试：看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
         ], 'verified', '12/30：10.01 + Y700 + 旧 Windows 电脑 Tailscale，已在外面出画面。',
-          '朋友异地未单独验证；其他安卓型号 / 接收设备未验证；卡顿再查直连或中继。',
+          '朋友异地未单独验证；其他接收设备未验证；卡顿再查直连或中继。',
           '没有公网 IPv4 也可走 Tailscale；已开子网路由可跳过 Use subnet routes。');
       }
       if (a.alwaysOn === 'android') {
@@ -724,7 +706,7 @@
           '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）',
           'Y700 打开 Tailscale 的 Use subnet routes（已开可跳过）',
           'PS5 已有折腾环境保持加载；Y700 打开遥光 / 千秋，填 PS5 内网 IP + Account ID + PIN',
-          '关 WiFi 用流量试：看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
+          '手机用流量（平板 / 电脑连手机热点）试：看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
         ], 'unverified', '旧站 Tailscale 安卓基站分支；10.01 实测只覆盖 Y700 + 旧 Windows 电脑。',
           '安卓基站组合未验证；卡顿再查直连或中继。', '没有公网 IPv4 也可走 Tailscale。');
       }
@@ -742,7 +724,7 @@
           'PS5 已有折腾环境保持加载；日光打开，Start host',
           '光猫或路由器做 6 条端口映射（TCP 47984 / 47989 / 48010，UDP 47998 / 47999 / 48000），指向 PS5 内网 IPv4',
           t1340 + ' 打开月光·阿西西，添加主机：公网 IPv4 或 DDNS；先在本地配对',
-          '关 WiFi 用流量试：看到画面、按键能动就通了；卡顿再查直连或中继'
+          '手机用流量（平板 / 电脑连手机热点）试：看到画面、按键能动就通了；卡顿再查直连或中继'
         ], 'verified', '13.40 个案：日光 + 月光（安卓）+ 公网 IPv4 + 光猫 6 条端口映射，手机流量远程已出画面。',
           'IPv6-only、Tailscale、其他接收设备与固件未验证；动态公网 IP 变化要更新地址；卡顿再查直连或中继。',
           '朋友异地与 IPv6 组合未验证，先按本人远程验证。');
@@ -752,7 +734,7 @@
           '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
           t1340 + ' 打开 Tailscale 的 Use subnet routes（已开可跳过）',
           'PS5 已有折腾环境保持加载；' + t1340 + ' 打开月光·阿西西，添加主机填 PS5 内网 IPv4；先在本地配对',
-          '关 WiFi 用流量试：看到画面、按键能动就通了；卡顿再查直连或中继'
+          '手机用流量（平板 / 电脑连手机热点）试：看到画面、按键能动就通了；卡顿再查直连或中继'
         ], 'unverified', '旧站 Tailscale 分支；13.40 实测只覆盖公网 IPv4 + 安卓月光远程个案。',
           '13.40 Tailscale 路线未验证；卡顿再查直连或中继。', '公网未知不挡 Tailscale 路径。');
       }
@@ -761,7 +743,7 @@
           '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）',
           t1340 + ' 打开 Tailscale 的 Use subnet routes（已开可跳过）',
           'PS5 已有折腾环境保持加载；' + t1340 + ' 打开月光·阿西西，添加主机填 PS5 内网 IPv4；先在本地配对',
-          '关 WiFi 用流量试：看到画面、按键能动就通了；卡顿再查直连或中继'
+          '手机用流量（平板 / 电脑连手机热点）试：看到画面、按键能动就通了；卡顿再查直连或中继'
         ], 'unverified', '旧站 Tailscale 安卓基站分支；13.40 实测只覆盖公网 IPv4 + 安卓月光远程个案。',
           '13.40 Tailscale 安卓基站路线未验证；卡顿再查直连或中继。', '公网未知不挡 Tailscale 路径。');
       }
