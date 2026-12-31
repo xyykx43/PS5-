@@ -275,7 +275,7 @@
       </div>
     </div>
     <div class="sample-line">仅指 <b>正版 PS5 + Windows 电脑 + 安卓 PXPlay</b>：流量远程已通，直连未知。</div>
-    <div class="ticket-foot"><span>来源 <b>12 月 31 日实测</b></span><span>示例卡 · 不是你的结果</span></div>
+    <div class="ticket-foot"><span>来源 <b>12 月 31 日实测</b></span></div>
   </article>
 
   <details class="fold">
@@ -328,11 +328,11 @@
   var QUESTIONS = {
     edition: {
       title: '你的 PS5 是哪一种？',
-      help: '选一个，后面只走这一条路。',
+      help: '按主机现状选，不靠登录成功或失败判断。',
       options: [
-        { value: 'genuine', label: '正版机', sub: '能正常登录 PSN' },
-        { value: 'jailbroken', label: '已经折腾过', sub: '用折腾环境串流' },
-        { value: 'unknown', label: '不确定，教我看', sub: '先给下一条能检查的动作' }
+        { value: 'genuine', label: '正版机', sub: '主机未改动' },
+        { value: 'jailbroken', label: '已经折腾过', sub: '主机上已有折腾环境' },
+        { value: 'unknown', label: '不确定，教我看', sub: '先教你看主机现状' }
       ]
     },
     ops: {
@@ -352,6 +352,7 @@
         { value: 'pldmgr', label: 'PLDMGR', sub: '已有文件管理 / payload 入口' },
         { value: 'onion', label: '洋葱', sub: '已有洋葱环境' },
         { value: 'activated', label: '已激活', sub: '账号或远程游玩已可用' },
+        { value: 'restart', label: '能完整重启恢复', sub: '重启后能自己恢复已有环境' },
         { value: 'none', label: '都没有', sub: '还没看到这些' },
         { value: 'unsure', label: '不清楚', sub: '先给下一条能检查的动作' }
       ]
@@ -371,8 +372,10 @@
       title: '你要用哪台设备接收画面？',
       help: '选现在就能拿来试的那台。',
       options: [
-        { value: 'android', label: '安卓手机 / 平板', sub: 'PXPlay / 月光 / 遥光 / 千秋' },
-        { value: 'iphone', label: 'iPhone / iPad', sub: 'PS Remoter / PXPlay' },
+        { value: 'android', label: '安卓手机', sub: 'PXPlay / 月光 / 遥光 / 千秋' },
+        { value: 'y700', label: 'Y700 平板', sub: '10.01 / 13.40 个案设备' },
+        { value: 'iphone', label: 'iPhone', sub: 'PS Remoter / PXPlay' },
+        { value: 'ipad', label: 'iPad', sub: 'PXPlay / PS Remoter（未验证分支）' },
         { value: 'switch', label: 'Switch', sub: 'Akira 1.2.0' },
         { value: 'windows', label: 'Windows 电脑', sub: '官方 Moonlight / Remote Play / PXPlay' },
         { value: 'unknown', label: '不确定', sub: '先确认设备类型' }
@@ -395,15 +398,6 @@
         { value: 'yes', label: '已经看到可操作画面', sub: '同一 WiFi 能操作 PS5' },
         { value: 'list', label: '只看到列表 / 连上但没画面', sub: '还不算有画面' },
         { value: 'unknown', label: '还没试 / 不确定', sub: '先做本地画面检查' }
-      ]
-    },
-    recover: {
-      title: '重启后，你还能自己恢复折腾环境吗？',
-      help: '只确认现状，不需要现在重启。',
-      options: [
-        { value: 'yes', label: '能', sub: '重启后知道怎么重新加载' },
-        { value: 'no', label: '不能', sub: '需要别人帮忙' },
-        { value: 'unknown', label: '不确定', sub: '先核对现状' }
       ]
     },
     alwaysOn: {
@@ -440,12 +434,11 @@
   var VALUE_LABELS = {
     edition: { genuine: '正版机', jailbroken: '已经折腾过', unknown: '不确定' },
     ops: { can: '能自己操作', screen: '只会点屏幕', unknown: '不确定' },
-    env: { pldmgr: 'PLDMGR', onion: '洋葱', activated: '已激活', none: '都没有', unsure: '不清楚' },
+    env: { pldmgr: 'PLDMGR', onion: '洋葱', activated: '已激活', restart: '能完整重启恢复', none: '都没有', unsure: '不清楚' },
     version: { '14.42': '14.42', '13.40': '13.40', '10.01': '10.01', other: '其他版本', unknown: '不清楚' },
-    device: { android: '安卓', iphone: 'iPhone / iPad', switch: 'Switch', windows: 'Windows', unknown: '不确定' },
+    device: { android: '安卓手机', y700: 'Y700 平板', iphone: 'iPhone', ipad: 'iPad', switch: 'Switch', windows: 'Windows', unknown: '不确定' },
     goal: { local: '同 WiFi', remote_self: '在外面自己连', remote_friend: '朋友异地连我', unknown: '不确定' },
     localShown: { yes: '已看到可操作画面', list: '只看到列表', unknown: '还没试' },
-    recover: { yes: '能恢复', no: '不能', unknown: '不确定' },
     alwaysOn: { windows: '常开 Windows', android: '常开安卓', none: '没有', unknown: '不确定' },
     publicIp: { ipv4: '公网 IPv4', ipv6only: '只有 IPv6', none: '没有公网地址', unknown: '不确定' },
     friendAuth: { yes: '已有单独授权', no: '还没有', unknown: '不确定' }
@@ -464,10 +457,7 @@
     if (a.localShown === 'yes' && a.goal === 'remote_friend') list.push('friendAuth');
     if (a.localShown === 'yes' && a.goal === 'remote_self') {
       var stopRemote = a.edition === 'jailbroken' && (a.version === '14.42' || a.version === 'other' || a.version === 'unknown' || !a.version);
-      if (!stopRemote) {
-        if (a.edition === 'jailbroken') list.push('recover');
-        list.push('alwaysOn', 'publicIp');
-      }
+      if (!stopRemote) list.push('alwaysOn', 'publicIp');
     }
     return list;
   }
@@ -484,7 +474,7 @@
       if (a.goal === 'remote_friend') return 8;
       if (a.goal === 'remote_self') {
         if (a.version === '14.42' || a.version === 'other' || a.version === 'unknown') return 7;
-        return 10;
+        return 9;
       }
       return 6;
     }
@@ -503,12 +493,20 @@
     return Array.isArray(a.env) && a.env.some(function (v) { return v === 'pldmgr' || v === 'onion' || v === 'activated'; });
   }
 
+  function restartKnown(a) {
+    return Array.isArray(a.env) && a.env.indexOf('restart') >= 0;
+  }
+
   function deviceLabel(v) {
-    return { android: '安卓', iphone: 'iPhone / iPad', switch: 'Switch', windows: 'Windows 电脑' }[v] || v;
+    return { android: '安卓手机', y700: 'Y700 平板', iphone: 'iPhone', ipad: 'iPad', switch: 'Switch', windows: 'Windows 电脑' }[v] || v;
   }
 
   function check(id, title, action, note) {
     return { type: 'check', id: id, title: title, action: action, note: note || '' };
+  }
+
+  function next(id, title, lines, note) {
+    return { type: 'next', id: id, title: title, lines: lines, note: note || '' };
   }
 
   function route(id, title, steps, status, source, unverified, note) {
@@ -524,21 +522,83 @@
       '朋友远程和本人远程分开处理；先按单独授权范围核对朋友设备能连到哪，朋友远程暂未验证。', '');
   }
 
+  function localNext(a) {
+    var title = '先在家把本地画面连出来';
+    var lines;
+    if (a.edition === 'genuine') {
+      if (a.device === 'switch') {
+        return check('C-GENUINE-SWITCH', '正版 + Switch 暂未确认可用客户端',
+          '旧站没有正版 Switch 分支；先确认 Switch 上有可用的串流客户端，再回来。', '');
+      }
+      var gd = a.device;
+      var gclient = gd === 'android' ? '安卓手机上的 PXPlay / 官方 Remote Play'
+        : gd === 'y700' ? 'Y700 上的 PXPlay / 官方 Remote Play'
+        : gd === 'iphone' ? 'iPhone 上的 PXPlay / 官方 Remote Play'
+        : gd === 'ipad' ? 'iPad 上的 PXPlay / 官方 Remote Play'
+        : 'Windows 上的官方 Remote Play / PXPlay';
+      lines = [
+        '点哪里：PS5 打开「设置 → 系统 → 远程游玩」，接收端打开' + gclient,
+        '看到啥：同一个 WiFi 下看到 PS5 画面或配对码；只看到设备列表不算',
+        '列表点哪里：在设备列表点你的 PS5，按屏幕提示配对 / 连接',
+        '失败先查：两台设备是否同一个 WiFi、PS5 远程游玩是否开启、接收端是否登录或已配对'
+      ];
+      return next('NEXT-GENUINE-' + gd.toUpperCase(), title, lines, '先拿到可操作画面，再回来选远程。');
+    }
+    if (a.version === '14.42' && (a.device === 'iphone' || a.device === 'switch')) {
+      var client = a.device === 'iphone' ? 'iPhone 用 PS Remoter' : 'Switch 用 Akira 1.2.0';
+      lines = [
+        '点哪里：确认已有折腾环境保持加载；PS5 打开「设置 → 系统 → 远程游玩」，' + client,
+        '看到啥：同一个 WiFi 下看到 PS5 画面；只看到列表不算',
+        '列表点哪里：在 ' + deviceLabel(a.device) + ' 上填 PS5 内网 IP + Account ID + 8 位 PIN，点连接 / 注册',
+        '失败先查：两台设备是否同一个 WiFi、PS5 远程游玩是否开启、PIN 和 Account ID 是否照屏幕或导出文本填'
+      ];
+      return next('NEXT-1442-' + a.device.toUpperCase(), title, lines, '本地看到画面、按键能动后，再回来选远程。');
+    }
+    if (a.version === '10.01' && a.device === 'y700') {
+      lines = [
+        '点哪里：确认已有折腾环境保持加载；PS5 开启远程游玩；Y700 打开遥光 / 千秋',
+        '看到啥：同一个 WiFi 下看到 PS5 画面；只看到列表不算',
+        '列表点哪里：在 Y700 填 PS5 内网 IP + Account ID + 8 位 PIN，点连接',
+        '失败先查：同一个 WiFi、PS5 远程游玩是否开启、IP / Account ID / PIN 是否填对'
+      ];
+      return next('NEXT-1001-Y700', title, lines, '10.01 已确认的是 Y700；先在 Y700 看到画面。');
+    }
+    if (a.version === '13.40' && (a.device === 'android' || a.device === 'y700')) {
+      var t1340 = a.device === 'y700' ? 'Y700' : '安卓手机';
+      lines = [
+        '点哪里：PS5 打开日光 Start host；' + t1340 + '打开月光·阿西西',
+        '看到啥：同一个 WiFi 下看到 PS5 画面；只看到列表不算',
+        '列表点哪里：在月光添加主机填 PS5 内网 IPv4，按 4 位 PIN 配对后点 PS5 Screen',
+        '失败先查：同一个 WiFi、日光是否 Start host、IP 和 4 位 PIN 是否填对'
+      ];
+      return next('NEXT-1340-' + a.device.toUpperCase(), title, lines, '13.40 本地未单独验证；先在本地看到画面。');
+    }
+    lines = [
+      '点哪里：PS5 打开现有串流入口（日光 / 远程游玩按现状）；接收端打开已装客户端',
+      '看到啥：同一个 WiFi 看到 PS5 画面或配对码；只看到列表不算',
+      '列表点哪里：在列表里点 PS5 进入连接；需要配对时按屏幕 PIN 填',
+      '失败先查：同一个 WiFi、PS5 入口是否开启、IP 与配对码是否正确'
+    ];
+    return next('NEXT-LOCAL', title, lines, '先确认主机现状和已有环境；14.42 已确认 iPhone / Switch，10.01 已确认 Y700；不确定先问帮你弄机的人。');
+  }
+
   function decideGenuineLocal(a) {
     if (a.device === 'switch') {
       return check('C-GENUINE-SWITCH', '正版 + Switch 暂未确认可用客户端',
         '旧站没有正版 Switch 分支；先确认 Switch 上有可用的串流客户端，再回来。', '');
     }
     var d = a.device;
-    var client = d === 'android' ? '安卓 PXPlay / 官方 Remote Play'
-      : d === 'iphone' ? 'iPhone / iPad 的 PXPlay / 官方 Remote Play'
-      : 'Windows 官方 Remote Play / PXPlay';
+    var client = d === 'android' ? '安卓手机上的 PXPlay / 官方 Remote Play'
+      : d === 'y700' ? 'Y700 上的 PXPlay / 官方 Remote Play'
+      : d === 'iphone' ? 'iPhone 上的 PXPlay / 官方 Remote Play'
+      : d === 'ipad' ? 'iPad 上的 PXPlay / 官方 Remote Play'
+      : 'Windows 上的官方 Remote Play / PXPlay';
     return route('G-LOCAL-' + d.toUpperCase(), '正版机 · 本地 · ' + deviceLabel(d), [
       '同一 WiFi 下，PS5 打开「设置 → 系统 → 远程游玩」，确认远程游玩可开启',
-      '接收端用 ' + client + ' 的本地连接，先看到 PS5 画面',
+      '接收端打开' + client + '，用本地连接先看到 PS5 画面',
       '本地看到可操作画面后，再考虑远程'
     ], 'unverified', '旧站本地分支（' + client + '）',
-      '正版本地组合未验证；12/31 实测的是正版 + Windows + 安卓 PXPlay 远程。', '');
+      '正版本地组合未验证；12/31 实测只覆盖正版 + Windows + 安卓手机 PXPlay 远程。', '');
   }
 
   function decideGenuineRemote(a) {
@@ -557,38 +617,40 @@
         '旧站没有正版 Switch 分支；先确认 Switch 上有可用的串流客户端，再回来。', '');
     }
     var d = a.device;
-    var client = d === 'android' ? '安卓手机 PXPlay'
-      : d === 'iphone' ? 'iPhone / iPad 的 PXPlay'
-      : 'Windows 接收端（官方 Remote Play / PXPlay）';
+    var client = d === 'android' ? '安卓手机上的 PXPlay'
+      : d === 'y700' ? 'Y700 上的 PXPlay'
+      : d === 'iphone' ? 'iPhone 上的 PXPlay'
+      : d === 'ipad' ? 'iPad 上的 PXPlay'
+      : 'Windows 上的官方 Remote Play / PXPlay';
     var steps = baseSteps.concat([
       '接收端开 Use subnet routes（已开可跳过）',
-      '接收端用 ' + client + ' 远程连接，填 PS5 内网 IPv4；先看连接是否建立（直连）',
-      '再确认看到 PS5 画面（出画面）；直连成功不等于出画面'
+      '接收端打开' + client + '，远程连接填 PS5 内网 IPv4；关 Wi-Fi 用流量试',
+      '看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
     ]);
     var verified = a.alwaysOn === 'windows' && d === 'android';
     if (verified) {
       return route('G-REMOTE', '安卓手机 · 在外面玩', steps, 'verified',
-        '12/31 实测：正版 PS5 + Windows 电脑 + 安卓 PXPlay，手机流量远程已通。',
-        '公网直连未验证；朋友异地未单独验证；其他接收设备未验证；直连与出画面分开确认。',
+        '12/31 实测：正版 PS5 + Windows 电脑 + 安卓手机 PXPlay，手机流量远程已通。',
+        '公网直连未验证；朋友异地未单独验证；其他接收设备未验证；卡顿再查直连或中继。',
         '安卓 / iOS 已开子网路由（Use subnet routes）可跳过开子网；公网 IPv4 / IPv6 情况不影响 Tailscale 路径。');
     }
     return route('G-REMOTE-' + a.alwaysOn.toUpperCase() + '-' + d.toUpperCase(),
       '正版机 · ' + client + ' · ' + baseLabel + '基站', steps, 'unverified',
       '旧站 Tailscale 分支（' + baseLabel + '基站 + ' + client + '）',
-      '这个组合未验证；已验证的是正版 Windows 基站 + 安卓 PXPlay 12/31 实测。',
+      '这个组合未验证；12/31 实测只覆盖正版 Windows 基站 + 安卓手机 PXPlay。',
       '公网 IPv4 / IPv6 情况不影响 Tailscale 路径。');
   }
 
   function decideJailbrokenLocal(a) {
     if (a.version === '14.42') {
       if (a.device === 'iphone') {
-        return route('J-1442-IPHONE-LOCAL', '折腾机 14.42 · iPhone / iPad · 同一个 WiFi', [
+        return route('J-1442-IPHONE-LOCAL', '折腾机 14.42 · iPhone · 同一个 WiFi', [
           '已有折腾环境保持加载（PLDMGR / 洋葱 / 已激活按现状）',
           'PS5：设置 → 系统 → 远程游玩，启动远程游玩并勾当前用户',
           '已有远程游玩页取 8 位 PIN + Account ID；iPhone 用 PS Remoter',
           '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
         ], 'verified', '12/29–30：14.42 iPhone PS Remoter 本地已连上。',
-          '安卓 / PC / 外出未验证；其他固件不套用。', '');
+          'iPad / 安卓 / PC / 外出未验证；其他固件不套用。', '');
       }
       if (a.device === 'switch') {
         return route('J-1442-SWITCH-LOCAL', '折腾机 14.42 · Switch · 同一个 WiFi', [
@@ -597,32 +659,33 @@
           '已有远程游玩页取 8 位 PIN + Account ID；Switch 用 Akira 1.2.0',
           '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
         ], 'verified', '12/29–30：14.42 Switch Akira 1.2.0 本地已连上。',
-          '安卓 / PC / 外出未验证；其他固件不套用。', '');
+          'iPad / 安卓 / PC / 外出未验证；其他固件不套用。', '');
       }
       return check('C-1442-DEVICE', '14.42 本地先核对设备和画面',
-        '14.42 目前只确认 iPhone 与 Switch 本地；安卓 / PC 未验证。先核对本地画面和客户端，再回来。', '');
+        '14.42 已确认的是 iPhone 与 Switch 本地；你的设备未验证。先核对本地画面和客户端，再回来。', '');
     }
     if (a.version === '10.01') {
-      if (a.device !== 'android') {
-        return check('C-1001-DEVICE', '10.01 先核对安卓分支',
-          '10.01 目前只确认 Y700 安卓；其他设备分支未验证。先核对本地画面和客户端，再回来。', '');
+      if (a.device !== 'y700') {
+        return check('C-1001-DEVICE', '10.01 先核对 Y700 分支',
+          '10.01 已确认的是 Y700 + 旧 Windows 电脑；你的设备未验证。先核对本地画面和客户端，再回来。', '');
       }
-      return route('J-1001-LOCAL', '折腾机 10.01 · 安卓 · 同一个 WiFi', [
+      return route('J-1001-LOCAL', '折腾机 10.01 · Y700 · 同一个 WiFi', [
         '已有折腾环境保持加载；PS5 设置里开启远程游玩并勾当前用户',
         '已有远程游玩页取 8 位 PIN + Account ID（屏幕显示或 U 盘导出）',
-        '安卓接收端（遥光 / 千秋）填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接',
+        'Y700 打开遥光 / 千秋，填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接',
         '看到可操作画面后，再考虑外面'
       ], 'verified', '10.01 个案：Y700 + 旧 Windows 电脑已在外面出画面。',
         '其他安卓型号 / 固件未验证。', '');
     }
     if (a.version === '13.40') {
-      if (a.device !== 'android') {
+      if (a.device !== 'android' && a.device !== 'y700') {
         return check('C-1340-LOCAL-DEVICE', '13.40 本地先核对安卓分支',
           '13.40 目前按安卓日光 / 月光整理；你的设备分支未验证。先核对本地画面和客户端，再回来。', '');
       }
-      return route('J-1340-LOCAL', '折腾机 13.40 · 安卓 · 同一个 WiFi', [
+      var t1340 = a.device === 'y700' ? 'Y700' : '安卓手机';
+      return route('J-1340-LOCAL', '折腾机 13.40 · ' + deviceLabel(a.device) + ' · 同一个 WiFi', [
         '已有折腾环境保持加载；PS5 打开已有的日光，Start host',
-        '安卓用月光·阿西西，添加主机填 PS5 内网 IPv4',
+        t1340 + ' 打开月光·阿西西，添加主机填 PS5 内网 IPv4',
         '按 4 位 PIN 配对',
         '同一 WiFi 打开 PS5 Screen，看到可操作画面'
       ], 'unverified', '来源：13.40 公网远程个案',
@@ -635,71 +698,72 @@
   function decideJailbrokenRemote(a) {
     if (a.version === '14.42') {
       return check('C-1442-REMOTE', '14.42 先停在本地',
-        '14.42 目前只确认 iPhone / Switch 本地；远程未验证。先按本地路线确认画面，不要先做端口映射。', '');
+        '14.42 已确认的是 iPhone / Switch 本地；远程未验证。先按本地路线确认画面，不要先做端口映射。', '');
     }
-    if (a.recover !== 'yes') {
+    if (!restartKnown(a)) {
       return check('C-RECOVER', '先确认重启后谁来恢复',
-        '先确认平时重启后你或谁能重新打开已有折腾环境；不确定就先别出门，不用现在重启。', '');
+        '先确认平时重启后由谁恢复已有折腾环境（只核对现状，不要为了确认去重启）；不确定就先别出门。', '');
     }
     if (a.version === '10.01') {
-      if (a.device !== 'android') {
-        return check('C-1001-DEVICE', '10.01 先核对安卓分支',
-          '10.01 目前只确认 Y700 安卓；其他设备分支未验证。先核对本地画面和客户端，再回来。', '');
+      if (a.device !== 'y700') {
+        return check('C-1001-DEVICE', '10.01 先核对 Y700 分支',
+          '10.01 已确认的是 Y700 + 旧 Windows 电脑；你的设备未验证。先核对本地画面和客户端，再回来。', '');
       }
       if (a.alwaysOn === 'windows') {
-        return route('J-1001-REMOTE', '折腾机 10.01 · 安卓手机 · Windows 电脑基站（外面）', [
+        return route('J-1001-REMOTE', '折腾机 10.01 · Y700 · Windows 电脑基站（外面）', [
           '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
-          '安卓接收端开 Use subnet routes（Tailscale；已开可跳过）',
-          'PS5 已有折腾环境保持加载；安卓接收端（遥光 / 千秋）填 PS5 内网 IP + Account ID + PIN，先看连接是否建立（直连）',
-          '手机关 WiFi 用流量试连，再确认看到 PS5 画面（出画面）'
+          'Y700 打开 Tailscale 的 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；Y700 打开遥光 / 千秋，填 PS5 内网 IP + Account ID + PIN',
+          '关 WiFi 用流量试：看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
         ], 'verified', '12/30：10.01 + Y700 + 旧 Windows 电脑 Tailscale，已在外面出画面。',
-          '朋友异地未单独验证；其他安卓型号 / 接收设备未验证；直连成功不等于出画面。',
+          '朋友异地未单独验证；其他安卓型号 / 接收设备未验证；卡顿再查直连或中继。',
           '没有公网 IPv4 也可走 Tailscale；已开子网路由可跳过 Use subnet routes。');
       }
       if (a.alwaysOn === 'android') {
-        return route('J-1001-REMOTE-ANDROIDBASE', '折腾机 10.01 · 安卓手机 · 安卓基站（外面）', [
+        return route('J-1001-REMOTE-ANDROIDBASE', '折腾机 10.01 · Y700 · 安卓基站（外面）', [
           '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）',
-          '安卓接收端开 Use subnet routes（已开可跳过）',
-          'PS5 已有折腾环境保持加载；安卓接收端（遥光 / 千秋）填 PS5 内网 IP + Account ID + PIN，先看连接是否建立（直连）',
-          '手机关 WiFi 用流量试连，再确认看到 PS5 画面（出画面）'
-        ], 'unverified', '旧站 Tailscale 安卓基站分支；10.01 已验证的是 Y700 + 旧 Windows 电脑。',
-          '安卓基站组合未验证；直连成功不等于出画面。', '没有公网 IPv4 也可走 Tailscale。');
+          'Y700 打开 Tailscale 的 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；Y700 打开遥光 / 千秋，填 PS5 内网 IP + Account ID + PIN',
+          '关 WiFi 用流量试：看到 PS5 画面、按键能动就通了；卡顿再查直连或中继'
+        ], 'unverified', '旧站 Tailscale 安卓基站分支；10.01 实测只覆盖 Y700 + 旧 Windows 电脑。',
+          '安卓基站组合未验证；卡顿再查直连或中继。', '没有公网 IPv4 也可走 Tailscale。');
       }
       return check('C-BASE', '先确认常开基站',
         '10.01 外出需要常开 Windows 电脑或安卓基站。先确认家里有没有，再回来。', '');
     }
     if (a.version === '13.40') {
-      if (a.device !== 'android') {
+      if (a.device !== 'android' && a.device !== 'y700') {
         return check('C-1340-DEVICE', '13.40 远程先核对安卓月光分支',
-          '13.40 远程目前只按安卓月光整理；其他设备分支未验证。先核对设备与客户端，再回来。', '');
+          '13.40 远程目前只按安卓月光整理；你的设备分支未验证。先核对设备与客户端，再回来。', '');
       }
+      var t1340 = a.device === 'y700' ? 'Y700' : '安卓手机';
       if (a.publicIp === 'ipv4') {
-        return route('J-1340-REMOTE', '折腾机 13.40 · 安卓手机 · 公网 IPv4（外面）', [
+        return route('J-1340-REMOTE', '折腾机 13.40 · ' + deviceLabel(a.device) + ' · 公网 IPv4（外面）', [
           'PS5 已有折腾环境保持加载；日光打开，Start host',
           '光猫或路由器做 6 条端口映射（TCP 47984 / 47989 / 48010，UDP 47998 / 47999 / 48000），指向 PS5 内网 IPv4',
-          '安卓月光添加主机：公网 IPv4 或 DDNS；先在本地配对',
-          '手机关 WiFi 用流量：先看月光能否连上（直连），再看到画面（出画面）'
+          t1340 + ' 打开月光·阿西西，添加主机：公网 IPv4 或 DDNS；先在本地配对',
+          '关 WiFi 用流量试：看到画面、按键能动就通了；卡顿再查直连或中继'
         ], 'verified', '13.40 个案：日光 + 月光（安卓）+ 公网 IPv4 + 光猫 6 条端口映射，手机流量远程已出画面。',
-          'IPv6-only、Tailscale、其他接收设备与固件未验证；动态公网 IP 变化要更新地址；直连成功不等于出画面。',
+          'IPv6-only、Tailscale、其他接收设备与固件未验证；动态公网 IP 变化要更新地址；卡顿再查直连或中继。',
           '朋友异地与 IPv6 组合未验证，先按本人远程验证。');
       }
       if (a.alwaysOn === 'windows') {
-        return route('J-1340-TS-WIN', '折腾机 13.40 · 安卓手机 · Windows 电脑基站（Tailscale，未验证）', [
+        return route('J-1340-TS-WIN', '折腾机 13.40 · ' + deviceLabel(a.device) + ' · Windows 电脑基站（Tailscale，未验证）', [
           '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
-          '安卓接收端开 Use subnet routes（已开可跳过）',
-          'PS5 已有折腾环境保持加载；安卓月光添加主机填 PS5 内网 IPv4；先在本地配对',
-          '手机关 WiFi 用流量：先看连接是否建立（直连），再看到画面（出画面）'
-        ], 'unverified', '旧站 Tailscale 分支；13.40 已验证的是公网 IPv4 + 安卓月光远程个案。',
-          '13.40 Tailscale 路线未验证；直连成功不等于出画面。', '公网未知不挡 Tailscale 路径。');
+          t1340 + ' 打开 Tailscale 的 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；' + t1340 + ' 打开月光·阿西西，添加主机填 PS5 内网 IPv4；先在本地配对',
+          '关 WiFi 用流量试：看到画面、按键能动就通了；卡顿再查直连或中继'
+        ], 'unverified', '旧站 Tailscale 分支；13.40 实测只覆盖公网 IPv4 + 安卓月光远程个案。',
+          '13.40 Tailscale 路线未验证；卡顿再查直连或中继。', '公网未知不挡 Tailscale 路径。');
       }
       if (a.alwaysOn === 'android') {
-        return route('J-1340-TS-ANDROID', '折腾机 13.40 · 安卓手机 · 安卓基站（Tailscale，未验证）', [
+        return route('J-1340-TS-ANDROID', '折腾机 13.40 · ' + deviceLabel(a.device) + ' · 安卓基站（Tailscale，未验证）', [
           '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）',
-          '安卓接收端开 Use subnet routes（已开可跳过）',
-          'PS5 已有折腾环境保持加载；安卓月光添加主机填 PS5 内网 IPv4；先在本地配对',
-          '手机关 WiFi 用流量：先看连接是否建立（直连），再看到画面（出画面）'
-        ], 'unverified', '旧站 Tailscale 安卓基站分支；13.40 已验证的是公网 IPv4 + 安卓月光远程个案。',
-          '13.40 Tailscale 安卓基站路线未验证；直连成功不等于出画面。', '公网未知不挡 Tailscale 路径。');
+          t1340 + ' 打开 Tailscale 的 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；' + t1340 + ' 打开月光·阿西西，添加主机填 PS5 内网 IPv4；先在本地配对',
+          '关 WiFi 用流量试：看到画面、按键能动就通了；卡顿再查直连或中继'
+        ], 'unverified', '旧站 Tailscale 安卓基站分支；13.40 实测只覆盖公网 IPv4 + 安卓月光远程个案。',
+          '13.40 Tailscale 安卓基站路线未验证；卡顿再查直连或中继。', '公网未知不挡 Tailscale 路径。');
       }
       return check('C-1340-NETWORK', '先确认公网或常开基站',
         '公网未知不挡 Tailscale 路径：先确认家里有没有常开 Windows 电脑或安卓基站；有公网 IPv4 就走公网个案，没有就走 Tailscale（未验证）。', '');
@@ -710,8 +774,8 @@
 
   function decide(a) {
     if (!a.edition || a.edition === 'unknown') {
-      return check('C-EDITION', '先确认机器类型',
-        '看 PS5 设置里能不能正常登录 PSN、主屏有没有折腾入口；不确定就先别刷机，问帮你弄机的人。', '');
+      return check('C-EDITION', '先确认主机现状',
+        '看主机主屏有没有折腾入口、已有环境；不确定就先别刷机，问帮你弄机的人。', '');
     }
     if (a.edition === 'jailbroken') {
       if (a.ops !== 'can') {
@@ -720,21 +784,18 @@
       }
       if (!envKnown(a)) {
         return check('C-ENV', '先确认已有折腾环境',
-          '看现有机器里有没有 PLDMGR、洋葱、已激活状态；不清楚就找帮你弄机的人核对，不用现在重启或重装。', '');
+          '看现有机器里有没有 PLDMGR、洋葱、已激活，以及能否完整重启恢复；只核对现状，不清楚就找帮你弄机的人，不用现在重启或重装。', '');
       }
     }
     if (!a.device || a.device === 'unknown') {
       return check('C-DEVICE', '先确认接收设备',
-        '拿起你准备用的设备，确认是安卓、iPhone/iPad、Switch 还是 Windows 电脑，再回来改选。', '');
+        '拿起你准备用的设备，确认是安卓手机、Y700、iPhone、iPad、Switch 还是 Windows 电脑，再回来改选。', '');
     }
     if (!a.goal || a.goal === 'unknown') {
       return check('C-GOAL', '先确认目标',
         '先判断你和 PS5 在不在同一个 WiFi，是自己用还是朋友异地连，再回来改选。', '');
     }
-    if (a.localShown !== 'yes') {
-      return check('C-LOCAL', '先在本地看到可操作画面',
-        '先在同一 WiFi 下看到并能操作 PS5 画面；只看到列表、连上但没画面都不算。确认后再回来。', '');
-    }
+    if (a.localShown !== 'yes') return localNext(a);
     if (a.goal === 'remote_friend') return decideFriend(a);
     if (a.edition === 'genuine') {
       return a.goal === 'local' ? decideGenuineLocal(a) : decideGenuineRemote(a);
@@ -875,6 +936,14 @@
         '<p class="result-sub">按你的回答，只给这一条路线；下一步从第 1 步开始。</p>' +
         (chips ? '<div class="chips">' + chips + '</div>' : '') +
         '<ol class="steps">' + stepsHtml(res.steps) + '</ol>' + boxes +
+        (res.note ? '<p class="result-note">' + esc(res.note) + '</p>' : '') + foot;
+    } else if (res.type === 'next') {
+      $('#selBody').innerHTML =
+        '<div class="result-head"><span class="pill check">本地下一步</span></div>' +
+        '<h2 id="selTitle">' + esc(res.title) + '</h2>' +
+        '<p class="result-sub">还没有本地画面；先做这一步，只给本地下一步。</p>' +
+        (chips ? '<div class="chips">' + chips + '</div>' : '') +
+        '<ol class="steps">' + stepsHtml(res.lines) + '</ol>' +
         (res.note ? '<p class="result-note">' + esc(res.note) + '</p>' : '') + foot;
     } else {
       $('#selBody').innerHTML =
