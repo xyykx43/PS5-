@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f1013">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<title>PS5 串流站 · 首轮预览 · A/B 首屏与选路器</title>
+<title>PS5 串流指南 · 选路线</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect width=%2748%27 height=%2748%27 rx=%2712%27 fill=%27%23121316%27/%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%278%27 fill=%27%23e8c07a%27/%3E%3C/svg%3E">
 <style>
   :root{
@@ -242,31 +242,61 @@
     .sheet{border-radius:26px;border-bottom:1px solid rgba(255,255,255,.12);max-height:88vh}
   }
 </style>
+<style>
+  /* ---------- concept alignment / compact first screen ---------- */
+  .topbar-row{min-height:56px}
+  .hero{padding-top:24px;padding-bottom:0}
+  .hero .btn{margin-top:14px}
+  .hero-a .hero-art{margin:6px -6px 0}
+  .hero-b{padding-top:20px}
+  .hero-b .b-opt{min-height:72px;padding:12px 2px}
+  .hero-b .b-opt-label{font-size:17.5px}
+  .sample-home{margin:18px 0 0}
+  .sample-card{padding:16px 16px 14px}
+  html[data-plan="B"] .sample-card{padding:16px 18px 14px}
+  .sample-card h3{font-size:20px;margin-bottom:0}
+  .ticket-flow{margin:12px 0 10px;padding:10px 6px 9px}
+  .flow-node svg{width:28px;height:28px}
+  .sample-line{margin:0 0 2px;padding:9px 11px;border-left:2px solid rgba(232,192,122,.62);border-radius:0 10px 10px 0;background:rgba(232,192,122,.055);color:#c4cad2;font-size:11.5px;line-height:1.6}
+  html[data-plan="B"] .sample-line{color:#5d4e3c;border-left-color:#b58a55;background:rgba(181,138,85,.11)}
+  .ticket-foot{margin-top:10px;padding-top:9px}
+  .fold{margin-top:18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#191c21,#16181c);overflow:hidden}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;list-style:none;font-size:14px;font-weight:600;color:#cfd5dd;letter-spacing:-.01em}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary:after{content:"+";color:var(--gold);font:400 20px/1 ui-monospace,Menlo,monospace}
+  .fold[open] summary:after{content:"−"}
+  .fold-body{padding:0 16px 14px}
+  .fold .outline-card,.fold .ev-card{border:0;background:none;padding:0;border-radius:0}
+  .fold .outline-card .ol-row:first-child{padding-top:2px}
+  .fold .ev-card .ev-list li:first-child{padding-top:2px}
+  .multi-opt .opt-check{width:20px;height:20px;border-radius:6px;border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:transparent;font-size:12px;line-height:1}
+  .multi-opt.is-on{border-color:rgba(232,192,122,.5);background:rgba(232,192,122,.06)}
+  .multi-opt.is-on .opt-check{background:var(--gold);border-color:var(--gold);color:#1a140a}
+  .multi-opt.is-on .opt-check:after{content:"✓";font-weight:700}
+  .multi-next{margin-top:9px}
+  .sheet-kicker{letter-spacing:.1em}
+</style>
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-row">
-    <div class="brand"><span class="brand-dot"></span>PS5 串流站<span class="brand-sep">/</span><span class="brand-muted">首轮预览</span></div>
+    <div class="brand"><span class="brand-dot"></span>PS5 串流指南</div>
     <div class="plan-switch" role="tablist" aria-label="首屏方案">
       <button class="plan-btn is-on" type="button" data-plan="A" role="tab" aria-selected="true">A · 拓扑</button>
       <button class="plan-btn" type="button" data-plan="B" role="tab" aria-selected="false">B · 先问</button>
     </div>
   </div>
-  <div class="wrap notice">设计样张 · 独立页 · 不接旧站配置/私密信息 · 只比首屏</div>
 </header>
 
 <main class="wrap">
   <!-- 方案 A：拓扑主视觉 -->
   <section id="heroA" class="hero hero-a" aria-label="方案 A 首屏">
-    <div class="eyebrow"><span class="num">A</span>方案 A · 拓扑主视觉</div>
     <h1>出门也能玩<br>家里的 PS5<span class="stop" aria-hidden="true"></span></h1>
     <p class="lede">选好设备，一步步连到出画面。</p>
     <div class="hero-art">
       <img src="assets/hero-home.webp" width="760" height="331" alt="PS5、家中电脑和安卓手机由一条暖金色线连在一起">
     </div>
-    <div class="art-caption" aria-hidden="true"><span>PS5</span><i></i><span>家中电脑</span><i></i><span>安卓手机</span></div>
     <button class="btn primary js-open-selector" type="button">帮我选路线 <span class="arrow" aria-hidden="true">→</span></button>
-    <p class="micro">约 5–8 问 · 可随时返回改选 · 选“不确定”先给下一条检查动作</p>
   </section>
 
   <!-- 方案 B：第一问直接点选 -->
@@ -279,12 +309,12 @@
       <div class="b-options">
         <button class="b-opt prefill-opt" type="button" data-prefill="genuine">
           <svg class="b-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.8 5.3l-.8 2.5a2.2 2.2 0 0 1-3.6 1l-2-1.6h-6l-2 1.6a2.2 2.2 0 0 1-3.6-1l-.8-2.5A4 4 0 0 1 6.5 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/></svg>
-          <span class="b-opt-main"><span class="b-opt-label">正版机</span><span class="b-opt-sub">平时用自己的 PSN 账号</span></span>
+          <span class="b-opt-main"><span class="b-opt-label">正版机</span><span class="b-opt-sub">能正常登录 PSN</span></span>
           <span class="b-opt-arrow" aria-hidden="true">›</span>
         </button>
         <button class="b-opt prefill-opt" type="button" data-prefill="jailbroken">
           <svg class="b-opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/></svg>
-          <span class="b-opt-main"><span class="b-opt-label">折腾版</span><span class="b-opt-sub">先看系统版本和现有环境</span></span>
+          <span class="b-opt-main"><span class="b-opt-label">已经折腾过</span><span class="b-opt-sub">用折腾环境串流</span></span>
           <span class="b-opt-arrow" aria-hidden="true">›</span>
         </button>
         <button class="b-opt prefill-opt" type="button" data-prefill="unknown">
@@ -296,95 +326,66 @@
     </div>
   </section>
 
-  <!-- 路线卡样例 -->
-  <section id="sample" class="section" aria-label="路线卡样例">
-    <div class="section-head">
-      <span class="sec-no">02</span>
-      <div><h2>路线卡样例</h2><p>两套方案共用 · 同一个路线样例，不是你的结果</p></div>
+  <!-- 共用路线示例卡 -->
+  <article id="sampleCard" class="route-card sample-card sample-home" aria-label="路线示例：安卓手机在外面玩">
+    <div class="sample-top">
+      <span class="rc-label">路线示例</span>
+      <span class="verified-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.3 3 3 6-6.4"/></svg>已验证</span>
     </div>
-    <article class="route-card sample-card" id="sampleCard" aria-label="示例路线卡：安卓手机在外面玩">
-      <div class="sample-watermark" aria-hidden="true">示例</div>
-      <div class="sample-top">
-        <span class="rc-label">路线示例</span>
-        <span class="verified-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.3 3 3 6-6.4"/></svg>已验证</span>
+    <h3>安卓手机 · 在外面玩</h3>
+    <div class="ticket-flow" role="img" aria-label="PS5 到家中电脑到安卓手机的连线">
+      <div class="flow-node">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5c3-1 7-1 9.5 0l1.3 18c-3.2 1.4-7.3 1.4-10.5 0L8.7 8c-.2-1.1.4-2 1.3-2.5Z"/><path d="M19.5 5.5c2.1.2 3.7.7 4.6 1.3l-1.8 17c-.7.7-1.8 1.2-3 1.4"/><path d="M9 25.5h10"/></svg>
+        <span>PS5</span>
       </div>
-      <h3>安卓手机 · 在外面玩</h3>
-      <div class="ticket-flow" role="img" aria-label="PS5 到家中电脑到安卓手机的连线">
-        <div class="flow-node">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.5c3-1 7-1 9.5 0l1.3 18c-3.2 1.4-7.3 1.4-10.5 0L8.7 8c-.2-1.1.4-2 1.3-2.5Z"/><path d="M19.5 5.5c2.1.2 3.7.7 4.6 1.3l-1.8 17c-.7.7-1.8 1.2-3 1.4"/><path d="M9 25.5h10"/></svg>
-          <span>PS5</span>
-        </div>
-        <span class="flow-line" aria-hidden="true"></span>
-        <div class="flow-node">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="22" height="14" rx="2.2"/><path d="M3 25h26"/><path d="M12 25h8"/></svg>
-          <span>家中电脑</span>
-        </div>
-        <span class="flow-line" aria-hidden="true"></span>
-        <div class="flow-node">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="14" height="22" rx="3.2"/><path d="M14.5 23.5h3"/></svg>
-          <span>安卓手机</span>
-        </div>
+      <span class="flow-line" aria-hidden="true"></span>
+      <div class="flow-node">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="22" height="14" rx="2.2"/><path d="M3 25h26"/><path d="M12 25h8"/></svg>
+        <span>家中电脑</span>
       </div>
-      <div class="sample-evidence">已验证仅指：<b>正版 PS5 + Windows 电脑 + 安卓 PXPlay</b>，流量远程已通；直连未知。</div>
-      <div class="ticket-foot"><span>来源 <b>12 月 31 日实测</b></span><span>示例卡 · 不是你的结果</span></div>
-      <p class="sample-foot">这张卡只标这一条路线；点选路器得到的才是你的结果。</p>
-    </article>
-  </section>
+      <span class="flow-line" aria-hidden="true"></span>
+      <div class="flow-node">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="14" height="22" rx="3.2"/><path d="M14.5 23.5h3"/></svg>
+        <span>安卓手机</span>
+      </div>
+    </div>
+    <div class="sample-line">仅指 <b>正版 PS5 + Windows 电脑 + 安卓 PXPlay</b>：流量远程已通，直连未知。</div>
+    <div class="ticket-foot"><span>来源 <b>12 月 31 日实测</b></span><span>示例卡 · 不是你的结果</span></div>
+  </article>
 
-  <!-- 选路器入口 -->
-  <section id="selector-entry" class="section" aria-label="共用选路器">
-    <div class="entry-card">
-      <span class="pill live">你的结果</span>
-      <h2>共用选路器</h2>
-      <p>逐项回答，得到唯一路线；选“不确定”时只给下一条检查动作，不硬给结论。任何一步都能返回改选。</p>
-      <button class="btn primary js-open-selector" type="button">打开选路器 <span class="arrow" aria-hidden="true">→</span></button>
+  <details class="fold">
+    <summary>站点大纲</summary>
+    <div class="fold-body outline-card">
+      <div class="ol-row"><span class="ol-k">首屏</span><span class="ol-v">自己 / 朋友 / 本地</span></div>
+      <div class="ol-row"><span class="ol-k">密码</span><span class="ol-v">按时长取密码</span></div>
+      <div class="ol-row"><span class="ol-k">下载</span><span class="ol-v">按路线列客户端</span></div>
+      <div class="ol-row"><span class="ol-k">联系 / 购买</span><span class="ol-v">保留入口</span></div>
+      <div class="ol-row"><span class="ol-k">客服</span><span class="ol-v">保留入口</span></div>
+      <div class="ol-row"><span class="ol-k">评论 / 后端</span><span class="ol-v">待核</span></div>
+      <div class="ol-row"><span class="ol-k">网络</span><span class="ol-v">PS5 IPv4 自动换 <code>.0/24</code>；Windows 转发命令与 Tailscale 宣告命令可复制</span></div>
     </div>
-  </section>
+  </details>
 
-  <!-- 站点大纲 -->
-  <section id="outline" class="section" aria-label="站点大纲计划">
-    <div class="section-head">
-      <span class="sec-no">03</span>
-      <div><h2>站点大纲（计划）</h2><p>保留旧站入口和口径；首轮只做选择设计</p></div>
-    </div>
-    <div class="outline-card">
-      <div class="ol-row"><span class="ol-k">首屏</span><span class="ol-v">自己 / 朋友 / 本地 <span class="tag">等 A/B 选完落地</span><small>本轮只给两套首屏构图与同一张样例卡。</small></span></div>
-      <div class="ol-row"><span class="ol-k">密码</span><span class="ol-v">沿用旧站按时长取密码 <span class="tag">预览不接</span><small>不加载旧站配置，不显示旧站私密信息。</small></span></div>
-      <div class="ol-row"><span class="ol-k">下载</span><span class="ol-v">按路线列现有客户端 <span class="tag keep">计划保留</span><small>不提供越狱、绕过账号授权的操作或工具下载。</small></span></div>
-      <div class="ol-row"><span class="ol-k">联系 / 购买</span><span class="ol-v">保留入口 <span class="tag">预览不接</span><small>预览页不放私密联系方式。</small></span></div>
-      <div class="ol-row"><span class="ol-k">客服</span><span class="ol-v">保留入口 <span class="tag">预览不接后端</span><small>等首轮选完再做。</small></span></div>
-      <div class="ol-row"><span class="ol-k">评论 / 后端</span><span class="ol-v">待核 <span class="tag tbd">待核</span><small>不在本轮实现，也不放假数据。</small></span></div>
-      <div class="ol-row"><span class="ol-k">网络计划</span><span class="ol-v">保留：PS5 IPv4 最后一段自动换 <code>.0/24</code>；Windows 转发命令与 Tailscale 宣告命令保留复制 <span class="tag keep">计划保留</span><small>首轮只做原型，命令复制等下一轮实现。</small></span></div>
-    </div>
-  </section>
-
-  <!-- 证据边界 -->
-  <section id="evidence" class="section" aria-label="证据边界">
-    <div class="section-head">
-      <span class="sec-no">04</span>
-      <div><h2>证据边界</h2><p>只覆盖对应组合；没列出的都算未验证</p></div>
-    </div>
-    <div class="ev-card">
+  <details class="fold">
+    <summary>来源与边界</summary>
+    <div class="fold-body ev-card">
       <ul class="ev-list">
         <li><b>12/28</b><span>日光 + 月光，安卓平板 / PC 本地出画面，固件未知</span></li>
-        <li><b>12/29–30</b><span>14.42 仅确认 iPhone 与 Switch 本地</span></li>
-        <li><b>10.01</b><span>Y700 + 旧 Windows 电脑已在外面出画面</span></li>
-        <li><b>13.40</b><span>日光 / 月光有公网远程个案</span></li>
-        <li><b>12/31</b><span>正版：Windows + PXPlay 流量远程已通，直连未知；仅指这一条</span></li>
+        <li><b>12/29–30</b><span>14.42：iPhone 与 Switch 本地</span></li>
+        <li><b>10.01</b><span>Y700 + 旧 Windows 电脑在外面出画面</span></li>
+        <li><b>13.40</b><span>日光 / 月光公网远程个案</span></li>
+        <li><b>12/31</b><span>正版：Windows + 安卓 PXPlay 流量远程已通；直连未知</span></li>
       </ul>
+      <p class="footnote">只覆盖对应组合，其他组合未验证。</p>
     </div>
-    <p class="footnote">来源：交接记录 4.17–22 与本轮证据边界。路线卡会标注对应来源和未验证项；不写真名地址。</p>
-  </section>
-
-  <footer class="page-foot">PS5 串流站 · 首轮选择原型 · 暗色暖金 · 窄屏优先 · 一个画面一个主动作</footer>
+  </details>
 </main>
 
-<!-- 共用选路器 -->
 <div id="selector" class="selector hidden" aria-hidden="true">
   <div class="selector-backdrop" data-close="1"></div>
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="selTitle">
     <div class="sheet-head">
-      <div><div class="sheet-kicker">共用选路器</div><div class="sheet-sub">逐项回答 · 可返回改选</div></div>
+      <div><div class="sheet-kicker">选路线</div><div class="sheet-sub">逐项回答 · 可返回改选</div></div>
       <button class="icon-btn" id="selClose" type="button" aria-label="关闭选路器">×</button>
     </div>
     <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
@@ -402,103 +403,127 @@
   var QUESTIONS = {
     edition: {
       title: '你的 PS5 是哪一种？',
-      help: '选一个，后面只走这一条路；不确定就选不确定，不会硬给路线。',
+      help: '选一个，后面只走这一条路。',
       options: [
-        { value: 'genuine', label: '正版机', sub: '平时用自己的 PSN 账号' },
-        { value: 'jailbroken', label: '折腾版', sub: '先看系统版本和现有环境' },
+        { value: 'genuine', label: '正版机', sub: '能正常登录 PSN' },
+        { value: 'jailbroken', label: '已经折腾过', sub: '用折腾环境串流' },
         { value: 'unknown', label: '不确定，教我看', sub: '先给下一条能检查的动作' }
       ]
     },
     ops: {
       title: '这些操作你能自己来吗？',
-      help: 'U 盘放文件、重启后重新加载折腾环境、按步骤点设置。不会就先停在已有环境，别出门。',
+      help: 'U 盘放文件、重启后重新加载折腾环境、按步骤点设置。',
       options: [
-        { value: 'can', label: '能，按步骤可以照做', sub: '会 U 盘、会重启后重新加载' },
+        { value: 'can', label: '能，按步骤可以照做', sub: '会 U 盘、会重新加载' },
         { value: 'screen', label: '只会点屏幕，不太会传文件', sub: '需要更简单的步骤' },
-        { value: 'unknown', label: '不确定', sub: '先给我下一条能检查的动作' }
+        { value: 'unknown', label: '不确定', sub: '先给下一条能检查的动作' }
+      ]
+    },
+    env: {
+      title: '已有环境现在有哪些？',
+      help: '只确认现状，不用现在重启或重装；不清楚也可以选“不清楚”。',
+      multi: true,
+      options: [
+        { value: 'pldmgr', label: 'PLDMGR', sub: '已有文件管理 / payload 入口' },
+        { value: 'onion', label: '洋葱', sub: '已有洋葱环境' },
+        { value: 'activated', label: '已激活', sub: '账号或远程游玩已可用' },
+        { value: 'none', label: '都没有', sub: '还没看到这些' },
+        { value: 'unsure', label: '不清楚', sub: '先给下一条能检查的动作' }
       ]
     },
     version: {
       title: 'PS5 固件版本是？',
-      help: '版本不同，路线和已验证范围不同。到 PS5 设置里看系统软件版本。',
+      help: '版本不同，路线不同。到 PS5 设置里看系统软件版本。',
       options: [
-        { value: '14.42', label: '14.42', sub: '现有证据只覆盖 iPhone / Switch 本地' },
-        { value: '13.40', label: '13.40', sub: '日光 / 月光有公网远程个案' },
-        { value: '10.01', label: '10.01', sub: 'Y700 + 旧 Windows 电脑外面出过画面' },
-        { value: 'other', label: '其他 / 不确定', sub: '先核对，不套用其它版本步骤' }
+        { value: '14.42', label: '14.42', sub: '已确认 iPhone / Switch 本地' },
+        { value: '13.40', label: '13.40', sub: '公网远程个案' },
+        { value: '10.01', label: '10.01', sub: 'Y700 + 旧 Windows 外面出过画面' },
+        { value: 'other', label: '其他版本', sub: '按未验证处理，不套用' },
+        { value: 'unknown', label: '不清楚', sub: '先给下一条能检查的动作' }
       ]
     },
     device: {
-      title: '你准备用哪台设备接收画面？',
-      help: '选你现在就能拿来试的那台。',
+      title: '你要用哪台设备接收画面？',
+      help: '选现在就能拿来试的那台。',
       options: [
-        { value: 'android', label: '安卓手机 / 平板', sub: '月光·阿西西 / 遥光 / 千秋' },
-        { value: 'iphone', label: 'iPhone / iPad', sub: 'PS Remoter' },
+        { value: 'android', label: '安卓手机 / 平板', sub: 'PXPlay / 月光 / 遥光 / 千秋' },
+        { value: 'iphone', label: 'iPhone / iPad', sub: 'PS Remoter / PXPlay' },
         { value: 'switch', label: 'Switch', sub: 'Akira 1.2.0' },
-        { value: 'windows', label: 'Windows 电脑', sub: '官方 Moonlight / 其他客户端' },
+        { value: 'windows', label: 'Windows 电脑', sub: '官方 Moonlight / Remote Play / PXPlay' },
         { value: 'unknown', label: '不确定', sub: '先确认设备类型' }
       ]
     },
     goal: {
       title: '你想在哪里连？',
-      help: '目标决定用本地、公网还是 Tailscale。',
+      help: '本地、自己远程、朋友远程分开处理。',
       options: [
-        { value: 'local', label: '同一个 WiFi（本地）', sub: '人和 PS5 在同一个家里网络' },
+        { value: 'local', label: '同一个 WiFi', sub: '在家里本地玩' },
         { value: 'remote_self', label: '在外面自己连', sub: '手机流量 / 异地' },
-        { value: 'remote_friend', label: '朋友在外面连我', sub: '把入口分享给朋友' },
+        { value: 'remote_friend', label: '朋友在外面连我', sub: '朋友异地，先核对单独授权' },
         { value: 'unknown', label: '不确定', sub: '先确认人和 PS5 是否在同一网络' }
       ]
     },
-    recover: {
-      title: 'PS5 重启后，你还能自己恢复折腾环境吗？',
-      help: '折腾机重启后通常要重新加载；出门在外重启尤其需要。',
+    localShown: {
+      title: '同一个 WiFi 下，现在能看到可操作的 PS5 画面吗？',
+      help: '只看到列表、只连上但没画面，都不算。',
       options: [
-        { value: 'yes', label: '能', sub: '重启后我知道怎么重新加载' },
-        { value: 'no', label: '不能', sub: '不确定或需要别人帮忙' },
-        { value: 'unknown', label: '不确定', sub: '先做一次重启测试' }
+        { value: 'yes', label: '已经看到可操作画面', sub: '同一 WiFi 能操作 PS5' },
+        { value: 'list', label: '只看到列表 / 连上但没画面', sub: '还不算有画面' },
+        { value: 'unknown', label: '还没试 / 不确定', sub: '先做本地画面检查' }
+      ]
+    },
+    recover: {
+      title: '重启后，你还能自己恢复折腾环境吗？',
+      help: '只确认现状，不需要现在重启。',
+      options: [
+        { value: 'yes', label: '能', sub: '重启后知道怎么重新加载' },
+        { value: 'no', label: '不能', sub: '需要别人帮忙' },
+        { value: 'unknown', label: '不确定', sub: '先核对现状' }
       ]
     },
     alwaysOn: {
       title: '家里有没有能一直开着的设备？',
-      help: '外出串流需要一个常开的入口；选路器按已核对的组合判断。',
+      help: 'Windows 电脑或安卓设备都能做 Tailscale 基站。',
       options: [
-        { value: 'windows', label: 'Windows 电脑', sub: '可做 Tailscale 子网路由' },
-        { value: 'android', label: '安卓设备', sub: '手机 / 平板 / 盒子' },
+        { value: 'windows', label: 'Windows 电脑', sub: '旧电脑 / 台式机，常年开着' },
+        { value: 'android', label: '安卓设备', sub: '旧手机 / 平板，常年开着' },
         { value: 'none', label: '没有', sub: '平时都关机' },
         { value: 'unknown', label: '不确定', sub: '先确认能不能常开' }
       ]
     },
     publicIp: {
       title: '家里有没有公网 IPv4？IPv6 情况？',
-      help: '不是每条路线都需要；用来排除直连方案。',
+      help: '公网不确定不影响 Tailscale 路径；只用来判断公网直连。',
       options: [
         { value: 'ipv4', label: '有公网 IPv4', sub: '路由器 WAN 能看到公网地址' },
-        { value: 'ipv6only', label: '只有 IPv6', sub: '有 IPv6 地址但没有公网 IPv4' },
+        { value: 'ipv6only', label: '只有 IPv6', sub: '有 IPv6 但没有公网 IPv4' },
         { value: 'none', label: '没有公网地址', sub: 'WAN 是内网地址' },
         { value: 'unknown', label: '不确定', sub: '先看路由器 WAN 地址' }
       ]
     },
-    localShown: {
-      title: '同一个 WiFi 下，PS5 画面已经出过吗？',
-      help: '本地出画面是后面所有路线的基础。',
+    friendAuth: {
+      title: '朋友那边有单独授权吗？',
+      help: '朋友连我不等于自己连；先确认对方有单独授权，不共用你的账号。',
       options: [
-        { value: 'yes', label: '已经出过画面', sub: '同一 WiFi 能看到 PS5 画面' },
-        { value: 'no', label: '还没出过 / 只看到列表', sub: '先解决本地出画面' },
-        { value: 'unknown', label: '不确定', sub: '先做本地画面检查' }
+        { value: 'yes', label: '有单独授权', sub: '朋友有自己的访问权限' },
+        { value: 'no', label: '还没有', sub: '先别让朋友连' },
+        { value: 'unknown', label: '不确定', sub: '先核对授权' }
       ]
     }
   };
 
   var VALUE_LABELS = {
-    edition: { genuine: '正版机', jailbroken: '折腾版', unknown: '不确定' },
+    edition: { genuine: '正版机', jailbroken: '已经折腾过', unknown: '不确定' },
     ops: { can: '能自己操作', screen: '只会点屏幕', unknown: '不确定' },
-    version: { '14.42': '14.42', '13.40': '13.40', '10.01': '10.01', other: '其他 / 不确定' },
+    env: { pldmgr: 'PLDMGR', onion: '洋葱', activated: '已激活', none: '都没有', unsure: '不清楚' },
+    version: { '14.42': '14.42', '13.40': '13.40', '10.01': '10.01', other: '其他版本', unknown: '不清楚' },
     device: { android: '安卓', iphone: 'iPhone / iPad', switch: 'Switch', windows: 'Windows', unknown: '不确定' },
     goal: { local: '同 WiFi', remote_self: '在外面自己连', remote_friend: '朋友异地连我', unknown: '不确定' },
+    localShown: { yes: '已看到可操作画面', list: '只看到列表', unknown: '还没试' },
     recover: { yes: '能恢复', no: '不能', unknown: '不确定' },
-    alwaysOn: { windows: '常开 Windows 电脑', android: '常开安卓设备', none: '没有', unknown: '不确定' },
+    alwaysOn: { windows: '常开 Windows', android: '常开安卓', none: '没有', unknown: '不确定' },
     publicIp: { ipv4: '公网 IPv4', ipv6only: '只有 IPv6', none: '没有公网地址', unknown: '不确定' },
-    localShown: { yes: '已出过画面', no: '还没出过', unknown: '不确定' }
+    friendAuth: { yes: '已有单独授权', no: '还没有', unknown: '不确定' }
   };
 
   var state = { answers: {}, history: [] };
@@ -506,11 +531,15 @@
 
   function questionIds(a) {
     var list = ['edition'];
-    if (a.edition === 'jailbroken') list.push('ops', 'version', 'device', 'goal');
+    if (!a.edition) return list;
+    if (a.edition === 'unknown') return list;
+    if (a.edition === 'jailbroken') list.push('ops', 'env', 'version', 'device', 'goal');
     else if (a.edition === 'genuine') list.push('device', 'goal');
-    if (a.edition === 'jailbroken' || a.edition === 'genuine') {
-      if (a.goal === 'local' && a.edition === 'jailbroken') list.push('localShown');
-      if (a.goal === 'remote_self' || a.goal === 'remote_friend') {
+    if (a.goal === 'local' || a.goal === 'remote_self' || a.goal === 'remote_friend') list.push('localShown');
+    if (a.localShown === 'yes' && a.goal === 'remote_friend') list.push('friendAuth');
+    if (a.localShown === 'yes' && a.goal === 'remote_self') {
+      var stopRemote = a.edition === 'jailbroken' && (a.version === '14.42' || a.version === 'other' || a.version === 'unknown' || !a.version);
+      if (!stopRemote) {
         if (a.edition === 'jailbroken') list.push('recover');
         list.push('alwaysOn', 'publicIp');
       }
@@ -519,11 +548,22 @@
   }
 
   function estimateTotal(a) {
-    if (a.edition === 'genuine') return a.goal === 'local' ? 3 : 5;
     if (a.edition === 'unknown') return 1;
-    if (a.edition === 'jailbroken') return a.goal === 'local' ? 6 : 8;
-    if (a.goal === 'local') return 6;
-    return 8;
+    if (a.edition === 'genuine') {
+      if (a.goal === 'local') return 4;
+      if (a.goal === 'remote_friend') return 5;
+      return 6;
+    }
+    if (a.edition === 'jailbroken') {
+      if (a.goal === 'local') return 7;
+      if (a.goal === 'remote_friend') return 8;
+      if (a.goal === 'remote_self') {
+        if (a.version === '14.42' || a.version === 'other' || a.version === 'unknown') return 7;
+        return 10;
+      }
+      return 6;
+    }
+    return 6;
   }
 
   function currentQuestionId() {
@@ -534,24 +574,229 @@
     return null;
   }
 
+  function envKnown(a) {
+    return Array.isArray(a.env) && a.env.some(function (v) { return v === 'pldmgr' || v === 'onion' || v === 'activated'; });
+  }
+
+  function deviceLabel(v) {
+    return { android: '安卓', iphone: 'iPhone / iPad', switch: 'Switch', windows: 'Windows 电脑' }[v] || v;
+  }
+
   function check(id, title, action, note) {
     return { type: 'check', id: id, title: title, action: action, note: note || '' };
   }
 
-  function route(id, title, steps, verified, unverified, note) {
-    return { type: 'route', id: id, title: title, steps: steps, verified: verified, unverified: unverified, note: note || '' };
+  function route(id, title, steps, status, source, unverified, note) {
+    return { type: 'route', id: id, title: title, steps: steps, status: status, source: source, unverified: unverified || '', note: note || '' };
+  }
+
+  function decideFriend(a) {
+    if (a.friendAuth !== 'yes') {
+      return check('C-FRIEND-AUTH', '朋友连我先核对单独授权',
+        '先确认朋友那边有单独授权，不共用你的账号；没有或不确定就先别让朋友连。', '');
+    }
+    return check('C-FRIEND-VERIFY', '朋友单独授权已有，远程路线待验证',
+      '朋友远程和本人远程分开处理；先按单独授权范围核对朋友设备能连到哪，朋友远程暂未验证。', '');
+  }
+
+  function decideGenuineLocal(a) {
+    if (a.device === 'switch') {
+      return check('C-GENUINE-SWITCH', '正版 + Switch 暂未确认可用客户端',
+        '旧站没有正版 Switch 分支；先确认 Switch 上有可用的串流客户端，再回来。', '');
+    }
+    var d = a.device;
+    var client = d === 'android' ? '安卓 PXPlay / 官方 Remote Play'
+      : d === 'iphone' ? 'iPhone / iPad 的 PXPlay / 官方 Remote Play'
+      : 'Windows 官方 Remote Play / PXPlay';
+    return route('G-LOCAL-' + d.toUpperCase(), '正版机 · 本地 · ' + deviceLabel(d), [
+      '同一 WiFi 下，PS5 打开「设置 → 系统 → 远程游玩」，确认远程游玩可开启',
+      '接收端用 ' + client + ' 的本地连接，先看到 PS5 画面',
+      '本地看到可操作画面后，再考虑远程'
+    ], 'unverified', '旧站本地分支（' + client + '）',
+      '正版本地组合未验证；12/31 实测的是正版 + Windows + 安卓 PXPlay 远程。', '');
+  }
+
+  function decideGenuineRemote(a) {
+    if (a.alwaysOn !== 'windows' && a.alwaysOn !== 'android') {
+      return check('C-BASE', '先确认常开基站',
+        '外出需要一个常年开着的基站：Windows 电脑或安卓设备。先确认家里有没有，再回来。', '');
+    }
+    var baseLabel = a.alwaysOn === 'windows' ? 'Windows 电脑' : '安卓设备';
+    var baseSteps = a.alwaysOn === 'windows' ? [
+      '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由'
+    ] : [
+      '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）'
+    ];
+    if (a.device === 'switch') {
+      return check('C-GENUINE-SWITCH', '正版 + Switch 暂未确认可用客户端',
+        '旧站没有正版 Switch 分支；先确认 Switch 上有可用的串流客户端，再回来。', '');
+    }
+    var d = a.device;
+    var client = d === 'android' ? '安卓手机 PXPlay'
+      : d === 'iphone' ? 'iPhone / iPad 的 PXPlay'
+      : 'Windows 接收端（官方 Remote Play / PXPlay）';
+    var steps = baseSteps.concat([
+      '接收端开 Use subnet routes（已开可跳过）',
+      '接收端用 ' + client + ' 远程连接，填 PS5 内网 IPv4；先看连接是否建立（直连）',
+      '再确认看到 PS5 画面（出画面）；直连成功不等于出画面'
+    ]);
+    var verified = a.alwaysOn === 'windows' && d === 'android';
+    if (verified) {
+      return route('G-REMOTE', '安卓手机 · 在外面玩', steps, 'verified',
+        '12/31 实测：正版 PS5 + Windows 电脑 + 安卓 PXPlay，手机流量远程已通。',
+        '公网直连未验证；朋友异地未单独验证；其他接收设备未验证；直连与出画面分开确认。',
+        '安卓 / iOS 已开子网路由（Use subnet routes）可跳过开子网；公网 IPv4 / IPv6 情况不影响 Tailscale 路径。');
+    }
+    return route('G-REMOTE-' + a.alwaysOn.toUpperCase() + '-' + d.toUpperCase(),
+      '正版机 · ' + client + ' · ' + baseLabel + '基站', steps, 'unverified',
+      '旧站 Tailscale 分支（' + baseLabel + '基站 + ' + client + '）',
+      '这个组合未验证；已验证的是正版 Windows 基站 + 安卓 PXPlay 12/31 实测。',
+      '公网 IPv4 / IPv6 情况不影响 Tailscale 路径。');
+  }
+
+  function decideJailbrokenLocal(a) {
+    if (a.version === '14.42') {
+      if (a.device === 'iphone') {
+        return route('J-1442-IPHONE-LOCAL', '折腾机 14.42 · iPhone / iPad · 同一个 WiFi', [
+          '已有折腾环境保持加载（PLDMGR / 洋葱 / 已激活按现状）',
+          'PS5：设置 → 系统 → 远程游玩，启动远程游玩并勾当前用户',
+          '已有远程游玩页取 8 位 PIN + Account ID；iPhone 用 PS Remoter',
+          '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
+        ], 'verified', '12/29–30：14.42 iPhone PS Remoter 本地已连上。',
+          '安卓 / PC / 外出未验证；其他固件不套用。', '');
+      }
+      if (a.device === 'switch') {
+        return route('J-1442-SWITCH-LOCAL', '折腾机 14.42 · Switch · 同一个 WiFi', [
+          '已有折腾环境保持加载（PLDMGR / 洋葱 / 已激活按现状）',
+          'PS5：设置 → 系统 → 远程游玩，启动远程游玩并勾当前用户',
+          '已有远程游玩页取 8 位 PIN + Account ID；Switch 用 Akira 1.2.0',
+          '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
+        ], 'verified', '12/29–30：14.42 Switch Akira 1.2.0 本地已连上。',
+          '安卓 / PC / 外出未验证；其他固件不套用。', '');
+      }
+      return check('C-1442-DEVICE', '14.42 本地先核对设备和画面',
+        '14.42 目前只确认 iPhone 与 Switch 本地；安卓 / PC 未验证。先核对本地画面和客户端，再回来。', '');
+    }
+    if (a.version === '10.01') {
+      if (a.device !== 'android') {
+        return check('C-1001-DEVICE', '10.01 先核对安卓分支',
+          '10.01 目前只确认 Y700 安卓；其他设备分支未验证。先核对本地画面和客户端，再回来。', '');
+      }
+      return route('J-1001-LOCAL', '折腾机 10.01 · 安卓 · 同一个 WiFi', [
+        '已有折腾环境保持加载；PS5 设置里开启远程游玩并勾当前用户',
+        '已有远程游玩页取 8 位 PIN + Account ID（屏幕显示或 U 盘导出）',
+        '安卓接收端（遥光 / 千秋）填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接',
+        '看到可操作画面后，再考虑外面'
+      ], 'verified', '10.01 个案：Y700 + 旧 Windows 电脑已在外面出画面。',
+        '其他安卓型号 / 固件未验证。', '');
+    }
+    if (a.version === '13.40') {
+      if (a.device !== 'android') {
+        return check('C-1340-LOCAL-DEVICE', '13.40 本地先核对安卓分支',
+          '13.40 目前按安卓日光 / 月光整理；你的设备分支未验证。先核对本地画面和客户端，再回来。', '');
+      }
+      return route('J-1340-LOCAL', '折腾机 13.40 · 安卓 · 同一个 WiFi', [
+        '已有折腾环境保持加载；PS5 打开已有的日光，Start host',
+        '安卓用月光·阿西西，添加主机填 PS5 内网 IPv4',
+        '按 4 位 PIN 配对',
+        '同一 WiFi 打开 PS5 Screen，看到可操作画面'
+      ], 'unverified', '来源：13.40 公网远程个案',
+        '13.40 本地路线未验证；其他接收设备未验证。', '');
+    }
+    return check('C-VERSION', '先核对精确固件版本',
+      '到 PS5 设置里看系统软件版本；版本不明不套用其它版本的实测路线。', '');
+  }
+
+  function decideJailbrokenRemote(a) {
+    if (a.version === '14.42') {
+      return check('C-1442-REMOTE', '14.42 先停在本地',
+        '14.42 目前只确认 iPhone / Switch 本地；远程未验证。先按本地路线确认画面，不要先做端口映射。', '');
+    }
+    if (a.recover !== 'yes') {
+      return check('C-RECOVER', '先确认重启后谁来恢复',
+        '先确认平时重启后你或谁能重新打开已有折腾环境；不确定就先别出门，不用现在重启。', '');
+    }
+    if (a.version === '10.01') {
+      if (a.device !== 'android') {
+        return check('C-1001-DEVICE', '10.01 先核对安卓分支',
+          '10.01 目前只确认 Y700 安卓；其他设备分支未验证。先核对本地画面和客户端，再回来。', '');
+      }
+      if (a.alwaysOn === 'windows') {
+        return route('J-1001-REMOTE', '折腾机 10.01 · 安卓手机 · Windows 电脑基站（外面）', [
+          '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
+          '安卓接收端开 Use subnet routes（Tailscale；已开可跳过）',
+          'PS5 已有折腾环境保持加载；安卓接收端（遥光 / 千秋）填 PS5 内网 IP + Account ID + PIN，先看连接是否建立（直连）',
+          '手机关 WiFi 用流量试连，再确认看到 PS5 画面（出画面）'
+        ], 'verified', '12/30：10.01 + Y700 + 旧 Windows 电脑 Tailscale，已在外面出画面。',
+          '朋友异地未单独验证；其他安卓型号 / 接收设备未验证；直连成功不等于出画面。',
+          '没有公网 IPv4 也可走 Tailscale；已开子网路由可跳过 Use subnet routes。');
+      }
+      if (a.alwaysOn === 'android') {
+        return route('J-1001-REMOTE-ANDROIDBASE', '折腾机 10.01 · 安卓手机 · 安卓基站（外面）', [
+          '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）',
+          '安卓接收端开 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；安卓接收端（遥光 / 千秋）填 PS5 内网 IP + Account ID + PIN，先看连接是否建立（直连）',
+          '手机关 WiFi 用流量试连，再确认看到 PS5 画面（出画面）'
+        ], 'unverified', '旧站 Tailscale 安卓基站分支；10.01 已验证的是 Y700 + 旧 Windows 电脑。',
+          '安卓基站组合未验证；直连成功不等于出画面。', '没有公网 IPv4 也可走 Tailscale。');
+      }
+      return check('C-BASE', '先确认常开基站',
+        '10.01 外出需要常开 Windows 电脑或安卓基站。先确认家里有没有，再回来。', '');
+    }
+    if (a.version === '13.40') {
+      if (a.device !== 'android') {
+        return check('C-1340-DEVICE', '13.40 远程先核对安卓月光分支',
+          '13.40 远程目前只按安卓月光整理；其他设备分支未验证。先核对设备与客户端，再回来。', '');
+      }
+      if (a.publicIp === 'ipv4') {
+        return route('J-1340-REMOTE', '折腾机 13.40 · 安卓手机 · 公网 IPv4（外面）', [
+          'PS5 已有折腾环境保持加载；日光打开，Start host',
+          '光猫或路由器做 6 条端口映射（TCP 47984 / 47989 / 48010，UDP 47998 / 47999 / 48000），指向 PS5 内网 IPv4',
+          '安卓月光添加主机：公网 IPv4 或 DDNS；先在本地配对',
+          '手机关 WiFi 用流量：先看月光能否连上（直连），再看到画面（出画面）'
+        ], 'verified', '13.40 个案：日光 + 月光（安卓）+ 公网 IPv4 + 光猫 6 条端口映射，手机流量远程已出画面。',
+          'IPv6-only、Tailscale、其他接收设备与固件未验证；动态公网 IP 变化要更新地址；直连成功不等于出画面。',
+          '朋友异地与 IPv6 组合未验证，先按本人远程验证。');
+      }
+      if (a.alwaysOn === 'windows') {
+        return route('J-1340-TS-WIN', '折腾机 13.40 · 安卓手机 · Windows 电脑基站（Tailscale，未验证）', [
+          '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
+          '安卓接收端开 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；安卓月光添加主机填 PS5 内网 IPv4；先在本地配对',
+          '手机关 WiFi 用流量：先看连接是否建立（直连），再看到画面（出画面）'
+        ], 'unverified', '旧站 Tailscale 分支；13.40 已验证的是公网 IPv4 + 安卓月光远程个案。',
+          '13.40 Tailscale 路线未验证；直连成功不等于出画面。', '公网未知不挡 Tailscale 路径。');
+      }
+      if (a.alwaysOn === 'android') {
+        return route('J-1340-TS-ANDROID', '折腾机 13.40 · 安卓手机 · 安卓基站（Tailscale，未验证）', [
+          '常开安卓设备加入 Tailscale，开启子网路由并宣告家里网段；后台批准（注意息屏 / 省电限制）',
+          '安卓接收端开 Use subnet routes（已开可跳过）',
+          'PS5 已有折腾环境保持加载；安卓月光添加主机填 PS5 内网 IPv4；先在本地配对',
+          '手机关 WiFi 用流量：先看连接是否建立（直连），再看到画面（出画面）'
+        ], 'unverified', '旧站 Tailscale 安卓基站分支；13.40 已验证的是公网 IPv4 + 安卓月光远程个案。',
+          '13.40 Tailscale 安卓基站路线未验证；直连成功不等于出画面。', '公网未知不挡 Tailscale 路径。');
+      }
+      return check('C-1340-NETWORK', '先确认公网或常开基站',
+        '公网未知不挡 Tailscale 路径：先确认家里有没有常开 Windows 电脑或安卓基站；有公网 IPv4 就走公网个案，没有就走 Tailscale（未验证）。', '');
+    }
+    return check('C-VERSION', '先核对精确固件版本',
+      '到 PS5 设置里看系统软件版本；版本不明不套用其它版本的实测路线。', '');
   }
 
   function decide(a) {
     if (!a.edition || a.edition === 'unknown') {
-      return check('C-EDITION', '先确认机器状态',
-        '看 PS5 设置里能不能正常登录 PSN；再看主屏有没有折腾入口。不确定就先别刷机，问帮你弄机的人。',
-        '机器状态没确认前，任何路线都可能套错。');
+      return check('C-EDITION', '先确认机器类型',
+        '看 PS5 设置里能不能正常登录 PSN、主屏有没有折腾入口；不确定就先别刷机，问帮你弄机的人。', '');
     }
-    if (a.edition === 'jailbroken' && a.ops !== 'can') {
-      return check('C-OPS', '先确认已有环境谁来维护',
-        '先核对：U 盘放文件、重启后重新加载、按步骤点设置，这些你能不能自己来？不会就先停在本地已出画面的环境，别出门。',
-        '限已有可用环境的串流；本预览不提供越狱、绕过账号授权或工具下载。');
+    if (a.edition === 'jailbroken') {
+      if (a.ops !== 'can') {
+        return check('C-OPS', '先确认已有环境谁来维护',
+          '先核对：U 盘放文件、重启后重新加载、按步骤点设置，这些你能不能自己来？不确定就先停在本地，别出门。', '');
+      }
+      if (!envKnown(a)) {
+        return check('C-ENV', '先确认已有折腾环境',
+          '看现有机器里有没有 PLDMGR、洋葱、已激活状态；不清楚就找帮你弄机的人核对，不用现在重启或重装。', '');
+      }
     }
     if (!a.device || a.device === 'unknown') {
       return check('C-DEVICE', '先确认接收设备',
@@ -561,157 +806,20 @@
       return check('C-GOAL', '先确认目标',
         '先判断你和 PS5 在不在同一个 WiFi，是自己用还是朋友异地连，再回来改选。', '');
     }
-
+    if (a.localShown !== 'yes') {
+      return check('C-LOCAL', '先在本地看到可操作画面',
+        '先在同一 WiFi 下看到并能操作 PS5 画面；只看到列表、连上但没画面都不算。确认后再回来。', '');
+    }
+    if (a.goal === 'remote_friend') return decideFriend(a);
     if (a.edition === 'genuine') {
-      if (a.goal === 'local') {
-        if (a.device === 'switch') {
-          return check('C-GENUINE-SWITCH', '正版 + Switch 本轮未覆盖',
-            '先换安卓 / iPhone / Windows 接收端，或在同一 WiFi 用官方 Remote Play / PXPlay 核对本地画面；Switch 组合本轮没有证据。', '');
-        }
-        return route('G-LOCAL', '正版 · 本地先核对', [
-          '同一 WiFi 下，PS5 打开「设置 → 系统 → 远程游玩」，确认远程游玩可开启',
-          '接收端用官方 Remote Play 或 PXPlay 的本地连接，先看到 PS5 画面',
-          '本地出画面后，再回来选「在外面」'
-        ],
-          '本轮证据没有单独覆盖正版本地；这条先当检查路线。',
-          '正版 + 外接设备的本地组合未验证；不提供账号绕过或越权操作。',
-          '先做这一步，不急着做端口转发。');
-      }
-      if (a.alwaysOn !== 'windows') {
-        return check('C-GENUINE-PC', '先确认常开 Windows 电脑',
-          '正版远程已验证的组合是：旧 Windows 电脑做 Tailscale 子网路由 + 安卓 PXPlay 手机流量；先确认家里有没有能一直开着的 Windows 电脑。', '');
-      }
-      if (a.device !== 'android') {
-        return check('C-GENUINE-DEVICE', '正版远程先换已验证的接收端',
-          '正版远程只验证到安卓 PXPlay；你的接收设备本轮未验证。下一步：换安卓手机 / 平板，或先核对本地画面。', '');
-      }
-      return route('G-REMOTE', '安卓手机 · 在外面玩', [
-        '旧 Windows 电脑加入同一 Tailscale 网络，开 IP 转发并宣告家里网段（旧站步骤保留命令复制）',
-        'Tailscale 后台批准子网路由；安卓手机开 Use subnet routes（已开可跳过）',
-        '安卓 PXPlay 用「远程连接」，填 PS5 的内网 IPv4；先看连接是否建立（直连）',
-        '再确认看到 PS5 画面（出画面）；直连成功不等于出画面'
-      ],
-        '12/31 实测：正版 PS5 + Windows 电脑 + 安卓 PXPlay，手机流量远程已通；已验证仅指这一条。',
-        '公网直连未验证；朋友异地未单独验证；iPhone / Switch / PC 接收端未验证；直连与出画面分开确认。',
-        '安卓 / iOS 若已开子网路由（Use subnet routes）可跳过开子网；公网 IPv4 / IPv6 情况不影响这条已通路线。');
+      return a.goal === 'local' ? decideGenuineLocal(a) : decideGenuineRemote(a);
     }
-
-    // 折腾版
-    if (a.goal === 'local' && a.localShown === 'unknown') {
-      return check('C-LOCAL', '先做本地画面检查',
-        '同一 WiFi 下打开接收端，先看能不能看到 PS5 画面或游戏列表；能看到再回来改选。',
-        '本地出画面是后续路线的基础。');
+    if (a.version === 'other' || a.version === 'unknown' || !a.version) {
+      return check('C-VERSION', '先核对精确固件版本',
+        '到 PS5 设置里看系统软件版本；版本不明不套用其它版本的实测路线。', '');
     }
-    if (a.goal !== 'local' && a.recover !== 'yes') {
-      return check('C-RECOVER', '先做一次重启测试',
-        '重启 PS5 后，确认你还能自己重新打开已有的折腾环境和串流入口；能恢复再出门。',
-        '不能恢复或不确定时，先别按远程路线走。');
-    }
-
-    if (a.version === '14.42') {
-      if (a.goal !== 'local') {
-        return check('C-1442-REMOTE', '14.42 先停在本地',
-          '14.42 本轮只确认 iPhone / Switch 本地；外出远程未验证。先回到本地把画面跑通，不要先做端口映射。', '');
-      }
-      if (a.device !== 'iphone' && a.device !== 'switch') {
-        return check('C-1442-DEVICE', '14.42 先换已验证的接收设备',
-          '14.42 现有证据只覆盖 iPhone 与 Switch 本地；安卓 / PC 未验证。下一步：换 iPhone / Switch 本地出画面，或先核对本地画面。', '');
-      }
-      return route('J-1442-LOCAL', '折腾版 14.42 · iPhone / Switch · 同一个 WiFi', [
-        '确认已有折腾环境还在，重启后能自己重新加载（本预览不提供越狱、绕过账号授权或工具下载）',
-        'PS5：设置 → 系统 → 远程游玩，启动远程游玩并勾当前用户',
-        '已有折腾环境的远程游玩页取 8 位 PIN + Account ID；iPhone 用 PS Remoter，Switch 用 Akira 1.2.0',
-        '填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接，看到画面'
-      ],
-        '12/29–30 个案：折腾版 14.42，iPhone PS Remoter 与 Switch Akira 1.2.0 本地已连上。',
-        '安卓 / PC / 外出 / 公网未验证；其他固件不套用。',
-        '先停在本地；不要先做端口映射。');
-    }
-
-    if (a.version === '10.01') {
-      if (a.device !== 'android') {
-        return check('C-1001-DEVICE', '10.01 现有证据只覆盖安卓',
-          '10.01 个案是 Y700 + 旧 Windows 电脑在外面出画面；其他接收设备未验证。下一步：换安卓设备，或先核对本地画面。', '');
-      }
-      if (a.goal === 'local') {
-        return route('J-1001-LOCAL', '折腾版 10.01 · 安卓 · 同一个 WiFi', [
-          '确认已有折腾环境还在；PS5 设置里开启远程游玩并勾当前用户',
-          '已有折腾环境的远程游玩页取 8 位 PIN + Account ID（屏幕显示或 U 盘导出）',
-          '安卓接收端填 PS5 内网 IP + Account ID + PIN，同一 WiFi 连接',
-          '看到画面后，再考虑外面'
-        ],
-          '10.01 个案：Y700 + 旧 Windows 电脑已在外面出画面；本地是这条路的前半段。',
-          '其他安卓型号 / 其他固件未验证；本预览不提供工具下载。',
-          '先把本地画面确认下来。');
-      }
-      if (a.alwaysOn !== 'windows') {
-        return check('C-1001-PC', '先确认常开 Windows 电脑',
-          '10.01 外出已验证的是 Y700 + 旧 Windows 电脑做 Tailscale 子网路由；没有常开 Windows 电脑的路线未验证。下一步：确认能不能准备一台。', '');
-      }
-      return route('J-1001-REMOTE', '折腾版 10.01 · Y700 + 旧 Windows 电脑（外面）', [
-        '旧 Windows 电脑加入 Tailscale，开 IP 转发并宣告家里网段；后台批准子网路由',
-        '安卓接收端开 Use subnet routes（Tailscale；已开可跳过）',
-        'PS5 已有折腾环境保持加载；安卓填 PS5 内网 IP + Account ID + PIN，先看连接是否建立（直连）',
-        '手机关 WiFi 用流量试连，再确认看到 PS5 画面（出画面）'
-      ],
-        '12/30 个案：10.01 + Y700 + 旧 Windows 电脑 Tailscale，已在外面出画面。',
-        '朋友异地未单独验证；其他接收设备未验证；公网 IPv4 / IPv6 不是这条路的必需项；直连成功不等于出画面。',
-        '安卓已开子网路由可跳过 Use subnet routes；没有公网 IPv4 也可走 Tailscale；重启后先确认能恢复环境。');
-    }
-
-    if (a.version === '13.40') {
-      if (a.goal === 'local') {
-        if (a.device === 'android' || a.device === 'windows') {
-          return route('J-LOCAL-GENERIC', '折腾版 · 安卓 / PC · 同一个 WiFi', [
-            'PS5 打开已有的日光，Start host（只做已有环境串流，不提供安装、越狱或绕过账号授权的步骤）',
-            '安卓用月光·阿西西 / Windows 用官方 Moonlight，添加主机填 PS5 内网 IPv4',
-            '按 4 位 PIN 配对（月光 ↔ 日光）',
-            '同一 WiFi 打开 PS5 Screen，看到画面'
-          ],
-            '12/28 个案：日光 + 月光，安卓平板 / PC 本地出画面；固件未记录。13.40 个案从局域网配对开始。',
-            '外网、其他固件与接收设备组合未验证；不提供工具下载。',
-            '先在本地出画面，再考虑出门。');
-        }
-        return check('C-1340-LOCAL-DEVICE', '13.40 本地先换安卓 / PC',
-          '13.40 个案是安卓月光；本地出画面证据覆盖安卓平板 / PC。先换接收端，或先核对本地画面。', '');
-      }
-      if (a.device !== 'android') {
-        return check('C-1340-DEVICE', '13.40 远程现有证据只覆盖安卓月光',
-          '13.40 远程个案是日光 + 月光（安卓）+ 公网 IPv4；其他接收设备未验证。下一步：换安卓设备，或先核对本地画面。', '');
-      }
-      if (a.publicIp !== 'ipv4') {
-        return check('C-1340-PUBLIC', '13.40 远程需要公网 IPv4',
-          '看路由器 WAN 地址是不是公网 IPv4、光猫能不能进超管；只有 IPv6 或不确定就不套 13.40 远程。', '');
-      }
-      return route('J-1340-REMOTE', '折腾版 13.40 · 安卓月光 + 公网 IPv4（外面）', [
-        'PS5 已有折腾环境保持加载；日光打开，Start host',
-        '光猫或路由器做 6 条端口映射（TCP 47984 / 47989 / 48010，UDP 47998 / 47999 / 48000），指向 PS5 内网 IPv4',
-        '安卓月光添加主机：公网 IPv4 或 DDNS；先在本地配对',
-        '手机关 WiFi 用流量：先看月光能否连上（直连），再看到画面（出画面）'
-      ],
-        '13.40 个案：日光 + 月光（安卓）+ 公网 IPv4 + 光猫 6 条端口映射，手机流量远程已出画面。',
-        'IPv6-only、Tailscale、其他接收设备与固件未验证；动态公网 IP 变化要更新地址；直连成功不等于出画面。',
-        '朋友异地与 IPv6 组合未验证，先按本人远程验证。');
-    }
-
-    // 其他 / 不确定固件
-    if (a.goal === 'local') {
-      if (a.device === 'android' || a.device === 'windows') {
-        return route('J-LOCAL-GENERIC', '折腾版 · 安卓 / PC · 同一个 WiFi', [
-          'PS5 打开已有的日光，Start host（只做已有环境串流，不提供安装、越狱或绕过账号授权的步骤）',
-          '安卓用月光·阿西西 / Windows 用官方 Moonlight，添加主机填 PS5 内网 IPv4',
-          '按 4 位 PIN 配对（月光 ↔ 日光）',
-          '同一 WiFi 打开 PS5 Screen，看到画面'
-        ],
-          '12/28 个案：日光 + 月光，安卓平板 / PC 本地出画面；固件未记录。',
-          '外网、其他固件与接收设备组合未验证；不提供工具下载。',
-          '先在本地出画面，再考虑出门。');
-      }
-      return check('C-VERSION-LOCAL', '先核对固件和接收设备',
-        '12/28 本地出画面只覆盖安卓平板 / PC；先到 PS5 设置里看固件版本，再换安卓 / PC 或回来改选。', '');
-    }
-    return check('C-VERSION', '先核对精确固件版本',
-      '到 PS5 设置里看系统软件版本；外出路线按版本分（13.40 公网个案 / 10.01 Y700 + 旧 Windows / 14.42 仅本机），版本不明不硬套。', '');
+    if (a.goal === 'local') return decideJailbrokenLocal(a);
+    return decideJailbrokenRemote(a);
   }
 
   function esc(v) {
@@ -723,7 +831,12 @@
     if (!keys.length) return '';
     return keys.map(function (k) {
       var v = state.answers[k];
-      var label = (VALUE_LABELS[k] && VALUE_LABELS[k][v]) || v;
+      var label;
+      if (Array.isArray(v)) {
+        label = v.map(function (x) { return (VALUE_LABELS[k] && VALUE_LABELS[k][x]) || x; }).join(' / ');
+      } else {
+        label = (VALUE_LABELS[k] && VALUE_LABELS[k][v]) || v;
+      }
       return '<span class="chip"><b>' + esc(label) + '</b></span>';
     }).join('');
   }
@@ -744,8 +857,56 @@
     var ids = questionIds(state.answers);
     var total = Math.max(estimateTotal(state.answers), ids.length);
     var idx = Math.max(ids.indexOf(qid), 0);
-    var pct = Math.min(92, Math.max(6, ((idx) / total) * 100));
+    var pct = Math.min(92, Math.max(6, (idx / total) * 100));
     $('#progressBar').style.width = pct + '%';
+    var countText = state.answers.edition ? ('约共 ' + total + ' 问') : '约 5–10 问';
+    if (q.multi) {
+      var selected = Array.isArray(state.answers[qid]) ? state.answers[qid].slice() : [];
+      var mopts = q.options.map(function (o) {
+        return '<button class="opt-btn multi-opt" type="button" data-value="' + esc(o.value) + '" aria-pressed="false">' +
+          '<span class="opt-check" aria-hidden="true"></span>' +
+          '<span class="opt-main"><span class="opt-label">' + esc(o.label) + '</span><span class="opt-sub">' + esc(o.sub) + '</span></span></button>';
+      }).join('');
+      $('#selBody').innerHTML =
+        '<div class="q-step">' +
+        '<div class="q-count">第 ' + (idx + 1) + ' 问 · ' + countText + '</div>' +
+        '<h2 id="selTitle">' + esc(q.title) + '</h2>' +
+        '<p class="q-help">' + esc(q.help) + '</p>' +
+        '<div class="options">' + mopts + '</div>' +
+        '<div class="sheet-foot">' +
+        '<button class="btn ghost" id="backBtn" type="button"' + (state.history.length ? '' : ' disabled') + '>← 返回上一题</button>' +
+        '<button class="btn ghost" id="restartBtn" type="button">重新开始</button>' +
+        '</div>' +
+        '<button class="btn primary multi-next" id="multiNext" type="button" disabled>下一步</button>' +
+        '</div>';
+      var mBtns = $$('.multi-opt');
+      function refreshMulti() {
+        mBtns.forEach(function (btn) {
+          var on = selected.indexOf(btn.getAttribute('data-value')) >= 0;
+          btn.classList.toggle('is-on', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $('#multiNext').disabled = selected.length === 0;
+      }
+      mBtns.forEach(function (btn) {
+        btn.onclick = function () {
+          var v = btn.getAttribute('data-value');
+          if (v === 'none' || v === 'unsure') {
+            selected = selected.indexOf(v) >= 0 ? [] : [v];
+          } else {
+            selected = selected.filter(function (x) { return x !== 'none' && x !== 'unsure'; });
+            var i = selected.indexOf(v);
+            if (i >= 0) selected.splice(i, 1); else selected.push(v);
+          }
+          refreshMulti();
+        };
+      });
+      refreshMulti();
+      $('#multiNext').onclick = function () { if (selected.length) answer(qid, selected.slice()); };
+      bindFoot();
+      focusFirst();
+      return;
+    }
     var opts = q.options.map(function (o) {
       return '<button class="opt-btn gen-opt" type="button" data-value="' + esc(o.value) + '">' +
         '<span class="opt-main"><span class="opt-label">' + esc(o.label) + '</span><span class="opt-sub">' + esc(o.sub) + '</span></span>' +
@@ -753,7 +914,7 @@
     }).join('');
     $('#selBody').innerHTML =
       '<div class="q-step">' +
-      '<div class="q-count">第 ' + (idx + 1) + ' 问 · ' + (state.answers.edition ? ('约共 ' + total + ' 问') : '约 5–8 问') + '</div>' +
+      '<div class="q-count">第 ' + (idx + 1) + ' 问 · ' + countText + '</div>' +
       '<h2 id="selTitle">' + esc(q.title) + '</h2>' +
       '<p class="q-help">' + esc(q.help) + '</p>' +
       '<div class="options">' + opts + '</div>' +
@@ -776,18 +937,23 @@
       '<button class="btn primary" id="backBtn" type="button"' + backDisabled + '>返回改选</button>' +
       '<button class="btn ghost" id="restartBtn" type="button">重新开始</button></div>';
     if (res.type === 'route') {
+      var boxes = '';
+      if (res.status === 'verified') {
+        boxes += '<div class="evidence"><span class="ev-label">已验证 / 来源</span>' + esc(res.source) + '</div>';
+        if (res.unverified) boxes += '<div class="unverified"><span class="ev-label">未验证 / 注意</span>' + esc(res.unverified) + '</div>';
+      } else {
+        boxes += '<div class="unverified"><span class="ev-label">未验证 / 来源</span>' + esc(res.source) + (res.unverified ? '；' + esc(res.unverified) : '') + '</div>';
+      }
       $('#selBody').innerHTML =
-        '<div class="result-head"><span class="pill live">你的结果</span><span class="route-id mono">' + esc(res.id) + '</span></div>' +
+        '<div class="result-head"><span class="pill ' + (res.status === 'verified' ? 'live' : 'check') + '">' + (res.status === 'verified' ? '你的结果 · 已验证' : '你的结果 · 未验证') + '</span></div>' +
         '<h2 id="selTitle">' + esc(res.title) + '</h2>' +
         '<p class="result-sub">按你的回答，只给这一条路线；下一步从第 1 步开始。</p>' +
         (chips ? '<div class="chips">' + chips + '</div>' : '') +
-        '<ol class="steps">' + stepsHtml(res.steps) + '</ol>' +
-        '<div class="evidence"><span class="ev-label">已验证 / 证据</span>' + esc(res.verified) + '</div>' +
-        '<div class="unverified"><span class="ev-label">未验证 / 注意</span>' + esc(res.unverified) + '</div>' +
+        '<ol class="steps">' + stepsHtml(res.steps) + '</ol>' + boxes +
         (res.note ? '<p class="result-note">' + esc(res.note) + '</p>' : '') + foot;
     } else {
       $('#selBody').innerHTML =
-        '<div class="result-head"><span class="pill check">先核对</span><span class="route-id mono">' + esc(res.id) + '</span></div>' +
+        '<div class="result-head"><span class="pill check">先核对</span></div>' +
         '<h2 id="selTitle">' + esc(res.title) + '</h2>' +
         '<p class="result-sub">还不到选路线的时候；先做这一项检查。</p>' +
         (chips ? '<div class="chips">' + chips + '</div>' : '') +
@@ -806,7 +972,7 @@
 
   function focusFirst() {
     window.setTimeout(function () {
-      var el = $('#selBody .gen-opt') || $('#backBtn') || $('#selClose');
+      var el = $('#selBody .gen-opt') || $('#selBody .multi-opt') || $('#backBtn') || $('#selClose');
       if (el && !el.disabled) {
         try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
       }
@@ -923,6 +1089,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
 </script>
 </body>
 </html>
