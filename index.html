@@ -1188,8 +1188,8 @@ var WZ = (function () {
           if (!c) return;
           if (c.set) {
             if (S.id === "g0" && c.set.goal) S.answers = {};
-            if (c.set.ver) { delete S.answers.device; delete S.answers.mode; delete S.answers.ip; delete S.answers.net; }
-            if (c.set.mode) { delete S.answers.device; delete S.answers.ip; delete S.answers.net; }
+            if (c.set.ver) { delete S.answers.device; delete S.answers.mode; delete S.answers.ip; delete S.answers.net; delete S.answers.localOk; delete S.answers.friendAuth; }
+            if (c.set.mode) { delete S.answers.device; delete S.answers.ip; delete S.answers.net; delete S.answers.localOk; delete S.answers.friendAuth; }
             if (c.set.device) { delete S.answers.ip; delete S.answers.net; }
             for (var k in c.set) S.answers[k] = c.set[k];
           }
@@ -1299,12 +1299,24 @@ var IC = (function () {
   return i;
 })();
 
-/* Tailscale 安卓包（1.106.4，2026-12 最新）与国内镜像 */
-var APK = "https://github.com/tailscale/tailscale-android/releases/download/1.106.4-t88274021a-g546ee14c9/tailscale-android-universal-1.106.4.apk";
+/* Tailscale 安卓包（官方稳定版 1.106.7，2026-12-31 核对）与国内镜像 */
+var APK = "https://github.com/tailscale/tailscale-android/releases/download/1.106.7-t6e0a772fa-gcadacfb78/tailscale-android-universal-1.106.7.apk";
 
 /* 折腾版选择后的分流：版本 / 接收端 / 本地或远程 */
 function jbNext(a) {
   var v = a.ver, d = a.device, m = a.mode;
+  if (m === "朋友") {
+    if (!a.localOk) return "jb-friend-local-stop";
+    if (v === "10.01" && d === "y700") return "j1001_5";
+    return "jb-friend-remote-unverified";
+  }
+  if (a.localOk && m === "本地") return "jbDone";
+  if (a.localOk && m === "远程") {
+    if (v === "10.01" && d === "y700") return "j1001_5";
+    if (v === "13.40" && d === "y700") return "j1340_5";
+    if (v === "14.42") return "j1442_remote";
+    return "jother_remote";
+  }
   if (v === "14.42") {
     if (d === "iphone") return "j1442_i1";
     if (d === "switch") return "j1442_s1";
@@ -1375,10 +1387,10 @@ q1: { stage: "开始", step: 3, total: 15, kicker: "第一件事", phase: "run",
 
 dl: { stage: "开始", step: 3, total: 15, kicker: "下载", phase: "run",
   title: "先把 Tailscale 装上",
-  body: ["安卓 1.106.4，约 108MB，建议连 WiFi 下。国内镜像时快时慢，哪个能下用哪个。"],
+  body: ["安卓官方包 1.106.7，建议连 WiFi 下载。国内镜像可用性会变化，打不开时走官方发布页。"],
   downloads: [
-    { label: "安卓 · 国内镜像 A", sub: "ghfast.top，一般最快", tag: "优先", icon: "download", href: "https://ghfast.top/" + APK },
-    { label: "安卓 · 国内镜像 B", sub: "gh-proxy.com，慢一点的备用", tag: "备用", icon: "download", href: "https://gh-proxy.com/" + APK },
+    { label: "安卓 · 官方 APK", sub: "Tailscale 官方 GitHub 发布", tag: "官方", icon: "download", href: APK },
+    { label: "安卓 · 国内镜像", sub: "gh-proxy.com，下载可用性以实际为准", tag: "镜像", icon: "download", href: "https://gh-proxy.com/" + APK },
     { label: "安卓 · GitHub 官方", sub: "有加速器 / 海外用这个", tag: "官方", icon: "android", href: APK },
     { label: "电脑版", sub: "Windows 官方下载页", tag: "电脑", icon: "windows", href: "https://tailscale.com/download" }
   ],
@@ -1710,7 +1722,7 @@ c1: { stage: "接收端", step: 11, total: 15, phase: "run",
   downloads: [
     { label: "Google Play · PXPlay", sub: "需外网环境", tag: "正版", icon: "android", href: "https://play.google.com/store/apps/details?id=psplay.grill.com" },
     { label: "Chiaki-ng · 免费替代", sub: "开源，功能少一些", tag: "免费", icon: "download", href: "https://github.com/streetpea/chiaki-ng/releases" },
-    { label: "Tailscale · 接收端没装先下", sub: "国内镜像，和基站同一个 App", tag: "备用", icon: "download", href: "https://ghfast.top/" + APK }
+    { label: "Tailscale · 接收端没装先下", sub: "官方 Android APK，和基站同一个 App", tag: "官方", icon: "download", href: APK }
   ],
   why: "官方 App 异地用不了，因为它靠 PSN 找主机；PXPlay 可以直接填 IP，所以远程都用它。",
   choices: [{ label: "装好了", next: "cW" }]
@@ -2249,27 +2261,57 @@ jb1: { stage: "折腾版 · 开始", step: 3, total: 15, kicker: "先问一句",
 
 "jb-friend": { stage: "折腾版 · 朋友授权", step: 3, total: 15, kicker: "单独判断", phase: "run",
   title: "朋友连我：先单独核对授权",
-  body: ["朋友连你必须和本人分开判断：朋友使用自己的账号 / 设备权限，不共用你的账号密码；只把一台电脑分享给朋友，不等于给朋友开了子网权限。"],
+  body: ["朋友要用自己的 Tailscale 账号；正式邀请加入这条 Tailnet，并由管理员确认访问规则只允许访问 PS5。只分享一台电脑不会把家里子网分享给对方。"],
   bullets: [
-    { icon: "key", text: "先确认朋友有单独授权：自己的账号、自己的接收设备，或你明确授权的访问范围" },
-    { icon: "alert", text: "不把主账号、密码、配对码截图发给朋友；不要求朋友登录你的账号" },
-    { icon: "check", text: "只做授权范围内的串流；朋友设备同样先确认本地画面，再谈远程" }
+    { icon: "key", text: "朋友使用自己的 Tailscale 账号接受 Tailnet 邀请，不共享机主账号或密码" },
+    { icon: "alert", text: "管理员先确认访问控制只放行到 PS5 的 IP 和需要的服务；不清楚规则就先停，不直接扩大访问范围" },
+    { icon: "check", text: "主机方先在家用已授权设备确认本地画面和操作，再配置朋友外网接收端" }
+  ],
+  links: [
+    { label: "Tailscale 官方：邀请用户加入 Tailnet", sub: "朋友使用自己的账号，不共享登录", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" },
+    { label: "Tailscale 官方：设备分享与子网", sub: "分享单台设备不会向对方 Tailnet 宣告子网", href: "https://tailscale.com/docs/features/sharing" },
+    { label: "Tailscale 官方：访问控制", sub: "邀请前确认只开放所需范围", href: "https://tailscale.com/docs/features/access-control" }
   ],
   choices: [
-    { label: "朋友已有单独授权，继续核对设备", set: { friendAuth: "有" }, next: "jb2" },
+    { label: "朋友已受邀加入 Tailnet，访问范围已限制到 PS5", set: { friendAuth: "有" }, next: "jb2" },
     { label: "还没有 / 不确定，先停下", kind: "quiet", next: "jb-friend-stop" },
     { label: "只是分享一台电脑 / 子网", kind: "quiet", next: "jb-friend-stop" }
   ]
 },
 
 "jb-friend-stop": { stage: "折腾版 · 朋友授权", step: 3, total: 15, kicker: "先停下", phase: "run",
-  title: "朋友授权没核对清，先不继续",
+  title: "朋友授权或子网权限没核对清，先不继续",
   body: ["朋友远程不和本人远程共用结果；没有单独授权就先停在这里。"],
   bullets: [
-    { icon: "alert", text: "不要共享账号密码，也不要把“分享一台电脑”当成子网授权" },
-    { icon: "check", text: "先把朋友自己的授权 / 设备范围核对清楚，再回开头重选" }
+    { icon: "alert", text: "Tailscale 的单台设备分享不会给对方家里子网访问权限；不要让朋友登录机主账号" },
+    { icon: "check", text: "请机主先确认本地出画面、邀请朋友加入 Tailnet，并由管理员把访问范围限制到 PS5；准备好后再回来" }
   ],
   choices: [{ label: "回开头重选", next: "g0" }, { label: "联系站长", kind: "quiet", next: "after" }]
+},
+
+"jb-friend-local-stop": { stage: "折腾版 · 朋友授权", step: 5, total: 15, kicker: "先本地验收", phase: "run",
+  title: "先由机主在家确认本地画面",
+  body: ["朋友设备可以在外面；先由机主在 PS5 所在的家里，用一台已授权接收设备确认画面和按键能用。"],
+  bullets: [
+    { icon: "check", text: "只有本地已经出画面，才继续配置朋友的外网接收端" },
+    { icon: "alert", text: "没有本地验证记录：回开头选择自己远程，先走本地检查；完成后再回朋友路线" }
+  ],
+  choices: [{ label: "回开头，先走本地检查", next: "g0" }, { label: "联系站长", kind: "quiet", next: "after" }]
+},
+
+"jb-friend-remote-unverified": { stage: "折腾版 · 朋友授权", step: 11, total: 15, kicker: "未验证范围", phase: "run",
+  title: "这个朋友远程组合本站未验证",
+  body: ["目前只把 10.01 + Y700 + 旧 Windows 子网路由整理为外网路线；其他系统或接收设备的朋友远程不套用。"],
+  bullets: [
+    { icon: "check", text: "只要朋友没有自己的已授权 PS5 用户和配对信息，就先停下" },
+    { icon: "alert", text: "不要共享机主主账号、密码或未授权的配对信息" },
+    { icon: "check", text: "先让机主在家完成本地验证，并由 Tailnet 管理员确认访问范围只包含 PS5；不确定就联系站长" }
+  ],
+  links: [
+    { label: "Tailscale 官方：邀请用户加入 Tailnet", sub: "朋友使用自己的账号，不共享登录", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" },
+    { label: "Tailscale 官方：设备分享与子网", sub: "分享单台设备不会向对方 Tailnet 宣告子网", href: "https://tailscale.com/docs/features/sharing" }
+  ],
+  choices: [{ label: "知道了，回到完成页", next: "jbDone" }, { label: "回开头重选", kind: "quiet", next: "g0" }]
 },
 
 jb2: { stage: "折腾版 · 设备", step: 4, total: 15, kicker: "接收端", phase: "run",
@@ -2292,11 +2334,11 @@ jb2: { stage: "折腾版 · 设备", step: 4, total: 15, kicker: "接收端", ph
 },
 
 "jb-local": { stage: "折腾版 · 本地确认", step: 5, total: 15, kicker: "先看本地", phase: "run",
-  title: "同一个 WiFi 下，现在能看到可操作画面吗？",
-  body: ["只看到设备列表、只连上但没画面，都不算；先确认本地画面，再继续远程。"], layout: "grid",
+  title: "机主是否已在家确认本地画面？",
+  body: ["要在 PS5 所在的 WiFi，用一台已授权的接收设备看到画面、按键能动。朋友自己的外网设备不需要在家里测试。"], layout: "grid",
   choices: [
-    { label: "已经看到画面、按键能动", sub: "本地确认过", icon: "check", wide: true, next: function (a) { return jbNext(a); } },
-    { label: "只看到列表 / 还没看到", sub: "先走本地检查，不跳远程", icon: "alert", wide: true, next: function (a) { return jbNext(a); } }
+    { label: "已经看到画面、按键能动", sub: "本地确认过", icon: "check", wide: true, set: { localOk: true }, next: function (a) { return jbNext(a); } },
+    { label: "只看到列表 / 还没确认", sub: "先走本地检查，不跳远程", icon: "alert", wide: true, set: { localOk: false }, next: function (a) { return jbNext(a); } }
   ]
 },
 
@@ -2513,13 +2555,13 @@ j1001_5: { stage: "折腾版 · 10.01", step: 10, total: 15, kicker: "出门：W
   bullets: [
     { icon: "windows", text: "旧 Windows 电脑装 Tailscale；管理员开 IP 转发（第一条命令），重启电脑；再宣告家里网段（第二条命令）" },
     { icon: "link", text: "Tailscale 后台 Machines → 这台电脑 → Edit route settings，勾选 <code>{net}</code> → Save 批准" },
-    { icon: "alert", text: "朋友端只使用朋友自己的授权账号 / 设备，不共享你的账号密码；只分享一台电脑不等于给朋友子网权限" },
+    { icon: "alert", text: "朋友要用自己的账号正式加入机主 Tailnet；单台设备分享不会带出家里子网，下一步有官方说明" },
     { icon: "clock", text: "主机没把握恢复不要重启；远程需要主机保持开机和现有环境在" }
   ],
   cmd: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" /v IPEnableRouter /t REG_DWORD /d 1 /f',
   cmdTpl: "tailscale up --advertise-routes={net}",
   tip: "没有公网 IPv4 也能走 Tailscale；IP 转发需要管理员并重启电脑（不是重启 PS5）。",
-  choices: [{ label: "后台已批准，继续 Y700", next: "j1001_6" }]
+  choices: [{ label: "后台已批准，继续 Y700", next: function (a) { return a.mode === "朋友" ? "j1001_6_friend" : "j1001_6"; } }]
 },
 
 j1001_6: { stage: "折腾版 · 10.01", step: 10, total: 15, kicker: "出门：Y700 试连", phase: "run",
@@ -2534,6 +2576,40 @@ j1001_6: { stage: "折腾版 · 10.01", step: 10, total: 15, kicker: "出门：Y
     { label: "外面出画面了", next: "jbDone" },
     { label: "没通，看报错", kind: "quiet", next: "jb-err" }
   ]
+},
+
+j1001_6_friend: { stage: "折腾版 · 10.01", step: 11, total: 15, kicker: "朋友：Y700 试连（未验证）", phase: "run",
+  title: "朋友用自己的账号连进获准的 Tailnet",
+  body: ["本页的 Tailscale 邀请和子网行为依据官方说明；10.01 PS5 + 朋友 Y700 的整套串流没有实测，先按未验证处理。"],
+  bullets: [
+    { icon: "tablet", text: "朋友的 Y700 用朋友自己的 Tailscale 账号接受邀请，并连接到机主的 Tailnet；不要在朋友设备登录机主账号" },
+    { icon: "link", text: "机主后台确认 Windows 子网路由 <code>{net}</code> 已批准；Access controls 只放行朋友访问 PS5 <code>{ip}</code> 所需范围" },
+    { icon: "key", text: "朋友只用已单独授权给自己的 PS5 用户和已有配对信息；没有这份授权或不确定权限，停下联系机主" },
+    { icon: "check", text: "Y700 Tailscale 显示在线；打开遥光 / 千秋，填 PS5 内网 IP <code>{ip}</code>；切到手机热点测试，看到画面、按键能动才算" },
+    { icon: "alert", text: "看不到子网或权限被拒绝：检查朋友已接受 Tailnet 邀请、路由已批准和访问规则；只分享一台电脑不够" }
+  ],
+  links: [
+    { label: "官方：邀请外部用户加入 Tailnet", sub: "朋友保留自己的账号", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" },
+    { label: "官方：设备分享与子网", sub: "单机分享不会向对方宣告子网", href: "https://tailscale.com/docs/features/sharing" },
+    { label: "官方：访问控制规则", sub: "限制到 PS5 所需地址和服务", href: "https://tailscale.com/docs/features/access-control" }
+  ],
+  choices: [
+    { label: "朋友在外面出画面了", next: "jbDone" },
+    { label: "子网或权限没通，查看排查", kind: "quiet", next: "jb-friend-remote-trouble" },
+    { label: "先停下，回开头重选", kind: "quiet", next: "g0" }
+  ]
+},
+
+"jb-friend-remote-trouble": { stage: "折腾版 · 朋友排查", step: 12, total: 15, kicker: "先看权限", phase: "run",
+  title: "朋友的子网访问没通",
+  bullets: [
+    { icon: "check", text: "Y700 的 Tailscale 是否连接到机主 Tailnet；朋友是否用自己的账号接受过邀请" },
+    { icon: "check", text: "机主后台的 <code>{net}</code> 是否已批准；访问规则是否允许朋友访问 PS5 <code>{ip}</code>" },
+    { icon: "check", text: "确认 PS5 当前 IP 没变、主机端入口保持可用；本地出画面和操作已先确认" },
+    { icon: "alert", text: "访问范围不清楚、朋友不在获准名单或显示权限拒绝：停止测试，联系 Tailnet 管理员；不要共享机主账号" }
+  ],
+  links: [{ label: "Tailscale 官方：访问控制", sub: "查看 Tailnet 访问规则说明", href: "https://tailscale.com/docs/features/access-control" }],
+  choices: [{ label: "回朋友远程步骤", next: "j1001_6_friend" }, { label: "先停下，回开头", kind: "quiet", next: "g0" }]
 },
 
 j1001_other: { stage: "折腾版 · 10.01", step: 6, total: 15, kicker: "先核对", phase: "run",
@@ -2594,7 +2670,7 @@ j1340_4: { stage: "折腾版 · 日月光", step: 9, total: 15, kicker: "本地�
   ],
   choices: [
     { label: "只玩本地，完成", next: "jbDone" },
-    { label: "还要出门（13.40 安卓可看公网个案）", next: function (a) { return a.ver === "13.40" && (a.device === "android" || a.device === "y700") ? "j1340_5" : "jother_remote"; } },
+    { label: "还要出门（仅 13.40 Y700 个案）", next: function (a) { return a.ver === "13.40" && a.device === "y700" ? "j1340_5" : "jother_remote"; } },
     { label: "报错了", kind: "quiet", next: "jb-err" }
   ]
 },
