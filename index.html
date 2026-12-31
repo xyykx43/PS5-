@@ -922,6 +922,20 @@ var WZ = (function () {
     if (p.length >= 3) return p[0] + "." + p[1] + "." + p[2] + ".0/24";
     return v + ".0/24";
   }
+  function normalizeIp(raw) {
+    var v = String(raw || "").replace(/\s+/g, "");
+    if (!v) return "";
+    var parts = v.split("/");
+    if (parts.length > 2) return "";
+    if (parts.length === 2 && parts[1] !== "24" && parts[1] !== "255.255.255.0") return "";
+    var p = parts[0].split(".");
+    if (p.length !== 4) return "";
+    for (var i = 0; i < 4; i++) {
+      if (!/^\d{1,3}$/.test(p[i])) return "";
+      if (parseInt(p[i], 10) > 255) return "";
+    }
+    return p[0] + "." + p[1] + "." + p[2] + "." + p[3];
+  }
   function tpl(s) {
     if (!s) return "";
     return String(s).replace(/\{ip\}/g, ipOnly() || "（上一步没填）")
@@ -1085,11 +1099,18 @@ var WZ = (function () {
     function validate() {
       var v = fld.value.replace(/\s/g, "");
       var ok = false;
-      ok = v.length > 0;
-      S.answers[n.field] = ok ? v : "";
-      if (n.field === "ip") { S.answers.ip = v; S.answers.net = toNet(v); }
+      var clean = v;
+      if (n.field === "ip") {
+        clean = normalizeIp(v);
+        ok = clean.length > 0;
+        S.answers.ip = ok ? clean : "";
+        S.answers.net = ok ? toNet(clean) : "";
+      } else {
+        ok = v.length > 0;
+        S.answers[n.field] = ok ? v : "";
+      }
       field.className = "field" + (v ? (ok ? " ok" : " bad") : "");
-      fhint.textContent = !v ? (n.hint || "") : (ok ? "可以了，点下面的按钮" : "");
+      fhint.textContent = !v ? (n.hint || "") : (ok ? "可以了，点下面的按钮" : (n.field === "ip" ? "填 4 段 0–255 的 IPv4；要带掩码只能 /24 或 /255.255.255.0" : "格式不对，再检查一下"));
       if (cta) cta.disabled = !ok;
       save();
     }
@@ -1111,8 +1132,24 @@ var WZ = (function () {
   function start(flow, opt) {
     F = flow; ROOT = $(opt.mount || "wz");
     var saved = load(), resume = saved && saved.id && flow.nodes[saved.id];
-    if (resume) { S.answers = saved.a || {}; S.history = saved.h || []; render(saved.id, "fwd"); }
-    else render(flow.start, "fwd");
+    if (resume) {
+      S.answers = saved.a || {};
+      if (S.answers.ip) {
+        var norm = normalizeIp(S.answers.ip);
+        if (!norm) { delete S.answers.ip; delete S.answers.net; }
+        else { S.answers.ip = norm; S.answers.net = toNet(norm); }
+      }
+      if (!S.answers.ip && S.answers.net) delete S.answers.net;
+      S.history = saved.h || [];
+      var savedNode = flow.nodes[saved.id];
+      var savedJson = JSON.stringify(savedNode || {});
+      var needsIp = savedJson.indexOf("{ip}") >= 0 || savedJson.indexOf("{net}") >= 0;
+      if (needsIp && !S.answers.ip) {
+        render(String(saved.id).charAt(0) === "j" ? "jb-ip" : "b2", "fwd");
+        return;
+      }
+      render(saved.id, "fwd");
+    } else render(flow.start, "fwd");
   }
 
   function deviceLine() {
@@ -1149,7 +1186,13 @@ var WZ = (function () {
           if (b.disabled) return;
           var c = n.choices[+b.getAttribute("data-i")];
           if (!c) return;
-          if (c.set) for (var k in c.set) S.answers[k] = c.set[k];
+          if (c.set) {
+            if (S.id === "g0" && c.set.goal) S.answers = {};
+            if (c.set.ver) { delete S.answers.device; delete S.answers.mode; delete S.answers.ip; delete S.answers.net; }
+            if (c.set.mode) { delete S.answers.device; delete S.answers.ip; delete S.answers.net; }
+            if (c.set.device) { delete S.answers.ip; delete S.answers.net; }
+            for (var k in c.set) S.answers[k] = c.set[k];
+          }
           var nx = typeof c.next === "function" ? c.next(S.answers) : c.next;
           if (nx) go(nx, "fwd");
         };
@@ -2158,7 +2201,7 @@ jb0: { stage: "折腾版 · 开始", step: 2, total: 15, kicker: "先看版本",
   why: "折腾版 PS5 不能按正版 PSN 远程游玩那套走。先认清系统版本和现有环境，再选本地或远程；不同版本的工具、端口和实测范围不同。",
   choices: [
     { label: "14.42", sub: "已确认 iPhone / Switch 本地", icon: "ps5", wide: true, set: { ver: "14.42" }, next: "jb1" },
-    { label: "13.40", sub: "日光 / 月光公网远程个案", icon: "moon", wide: true, set: { ver: "13.40" }, next: "jb1" },
+    { label: "13.40", sub: "Y700 日光 / 月光公网个案", icon: "moon", wide: true, set: { ver: "13.40" }, next: "jb1" },
     { label: "10.01", sub: "Y700 + 旧 Windows 远程个案", icon: "chip", wide: true, set: { ver: "10.01" }, next: "jb1" },
     { label: "其他版本 / 不确定", sub: "先看版本说明，不硬套", icon: "alert", wide: true, set: { ver: "other" }, next: "jb-ver" },
     { label: "先看折腾版要用的包", kind: "quiet", next: "jb-pkg" }
@@ -2167,7 +2210,7 @@ jb0: { stage: "折腾版 · 开始", step: 2, total: 15, kicker: "先看版本",
 
 "jb-ver": { stage: "折腾版 · 先核对", step: 2, total: 15, kicker: "版本说明", phase: "run",
   title: "先对一下系统版本和日月光版本",
-  body: ["14.00 先跳过：日光能配对但一开串流黑屏（issue #98，修复未发版）。", "14.20 / 14.22 要 rc.4 以上；14.40 / 14.42 要 rc.5 以上；13.00 / 10.20 上游测过。", "12/28 本地实测覆盖安卓平板 / PC 的日光 + 月光，固件未记录；其他版本先按未验证处理。"],
+  body: ["14.00 先跳过：日光能配对但一开串流黑屏（issue #98，修复未发版）。", "14.20 / 14.22 要 rc.4 以上；14.40 / 14.42 要 rc.5 以上；13.00 / 10.20 上游测过。", "12/28 个案：安卓平板 / PC 日光 + 月光本地出画面，固件未记录；其他版本先按未验证处理。"],
   bullets: [
     { icon: "check", text: "设置 → 系统 → 系统软件 → 系统软件信息，先看清版本" },
     { icon: "check", text: "系统千万别升级；越狱 DNS 不要改回自动" },
@@ -2225,13 +2268,14 @@ jb2: { stage: "折腾版 · 设备", step: 4, total: 15, kicker: "接收端", ph
 
 j1442_i1: { stage: "折腾版 · 14.42", step: 6, total: 15, kicker: "先认包", phase: "run",
   title: "14.42 本地：先认一下你的环境",
-  body: ["14.42 目前实测的是 iPhone PS Remoter 和 Switch Akira 1.2.0 本地；其他接收设备不套用。"],
+  body: ["14.42 目前实测的是 iPhone PS Remoter 和 Switch Akira 1.2.0 本地（来源：12/29–30 个案）；其他接收设备不套用。"],
   bullets: [
     { icon: "chip", text: "PS5 上已有洋葱环境；14.42 用 <b>7 号 AIO-Activator 2.2.0-14xx</b> 跑一次，洋葱用 <b>6 号 OnionHEN 1.1.0</b>" },
     { icon: "phone", text: "iPhone 装 <b>PS Remoter</b>（本地 720p30，Pro 解锁 1080p60 / 远程）" },
     { icon: "check", text: "系统千万别升级；越狱 DNS 不要改回自动；网络测试里 PSN 失败是正常的" },
     { icon: "alert", text: "账号激活会改这个用户的 Account ID，原有存档可能读不了；有存档先备份" }
   ],
+  links: [{ label: "PS Remoter（App Store 国区）", sub: "iOS / iPadOS 17+；互联网模式需 Pro", href: "https://apps.apple.com/cn/app/ps-remoter/id6821664042?platform=ipad" }],
   why: "折腾机没登 PSN，PS Remoter / Akira 不要求登 PSN；配对只认三样：PS5 IP、该用户的 Account ID、8 位配对码。",
   choices: [{ label: "准备好了，下一步", next: "j1442_i2" }]
 },
@@ -2295,8 +2339,11 @@ j1442_s1: { stage: "折腾版 · 14.42", step: 6, total: 15, kicker: "先认包"
     { icon: "chip", text: "PS5 上已有洋葱环境；14.42 用 <b>7 号 AIO-Activator 2.2.0-14xx</b> 跑一次，洋葱用 <b>6 号 OnionHEN 1.1.0</b>" },
     { icon: "deck", text: "Switch 用 <b>Akira 1.2.0</b>（旧版 0.4.5 没有本地账号，进不去）；nro 放 SD 卡 /switch/ 覆盖旧版" },
     { icon: "check", text: "系统千万别升级；越狱 DNS 不要改回自动；网络测试里 PSN 失败是正常的" },
-    { icon: "alert", text: "账号激活会改这个用户的 Account ID，原有存档可能读不了；有存档先备份" }
+    { icon: "alert", text: "账号激活会改这个用户的 Account ID，原有存档可能读不了；有存档先备份" },
+    { icon: "alert", text: "Switch 没有普通 Tailscale 客户端，不能照手机端开 Use subnet routes；远程另看 Akira Add Console / IP 直连的未验证说明" }
   ],
+  links: [{ label: "Akira 1.2.0（案例版）", sub: "chiaki-ng/akira releases", href: "https://github.com/chiaki-ng/akira/releases/tag/v1.2.0" }],
+  why: "Switch 没有普通 Tailscale 客户端，先只走 Akira 1.2.0 本地账号 + PIN；远程另看未验证说明。",
   choices: [{ label: "准备好了，下一步", next: "j1442_s2" }]
 },
 
@@ -2372,13 +2419,15 @@ j1442_remote: { stage: "折腾版 · 14.42", step: 11, total: 15, kicker: "未�
     { icon: "globe", text: "折腾机用不了 PSN 远程模式；远程走 IP 直连或 Tailscale，公网 IP 需要路由器端口转发" },
     { icon: "link", text: "PS Remoter 选 IP 直连 / Akira Add Console 时填公网 IP 或 DDNS；端口参考：9295 TCP+UDP、9296 UDP、9297 UDP、9302 UDP" },
     { icon: "alert", text: "公网 IP 会变 → 用 DDNS 或改客户端地址；PS5 内网 IP 变了要改转发规则和客户端地址" },
-    { icon: "clock", text: "折腾版远程时 PS5 要保持开机且越狱状态在（待机 / 重启会掉折腾）；远程叫不醒" }
+    { icon: "clock", text: "折腾版远程时 PS5 要保持开机且越狱状态在（待机 / 重启会掉折腾）；远程叫不醒" },
+    { icon: "alert", text: "Switch 没有普通 Tailscale 客户端，不能照手机端开 Use subnet routes；Switch 远程只参考 IP 直连 / Akira Add Console，且未验证" }
   ],
   choices: [{ label: "知道了，回到完成", next: "jbDone" }, { label: "报错了", kind: "quiet", next: "jb-err" }]
 },
 
 j1001_1: { stage: "折腾版 · 10.01", step: 6, total: 15, kicker: "先核对环境", phase: "run",
   title: "10.01 + Y700：先核对已有环境",
+  body: ["来源：12/30 个案，10.01 + Y700 + 旧 Windows 电脑已在外面出画面；其他接收端不套用。"],
   bullets: [
     { icon: "chip", text: "10.01 不能用 AIO-Activator（AIO 只给 14.xx）；走 <b>OnionHEN 1.1.0 + np-fake-signin v1.4</b>" },
     { icon: "usb", text: "现有环境：PLDMGR、kstuff、ShadowMountPlus 等按现状；会 U 盘传文件 / 加载 payload" },
@@ -2418,6 +2467,11 @@ j1001_4: { stage: "折腾版 · 10.01", step: 9, total: 15, kicker: "Y700 本地
     { icon: "check", text: "看到 PS5 画面、按键能动才算本地出画面；只看到列表不算" },
     { icon: "alert", text: "「平板的没通」先核对 IP 有没有填错；右下角雷达图不能诊断自己，别只看绿点" }
   ],
+  links: [
+    { label: "遥光安卓（夸克网盘）", sub: "需登录；文件下载未验证", href: "https://pan.quark.cn/s/29e3e7624969" },
+    { label: "千秋安卓（夸克网盘）", sub: "需登录；文件下载未验证", href: "https://pan.quark.cn/s/f7d71d7245fe" },
+    { label: "千秋安卓（GitHub 备用）", sub: "Axixi2233/chiaki-android releases", href: "https://github.com/Axixi2233/chiaki-android/releases" }
+  ],
   choices: [
     { label: "本地出画面了", next: "j1001_5" },
     { label: "本地没通", kind: "quiet", next: "jb-err" }
@@ -2430,7 +2484,7 @@ j1001_5: { stage: "折腾版 · 10.01", step: 10, total: 15, kicker: "出门：T
   bullets: [
     { icon: "windows", text: "旧 Windows 电脑装 Tailscale；管理员开 IP 转发（第一条命令），重启电脑；再宣告家里网段（第二条命令）" },
     { icon: "link", text: "Tailscale 后台 Machines → 这台电脑 → Edit route settings，勾选 <code>{net}</code> → Save 批准" },
-    { icon: "tablet", text: "Y700 Tailscale 登录同一账号，打开 <b>Use subnet routes / 使用子网</b>" },
+    { icon: "tablet", text: "Y700 Tailscale 登录同一账号，打开 <b>Use subnet routes / 使用子网</b>（有就开；新版手机 / 电脑自动接受子网，没看到开关不用找）" },
     { icon: "check", text: "Y700 遥光 / 千秋填 PS5 内网 IP <code>{ip}</code> + Account ID + 8 位 PIN；手机用流量（平板 / 电脑连手机热点）试，看到画面、按键能动就通了" }
   ],
   cmd: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" /v IPEnableRouter /t REG_DWORD /d 1 /f',
@@ -2457,7 +2511,7 @@ j1340_1: { stage: "折腾版 · 13.40", step: 6, total: 15, kicker: "版本和�
   bullets: [
     { icon: "moon", text: "路线：PS5 端 <b>日光 ProsperoSunshine</b> + 安卓 <b>月光·阿西西</b> / PC 官方 <b>Moonlight</b>；本地不用公网 IP、端口转发、Tailscale" },
     { icon: "alert", text: "14.00 先跳过（配对能成但串流黑屏）；14.20 / 14.22 用 rc.4+；14.40 / 14.42 用 rc.5+；13.00 / 10.20 上游测过" },
-    { icon: "check", text: "12/28 实测：安卓平板 / PC 本地出画面，固件未记录；13.40 有个公网 IPv4 远程个案" },
+    { icon: "check", text: "来源：12/28 个案（安卓平板 / PC 本地出画面，固件未记录）；13.40 个案：Y700 + 日光 + 月光 + 公网 IPv4" },
     { icon: "chip", text: "先确认还在折腾状态；重启过就按你原来的方式重新越狱；要有 <b>ShadowMountPlus</b>" }
   ],
   choices: [{ label: "版本看过了，继续", next: "j1340_2" }]
@@ -2481,9 +2535,13 @@ j1340_3: { stage: "折腾版 · 日月光", step: 8, total: 15, kicker: "月光 
     { icon: "moon", text: "安卓装 <b>月光·阿西西</b>；Windows 装官方 <b>Moonlight 6.2.0</b>；PS5 日光保持 Start host" },
     { icon: "check", text: "月光 / Moonlight 等自动搜；搜不到就添加主机，填 PS5 IPv4 <code>{ip}</code>" },
     { icon: "key", text: "点这台 PS5，月光 / Moonlight 出 4 位 PIN → 把 PIN 输到 PS5 的日光里；配对成功会出现 PS5 Screen 和游戏列表" },
-    { icon: "check", text: "点不带用户头像的 <b>PS5 Screen</b>，等画面出来；1080p 60、码率 10–20M，卡就降 720p / 10M，HDR 先关" }
+    { icon: "check", text: "配对成功后点不带用户头像的 <b>PS5 Screen</b>，看到画面、按键能动才算；这是 <b>4 位配对码</b>，不是 Remote Play 的 8 位码" }
   ],
-  tip: "电视要开着；PS5 插网线更稳；平板 / 电脑关 VPN 加速器；电脑防火墙允许 Moonlight。",
+  links: [
+    { label: "月光安卓（夸克网盘）", sub: "需登录；文件下载未验证", href: "https://pan.quark.cn/s/9a334d831290" },
+    { label: "Moonlight PC 官方发布", sub: "moonlight-stream/moonlight-qt", href: "https://github.com/moonlight-stream/moonlight-qt/releases" }
+  ],
+  tip: "电视要开着；PS5 插网线更稳；平板 / 电脑关 VPN 加速器；电脑防火墙允许 Moonlight；1080p 60、码率 10–20M，卡就降 720p。",
   choices: [{ label: "画面出来了", next: "j1340_4" }, { label: "没出画面 / 卡住", kind: "quiet", next: "jb-err" }]
 },
 
@@ -2503,11 +2561,11 @@ j1340_4: { stage: "折腾版 · 日月光", step: 9, total: 15, kicker: "本地�
 
 j1340_5: { stage: "折腾版 · 13.40", step: 10, total: 15, kicker: "公网远程个案", phase: "run",
   title: "13.40：公网 IPv4 + 6 条端口映射",
-  body: ["13.40 有一个已验证的远程个案：日光 + 月光（安卓）+ 公网 IPv4 + 光猫虚拟主机 6 条规则，手机流量在 5G 下出画面。"],
+  body: ["来源：13.40 个案，Y700 + 日光 + 月光 + 公网 IPv4 + 光猫虚拟主机 6 条规则，手机流量在 5G 下出画面；其他接收端不套用。"],
   bullets: [
     { icon: "globe", text: "先确认家里有公网 IPv4（路由器 WAN 不是 100.64 / 10 / 192.168 开头）；光猫超管进「高级配置 → NAT 设置 → 虚拟主机配置」" },
     { icon: "link", text: "6 条规则：TCP 47984 / 47989 / 48010，UDP 47998 / 47999 / 48000；广域网起止端口 = 虚拟主机端口；指向 PS5 内网 IP <code>{ip}</code>；广域网主机 IP 留空；启用 = 1" },
-    { icon: "check", text: "安卓月光添加主机：填公网 IPv4 或 DDNS；先在本地配对；手机关 WiFi 用流量（平板 / 电脑连手机热点）试，看到画面、按键能动就通了" },
+    { icon: "check", text: "Y700 月光添加主机：填公网 IPv4 或 DDNS；先在本地配对；手机关 WiFi 用流量（平板 / 电脑连手机热点）试，看到画面、按键能动就通了" },
     { icon: "alert", text: "动态公网 IP 变了只改客户端地址（或上 DDNS）；PS5 内网 IP 变了要改规则；IPv6-only / Tailscale 在这个版本未验证" }
   ],
   choices: [{ label: "外面出画面了", next: "jbDone" }, { label: "没通，看报错", kind: "quiet", next: "jb-err" }]
@@ -2540,7 +2598,8 @@ jother_remote: { stage: "折腾版 · 其他版本", step: 10, total: 15, kicker
   bullets: [
     { icon: "alert", text: "先把本地画面确认下来，不要先做端口映射；下面只是方向核对" },
     { icon: "globe", text: "公网 IP 直连：公网 IPv4 + 路由器转发（PSRemoter 参考 9295 TCP+UDP、9296 UDP、9297 UDP、9302 UDP；日月光参考 13.40 的 6 条规则），客户端填公网 IP / DDNS" },
-    { icon: "link", text: "Tailscale：常开 Windows / 安卓基站开子网路由，接收端开 Use subnet routes，再填 PS5 内网 IP" },
+    { icon: "link", text: "Tailscale：常开 Windows / 安卓基站开子网路由，接收端开 Use subnet routes（有就开；新版手机 / 电脑自动接受子网，没看到开关不用找），再填 PS5 内网 IP" },
+    { icon: "alert", text: "Switch 没有普通 Tailscale 客户端，不能照手机端走 Tailscale；Switch 远程目前未验证" },
     { icon: "clock", text: "折腾机远程时要保持开机 + 越狱；重启掉折腾后客户端连不上，远程叫不醒" }
   ],
   choices: [{ label: "知道了，回到完成", next: "jbDone" }, { label: "报错了", kind: "quiet", next: "jb-err" }]
