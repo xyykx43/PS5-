@@ -1392,16 +1392,15 @@ q1: { stage: "开始", step: 3, total: 15, kicker: "先弄家里这台", phase: 
 
 dl: { stage: "开始", step: 3, total: 15, kicker: "下载软件", phase: "run",
   title: "先把 Tailscale 装到家里这台",
-  body: ["安卓先点官方安装包，版本是 1.106.7。下载慢可以试试镜像，打不开就去官方发布页。电脑点 Windows 那一项。"],
+  body: ["安卓点官方安装包（1.106.7），下载慢就点国内镜像。电脑点 Windows 安装包直链。"],
   downloads: [
     { label: "安卓 · 官方 APK", sub: "Tailscale 官方 GitHub 发布", tag: "官方", icon: "download", href: APK },
     { label: "安卓 · 国内镜像", sub: "gh-proxy.com，下载慢可以换回官方包", tag: "镜像", icon: "download", href: "https://gh-proxy.com/" + APK },
-    { label: "安卓 · 官方发布页", sub: "直链打不开时，选对应版本的 APK", tag: "备用", icon: "android", href: "https://github.com/tailscale/tailscale-android/releases" },
-    { label: "电脑版", sub: "Windows 官方下载页", tag: "电脑", icon: "windows", href: "https://tailscale.com/download" }
+    { label: "Windows 安装包 · 官方直链", sub: "tailscale-setup-latest.exe，点一下就能下", tag: "电脑", icon: "windows", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" }
   ],
   tip: "安卓如果问能不能安装，先看清楚下载的是 Tailscale，再允许这次安装。",
   gate: true, gateLabel: "我已经装好，也打开过一次了",
-  why: "下面的安卓链接选一个就够了。官方发布页可以自己核对版本。",
+  why: "下面的链接点一个就行：安卓、Windows 各有一个直链。",
   choices: [{ label: "装好了，也打开过了", next: "b0" }]
 },
 
@@ -1501,8 +1500,7 @@ w1: { stage: "家里那台", step: 7, total: 15, phase: "run",
     { text: "回到电脑右下角，点开 Tailscale 的小图标，看有没有 <b>Connected</b>。" }
   ],
   downloads: [
-    { label: "Windows 安装包 · 官方直链", sub: "tailscale-setup-latest.exe，约 60MB", tag: "推荐", icon: "windows", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" },
-    { label: "官方下载页（备用）", sub: "tailscale.com/download", tag: "备用", icon: "download", href: "https://tailscale.com/download" }
+    { label: "Windows 安装包 · 官方直链", sub: "tailscale-setup-latest.exe，点一下就能下", tag: "推荐", icon: "windows", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" }
   ],
   fig: { src: "assets/tutor/win-base/01-tray.jpg", cap: "图标藏起来了就点右下角的小箭头，再找红圈里的 Tailscale。" },
   tip: "能看到 Connected，家里这台电脑就连好啦。",
@@ -1729,7 +1727,7 @@ c1: { stage: "玩游戏这台", step: 11, total: 15, phase: "run",
   title: "安卓上要装两个软件", body: ["<b>Tailscale</b> 帮你连回家，<b>PXPlay</b> 用来看画面、玩游戏。装过的就不用再下啦。", "PXPlay 可以去 Google Play 买，也可以找我要，给个好评就行。装不上，下面还有免费的可以试。"],
   downloads: [
     { label: "Google Play · PXPlay", sub: "需外网环境", tag: "正版", icon: "android", href: "https://play.google.com/store/apps/details?id=psplay.grill.com" },
-    { label: "Chiaki-ng · 免费替代", sub: "开源，功能少一些", tag: "免费", icon: "download", href: "https://github.com/streetpea/chiaki-ng/releases" },
+    { label: "千秋 Android · 免费替代（直链 APK）", sub: "开源免费，功能少一些", tag: "免费", icon: "download", href: "https://github.com/Axixi2233/chiaki-android/releases/download/250105/chiaki-250105-axixi.apk" },
     { label: "Tailscale · 接收端没装先下", sub: "官方 Android APK，和基站同一个 App", tag: "官方", icon: "download", href: APK }
   ],
   why: "下面带你用 PXPlay，因为它能手动填 PS5 的地址，截图和按钮也都按它来讲。",
@@ -2315,9 +2313,7 @@ jbA1: { stage: "折腾版 · 日光", step: 1, total: 6, kicker: "准备", phase
   fig: { src: "assets/tutor/jb/a-01-prepare.svg", cap: "左边看版本、关更新；右边抄 IPv4。图是示意，位置以你家机器为准。" },
   tip: "PS5 尽量插网线；手机/电脑和 PS5 连同一个路由器。",
   links: [
-    { label: "日光 1.0.0 发布页", sub: "下载 PPSA47989.zip（1.0.0）", href: "https://github.com/Darkatek7/ProsperoSunshine/releases/latest" },
-    { label: "Moonlight 电脑版（官网）", sub: "Windows / Mac / Linux 都能下", href: "https://moonlight-stream.org/" },
-    { label: "Moonlight iPhone/iPad（国区 App Store）", sub: "免费：Moonlight Game Streaming", href: "https://apps.apple.com/cn/app/moonlight-game-streaming/id1000551566" }
+    { label: "下载日光 PPSA47989.zip（1.0.0，25 MB）", sub: "直链 · 点一下就开始下载", href: "https://github.com/Darkatek7/ProsperoSunshine/releases/download/v1.0.0/PPSA47989.zip" }
   ],
   choices: [{ label: "都准备好了，填 PS5 的 IP", next: "jb-ip" }]
 },
@@ -2368,11 +2364,14 @@ jbA4: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "装月光", ph
 jbA4a: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "安卓", phase: "run",
   title: "安卓：装上月光",
   bullets: [
-    { icon: "download", text: "把卖家包里的 <code>2-安卓-月光阿西西-261220.apk</code> 传到平板/手机，点开安装；提示未知来源就允许这次安装。" },
+    { icon: "download", text: "点下面直链下载 <b>月光·阿西西 APK</b>（20 MB），传到平板/手机点开安装；提示未知来源就允许这次安装。卖家包里也有同一个文件。" },
     { icon: "phone", text: "装好先打开一次放着，下一步配对。" }
   ],
   fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "就是最左边那个「月光 · 阿西西」。" },
-  links: [{ label: "月光·阿西西（夸克网盘）", sub: "需登录；卖家包里也有这个 APK", href: "https://pan.quark.cn/s/9a334d831290" }],
+  links: [
+    { label: "下载月光·阿西西 APK（安卓，20 MB）", sub: "直链 · 点一下就开始下载", href: "https://github.com/Axixi2233/moonlight-android/releases/download/261220/axi261220-1.apk" },
+    { label: "官方 Moonlight Android APK（备用，11 MB）", sub: "直链 · 不想用阿西西版就下这个", href: "https://github.com/moonlight-stream/moonlight-android/releases/download/v12.2/app-nonRoot-release.apk" }
+  ],
   choices: [
     { label: "装好了，去配对", next: "jbA5" },
     { label: "装不上 / 找不到文件", kind: "quiet", next: "jb-err" }
@@ -2382,12 +2381,15 @@ jbA4a: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "安卓", phas
 jbA4w: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "Windows", phase: "run",
   title: "Windows：装上 Moonlight",
   bullets: [
-    { icon: "download", text: "双击卖家包里的 <code>3-PC-MoonlightSetup-6.2.0.exe</code>。" },
+    { icon: "download", text: "点下面直链下载 Moonlight 安装包，双击运行（卖家包里也有同一个文件）。" },
     { icon: "alert", text: "弹「已保护你的电脑」就点「更多信息」→「仍要运行」；防火墙出来点「允许」。" },
     { icon: "check", text: "装完先打开一次放着，下一步配对。" }
   ],
   fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "Windows 用中间那个 Moonlight。" },
-  links: [{ label: "Moonlight 电脑版 · 官方发布", sub: "moonlight-stream/moonlight-qt", href: "https://github.com/moonlight-stream/moonlight-qt/releases" }],
+  links: [
+    { label: "下载 Moonlight Windows 版（6.2.0，53 MB）", sub: "直链 .exe · 一般电脑选这个", href: "https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/MoonlightSetup-6.2.0.exe" },
+    { label: "Moonlight Windows ARM64 便携版（33 MB）", sub: "直链 .zip · 骁龙/ARM 笔记本才用", href: "https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/MoonlightPortable-arm64-6.2.0.zip" }
+  ],
   choices: [
     { label: "装好了，去配对", next: "jbA5" },
     { label: "装不上 / 找不到文件", kind: "quiet", next: "jb-err" }
@@ -2397,7 +2399,7 @@ jbA4w: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "Windows", pha
 jbA4i: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "iPhone / iPad", phase: "run",
   title: "iPhone / iPad：装上 Moonlight",
   bullets: [
-    { icon: "download", text: "App Store 搜 <b>Moonlight Game Streaming</b>（免费，国区能搜到）。" },
+    { icon: "download", text: "点下面直链打开 App Store 装 <b>Moonlight Game Streaming</b>（免费，国区能搜到）；也可以自己在 App Store 搜这个名字。" },
     { icon: "alert", text: "认准这个名字；别装错成另一个要付费的「Moonlight」。" },
     { icon: "check", text: "装好先打开一次放着，下一步配对。" }
   ],
@@ -2412,13 +2414,14 @@ jbA4i: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "iPhone / iPad
 jbA4l: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "Mac / Linux / Steam Deck", phase: "run",
   title: "电脑（Mac / Linux / Steam Deck）：装 Moonlight",
   bullets: [
-    { icon: "download", text: "到 Moonlight 官网或 GitHub 发布页下 <b>moonlight-qt</b>（Mac / Linux 安装包；Steam Deck 在 Discover / Flatpak 里搜 Moonlight）。" },
+    { icon: "download", text: "点下面直链下载：Mac 选 .dmg；Linux 选 .AppImage（Steam Deck 也是下 .AppImage，或在应用商店 Discover 里搜 Moonlight 装）。" },
     { icon: "check", text: "打开一次放着，下一步配对。" }
   ],
   fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "和 Windows 一样，装的也是 Moonlight（moonlight-qt）。" },
+  tip: "AppImage 下完，在文件属性里勾「允许作为程序执行」再双击；Steam Deck 在桌面模式下弄。",
   links: [
-    { label: "Moonlight 官网", sub: "moonlight-stream.org", href: "https://moonlight-stream.org/" },
-    { label: "moonlight-qt 官方发布", sub: "GitHub", href: "https://github.com/moonlight-stream/moonlight-qt/releases" }
+    { label: "下载 Moonlight macOS 版（.dmg，75 MB）", sub: "直链 · Mac 装这个", href: "https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/Moonlight-6.2.0.dmg" },
+    { label: "下载 Moonlight Linux / Steam Deck 版（.AppImage，52 MB）", sub: "直链 · 下完允许执行再打开", href: "https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/Moonlight-6.2.0-x86_64.AppImage" }
   ],
   choices: [
     { label: "装好了，去配对", next: "jbA5" },
@@ -2467,6 +2470,9 @@ jbB1: { stage: "折腾版 · 远程游玩", step: 1, total: 5, kicker: "准备",
   ],
   fig: { src: "assets/tutor/jb/b-01-prepare.svg", cap: "版本对应哪三个文件，都在卖家包里。" },
   tip: "版本只决定第 2 步用哪个文件，不用怕选错；选错了回上一步重选。",
+  links: [
+    { label: "下载 OnionHEN 1.1.0（洋葱，1.7 MB）", sub: "直链 .elf · 所有版本都要", href: "https://github.com/aydencharles/onionHEN/releases/download/v1.1.0/OnionHEN.elf" }
+  ],
   choices: [{ label: "准备好了，填 PS5 的 IP", next: "jb-ip" }]
 },
 
@@ -2490,6 +2496,9 @@ jbB2aio: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "14.x 
   ],
   fig: { src: "assets/tutor/jb/b-02-run.svg", cap: "在平时发 payload 的地方点一下它；出提示就是成了。" },
   tip: "只跑一次，别反复跑。跑完下一步：完全重启。",
+  links: [
+    { label: "下载 AIO-Activator 2.2.0-14xx（.elf，108 KB）", sub: "直链 · 14.00–14.42 用这个", href: "https://github.com/KacperFR/Kacpers-PS5-Account-Activator/releases/download/v2.2.0-14.xx/AIO-Activator.elf" }
+  ],
   choices: [
     { label: "跑好了，去完全重启", next: "jbB2r" },
     { label: "找不到文件 / 跑不起来", kind: "quiet", next: "jb-err" }
@@ -2504,6 +2513,9 @@ jbB2np: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "10–1
     { icon: "check", text: "它的作用是让系统以为登着 PSN，这样「启动远程游玩」才能打开；跑完没报错就行，下一步看菜单能不能点开。" }
   ],
   fig: { src: "assets/tutor/jb/b-02-run.svg", cap: "找到 np-fake-signin 那一项（图里红框是 AIO，位置一样），跑一次就去完全重启。" },
+  links: [
+    { label: "下载 np-fake-signin v1.4（.elf，118 KB）", sub: "直链 · 10.00–13.xx 用这个", href: "https://github.com/mpaterakis/ps5-payloads-mirror/releases/download/payloads-mirror/np-fake-signin_v1.4.elf" }
+  ],
   choices: [
     { label: "跑好了，去完全重启", next: "jbB2r" },
     { label: "找不到文件 / 跑不起来", kind: "quiet", next: "jb-err" }
@@ -2513,12 +2525,17 @@ jbB2np: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "10–1
 jbB2old: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "低于 10.00", phase: "run",
   title: "老方法：OffAct + LinkDev",
   bullets: [
-    { icon: "download", text: "把卖家包里的 <code>OffAct.zip</code>、<code>LinkDev.zip</code> 解压，得到 <code>OffAct</code>、<code>LinkDev</code> 两个文件夹，传到 <code>/data/homebrew/</code>（传法同路线 A：8888 网页文件管理 / ftpsrv）。websrv 也按你平时发 payload 的方式发一次。" },
+    { icon: "download", text: "把 <code>OffAct.zip</code>、<code>LinkDev.zip</code> 解压，得到 <code>OffAct</code>、<code>LinkDev</code> 两个文件夹，传到 <code>/data/homebrew/</code>（传法同路线 A：8888 网页文件管理 / ftpsrv）；websrv 也按你平时发 payload 的方式发一次。这三个文件卖家包里都有，没收到就点下面直链。" },
     { icon: "link", text: "电脑开 <code>http://{ip}:8080/index.html</code> → 点 OffAct → 选当前用户 Activate。" },
     { icon: "clock", text: "完全重启 PS5 → 重新越狱 → 再开这个页面点 LinkDev → 电视上出 <b>8 位 PIN + Account ID</b>，记下来。" }
   ],
   fig: { src: "assets/tutor/jb/b-01-prepare.svg", cap: "低于 10.00 用最下面那一行：OffAct + LinkDev。" },
   tip: "老系统才用这条；如果你是 10.00 以上，回上一步点对应按钮。",
+  links: [
+    { label: "下载 websrv-ps5.elf（0.34，1.6 MB）", sub: "直链", href: "https://github.com/ps5-payload-dev/websrv/releases/download/v0.34/websrv-ps5.elf" },
+    { label: "下载 OffAct 0.4.2（.zip，3.4 MB）", sub: "直链", href: "https://github.com/ps5-payload-dev/offact/releases/download/v0.4.2/OffAct.zip" },
+    { label: "下载 LinkDev 0.4.2（.zip，3.4 MB）", sub: "直链", href: "https://github.com/ps5-payload-dev/linkdev/releases/download/v0.4.2/LinkDev.zip" }
+  ],
   choices: [
     { label: "出了 PIN 和 Account ID 了，去配对", next: "jbB4" },
     { label: "卡住了", kind: "quiet", next: "jb-err" }
@@ -2568,12 +2585,12 @@ jbB3b: { stage: "折腾版 · 远程游玩", step: 3, total: 5, kicker: "洋葱�
 jbB4: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "客户端配对", phase: "run",
   title: "用哪台设备玩？", layout: "grid",
   body: ["按设备点一个，下面只教那一个。"],
-  fig: { src: "assets/tutor/jb/b-04-devices.svg", cap: "iPhone/iPad、Switch、安卓、Windows/Steam Deck，各有各的客户端。" },
+  fig: { src: "assets/tutor/jb/b-04-devices.svg", cap: "iPhone/iPad、Switch、安卓、Windows/Mac/Steam Deck，各有各的客户端。" },
   choices: [
     { label: "iPhone / iPad", sub: "PS Remoter", icon: "phone", wide: true, set: { jbDev: "iphone" }, next: "jbB4i" },
     { label: "Switch", sub: "Akira 1.2.0", icon: "deck", wide: true, set: { jbDev: "switch" }, next: "jbB4s" },
     { label: "安卓手机 / 平板", sub: "遥光 / 千秋", icon: "android", wide: true, set: { jbDev: "android" }, next: "jbB4a" },
-    { label: "Windows / Steam Deck", sub: "chiaki-ng", icon: "windows", wide: true, set: { jbDev: "windows" }, next: "jbB4w" }
+    { label: "Windows / Mac / Steam Deck", sub: "chiaki-ng", icon: "windows", wide: true, set: { jbDev: "windows" }, next: "jbB4w" }
   ]
 },
 
@@ -2598,14 +2615,14 @@ jbB4i: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "iPhone 
 jbB4s: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "Switch", phase: "run",
   title: "Switch：Akira 1.2.0 配对",
   bullets: [
-    { icon: "download", text: "把 <code>Akira-1.2.0.nro</code> 拷到 Switch 的 SD 卡 <code>/switch/</code> 里（覆盖旧版）。" },
+    { icon: "download", text: "点下面直链下载 <code>akira.nro</code>（1.2.0），拷到 Switch 的 SD 卡 <code>/switch/</code> 里（覆盖旧版）。卖家包里也有。" },
     { icon: "deck", text: "用你原来的 Homebrew 菜单打开 Akira。" },
     { icon: "key", text: "设置 → 账号 → 添加账号 → 创建本地账号，填同一个 Account ID。" },
     { icon: "check", text: "主机列表点你的 PS5（或 Add Console 填 <code>{ip}</code>）→ 注册 → 选「输入 PIN 码」→ 填 8 位 PIN（不带空格）→ 注册好点主机连接。" }
   ],
   fig: { src: "assets/tutor/jb/b-04-switch.svg", cap: "创建本地账号填同一个 Account ID，注册时选「输入 PIN 码」。" },
   tip: "Akira 要 1.2.0（旧版 0.4.5 没有本地账号）；别选「通过 PSN 注册」。",
-  links: [{ label: "Akira 1.2.0", sub: "chiaki-ng/akira releases", href: "https://github.com/chiaki-ng/akira/releases/tag/v1.2.0" }],
+  links: [{ label: "下载 Akira 1.2.0（akira.nro，24 MB）", sub: "直链 · 下完放到 SD 卡 /switch/", href: "https://github.com/chiaki-ng/akira/releases/download/v1.2.0/akira.nro" }],
   choices: [
     { label: "出画面了，按键能动", next: "jbB5" },
     { label: "进不去 / 搜不到主机", kind: "quiet", next: "jb-err" }
@@ -2615,16 +2632,14 @@ jbB4s: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "Switch"
 jbB4a: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "安卓", phase: "run",
   title: "安卓：遥光 / 千秋 配对",
   bullets: [
-    { icon: "download", text: "装卖家包里的遥光或千秋 APK（或点下面的网盘链接，需登录）。" },
+    { icon: "download", text: "点下面直链下载 <b>千秋 APK</b>（9 MB）装上；遥光没有公开直链，在卖家包里，想用就问站长要。" },
     { icon: "wifi", text: "和 PS5 连同一个 WiFi。" },
     { icon: "key", text: "打开 App → 填 PS5 地址 <code>{ip}</code> + Account ID + 8 位 PIN → 点连接 / 注册。" },
     { icon: "check", text: "看到 PS5 画面、按键能动才算；右下角雷达图绿色不等于通了。" }
   ],
   fig: { src: "assets/tutor/jb/b-04-android.svg", cap: "填 IP、Account ID、8 位 PIN，然后连接 / 注册。" },
   links: [
-    { label: "遥光安卓（夸克网盘）", sub: "需登录；卖家包里也有", href: "https://pan.quark.cn/s/29e3e7624969" },
-    { label: "千秋安卓（夸克网盘）", sub: "需登录；卖家包里也有", href: "https://pan.quark.cn/s/f7d71d7245fe" },
-    { label: "千秋安卓（GitHub 备用）", sub: "Axixi2233/chiaki-android releases", href: "https://github.com/Axixi2233/chiaki-android/releases" }
+    { label: "下载千秋安卓 APK（250105，9 MB）", sub: "直链 · 点一下就开始下载", href: "https://github.com/Axixi2233/chiaki-android/releases/download/250105/chiaki-250105-axixi.apk" }
   ],
   choices: [
     { label: "出画面了，按键能动", next: "jbB5" },
@@ -2632,16 +2647,23 @@ jbB4a: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "安卓"
   ]
 },
 
-jbB4w: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "Windows / Steam Deck", phase: "run",
-  title: "Windows / Steam Deck：chiaki-ng 配对",
+jbB4w: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "Windows / Mac / Steam Deck", phase: "run",
+  title: "Windows / Mac / Steam Deck：chiaki-ng 配对",
   bullets: [
-    { icon: "download", text: "装 <b>chiaki-ng</b>（GitHub 官方发布）。" },
+    { icon: "download", text: "点下面直链，按你的电脑装 <b>chiaki-ng</b>：Windows 选 .exe；Mac 选 .dmg；Steam Deck / Linux 选 AppImage。" },
     { icon: "wifi", text: "和 PS5 连同一个 WiFi。" },
     { icon: "check", text: "打开 chiaki-ng → Add Host → 手动注册：填 PS5 地址 <code>{ip}</code> + Account ID + 8 位 PIN，模式选 PS5。" },
     { icon: "key", text: "注册好点这台主机连接 → 出画面。" }
   ],
   fig: { src: "assets/tutor/jb/b-04-pc.svg", cap: "Add Host → 手动注册，模式选 PS5。" },
-  links: [{ label: "chiaki-ng 官方发布", sub: "streetpea/chiaki-ng", href: "https://github.com/streetpea/chiaki-ng/releases" }],
+  tip: "AppImage 下完，在文件属性里勾「允许作为程序执行」再双击。",
+  links: [
+    { label: "下载 chiaki-ng Windows 版（x64，78 MB）", sub: "直链 .exe · 一般 Windows 选这个", href: "https://github.com/chiaki-ng/chiaki-ng/releases/download/v1.10.1/chiaki-ng-win_x64-MSYS2-installer.exe" },
+    { label: "chiaki-ng Windows ARM64 版（61 MB）", sub: "直链 .exe · 骁龙/ARM 笔记本", href: "https://github.com/chiaki-ng/chiaki-ng/releases/download/v1.10.1/chiaki-ng-win_arm64-MSYS2-installer.exe" },
+    { label: "下载 chiaki-ng macOS 版（Apple 芯片，178 MB）", sub: "直链 .dmg · 仅 Apple 芯片", href: "https://github.com/chiaki-ng/chiaki-ng/releases/download/v1.10.1/chiaki-ng-macos_arm64-Release.dmg" },
+    { label: "下载 chiaki-ng Linux / Steam Deck 版（x86_64，155 MB）", sub: "直链 AppImage · 大多数 Steam Deck 选这个", href: "https://github.com/chiaki-ng/chiaki-ng/releases/download/v1.10.1/chiaki-ng.AppImage_x86_64" },
+    { label: "chiaki-ng Linux ARM64 版（150 MB）", sub: "直链 AppImage · ARM 设备才用", href: "https://github.com/chiaki-ng/chiaki-ng/releases/download/v1.10.1/chiaki-ng.AppImage_arm64" }
+  ],
   choices: [
     { label: "出画面了，按键能动", next: "jbB5" },
     { label: "没连上 / 报错", kind: "quiet", next: "jb-err" }
@@ -2770,7 +2792,7 @@ jbR1: { stage: "折腾版 · 远程", kicker: "先看网络", phase: "run",
 "jb-ts-ps5": { stage: "折腾版 · 远程", kicker: "Tailscale · PS5", phase: "run",
   title: "PS5 装 ps5-tailscale",
   bullets: [
-    { icon: "download", text: "下载 <code>tailscale-x.y.z.elf</code>。" },
+    { icon: "download", text: "点下面直链下载 <code>tailscale-0.7.6.elf</code>。" },
     { icon: "chip", text: "按你发 payload 的方式发给 PS5（和 AIO / 日光一样）。" },
     { icon: "link", text: "浏览器开 <code>http://{ip}:8090</code> → 扫码或点链接登录 Tailscale → 页面会显示 <b>100.x.x.x</b> 地址。" },
     { icon: "phone", text: "手机/电脑也装 Tailscale，登同一个账号。" },
@@ -2778,7 +2800,13 @@ jbR1: { stage: "折腾版 · 远程", kicker: "先看网络", phase: "run",
   ],
   fig: { src: "assets/tutor/jb/r-04-ts-ps5.svg", cap: "状态页里能看到 100.x 地址就是登上了。" },
   tip: "PS5 每次重启后要重新发一次 elf（或加进自动加载）。旧配置缺 UDP 的话，在状态页 Settings 里补 47998、47999、48000。",
-  links: [{ label: "ps5-tailscale 发布页", sub: "下载 tailscale-x.y.z.elf", href: "https://github.com/holdmysocks/ps5-tailscale/releases" }],
+  links: [
+    { label: "下载 ps5-tailscale 0.7.6（.elf，24 MB）", sub: "直链 · 发到 PS5 上跑", href: "https://github.com/holdmysocks/ps5-tailscale/releases/download/v0.7.6/tailscale-0.7.6.elf" },
+    { label: "下载 Tailscale 安卓 APK（1.106.7，103 MB）", sub: "直链 · 安卓手机/平板装这个", href: "https://github.com/tailscale/tailscale-android/releases/download/1.106.7-t6e0a772fa-gcadacfb78/tailscale-android-universal-1.106.7.apk" },
+    { label: "Tailscale iPhone/iPad 版（美区 App Store）", sub: "国区 App Store 没有，要港区/美区账号", href: "https://apps.apple.com/us/app/tailscale/id1470499037" },
+    { label: "Tailscale Windows 版（.exe，1 MB）", sub: "直链 · 官方安装包", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" },
+    { label: "Tailscale macOS 版（.pkg，22 MB）", sub: "直链 · 官方安装包", href: "https://pkgs.tailscale.com/stable/Tailscale-latest-macos.pkg" }
+  ],
   choices: [
     { label: "用流量出画面了", next: "jbDone" },
     { label: "没通，看报错", kind: "quiet", next: "jb-err" }
@@ -2800,7 +2828,7 @@ jbR1: { stage: "折腾版 · 远程", kicker: "先看网络", phase: "run",
   tip: "电脑别睡眠。子网掩码不是 255.255.255.0 的话，先别照抄 {net}，问站长。",
   links: [
     { label: "打开 Tailscale 设备后台", sub: "执行完第二条后在这里批准网段", href: "https://login.tailscale.com/admin/machines" },
-    { label: "Windows 版 Tailscale", sub: "官方安装包", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" }
+    { label: "下载 Windows 版 Tailscale（.exe，1 MB）", sub: "直链 · 官方安装包", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" }
   ],
   choices: [
     { label: "用流量出画面了", next: "jbDone" },

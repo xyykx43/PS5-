@@ -46,3 +46,4 @@ Python 预览服务绑定 `127.0.0.1:8766`，仅放行首页和教程资源；�
 - 状态：save 带 `jbRev:3`，旧折腾进度回 `jb-start`；选路线会清 `jbDev/ip/net`；`deviceLine` 与客服提示词同步新口径。
 - 验收：静态 FLOW 127 节点无悬空引用/缺图；Chromium 360 与 390 宽共 302 步点击走查，39 个 jb 节点全部访问，0 问题（图全载入、无横向溢出、无 console 错误）；刷新恢复、旧进度重置、缺 IP 回填、普通版冒烟通过。未做真机复测。
 - 卖家包：`/sdcard/Download/DSH-Go/02-成品/折腾版PS5本地串流包/` 日光换成 1.0.0（官方 sha256 d8afae61…），旧 rc.5 移 `04-归档/旧安装包/`；说明 txt 与《折腾版PS5-本地串流客户版》同步（14.00 旧版黑屏已修）。
+- 2027-01-01 晚（直链）：折腾版所有下载按钮改为按系统/文件的直链（日光 PPSA47989.zip、月光安卓阿西西/官方 APK、Windows x64/ARM64、macOS dmg、Linux AppImage、OnionHEN、AIO-Activator、np-fake-signin、websrv/OffAct/LinkDev、Akira nro、千秋 APK、chiaki-ng Windows/Mac/Linux、ps5-tailscale、Tailscale 安卓/iPhone/Windows/macOS），普通版 Tailscale 的“发布页/下载页”和 Chiaki 备用发布页也改直链。直链核对：能取到的都对了状态和大小，小文件 sha256 与卖家包一致（AIO 5f325eab…、洋葱 a88f144b…、np-fake-signin 9ec8562b…、websrv 54730c86…、OffAct 0fcb2217…、LinkDev a490769e…、千秋 b72e7124…、Akira 2851f02f…、日光 d8afae61…）。无头浏览器 360/390 共 68 步检查 24 个带下载页：0 问题。
