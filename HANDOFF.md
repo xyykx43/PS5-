@@ -34,3 +34,15 @@
 
 ## 原站预览服务器
 Python 预览服务绑定 `127.0.0.1:8766`，仅放行首页和教程资源；不向局域网开放。结束时确认进程运行状态；若需停止，可结束该 PID。
+
+## 2027-01-01 折腾版教程重做（已发布 main）
+
+- 线上 main 首页改为 site-upgrade 最新 index.html：原 13be6aa 的客户语气文案 + 全新折腾版流程。
+- 入口：先看四句 → 按「卖家文件 / 主机上的图标」选路线，分不清有 `jb-check` 辨认页。A 日光+月光（4 位配对码，6 步）；B 远程游玩（8 位配对码 + Account ID，5 步）；两套不通用。
+- A 路线：准备 → （填 IPv4）→ 装日光（8888 传 PPSA47989；不行走 8084 装 ftpsrv + 2121）→ 点开始显示 Ready to stream → 装月光（安卓阿西西 / Windows / iPhone·iPad / Mac·Linux·Steam Deck）→ 4 位 PIN 配对 → 点 PS5 Screen 验收。
+- B 路线：准备（14.00–14.42 用 AIO；10.00–13.xx 用 np-fake-signin；低于 10.00 用 OffAct+LinkDev，都要洋葱）→ 跑文件 → 完全重启重越狱 → 开「启动远程游玩」→ 洋葱拿 8 位 PIN + Account ID → 按设备配对（PS Remoter / Akira 1.2.0 / 遥光·千秋 / chiaki-ng）→ 验收。
+- 远程：本地过后再选。公网 IPv4 端口转发（A 6 条：TCP 47984/47989/48010 + UDP 47998–48000；B 5 条：9295 TCP+UDP、9296/9297/9302 UDP）或 Tailscale（PS5 装 ps5-tailscale / 家里常开 Windows 子网路由）；Switch 没有 Tailscale，只走公网。ps5-tailscale 图注明 8090 状态页、重启重发、默认 UDP 列表。
+- 29 张自绘 SVG 示意图放在 `assets/tutor/jb/`，全部写「示意图」；红框=要点。
+- 状态：save 带 `jbRev:3`，旧折腾进度回 `jb-start`；选路线会清 `jbDev/ip/net`；`deviceLine` 与客服提示词同步新口径。
+- 验收：静态 FLOW 127 节点无悬空引用/缺图；Chromium 360 与 390 宽共 302 步点击走查，39 个 jb 节点全部访问，0 问题（图全载入、无横向溢出、无 console 错误）；刷新恢复、旧进度重置、缺 IP 回填、普通版冒烟通过。未做真机复测。
+- 卖家包：`/sdcard/Download/DSH-Go/02-成品/折腾版PS5本地串流包/` 日光换成 1.0.0（官方 sha256 d8afae61…），旧 rc.5 移 `04-归档/旧安装包/`；说明 txt 与《折腾版PS5-本地串流客户版》同步（14.00 旧版黑屏已修）。
