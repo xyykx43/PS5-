@@ -118,7 +118,6 @@
     border-top:1px solid var(--line);background:rgba(255,255,255,.015)}
   .tip{display:-webkit-box;display:flex;margin:13px 2px 0;color:#8c929c;font-size:12.5px;line-height:1.65}
   .tip i{display:block;width:5px;height:5px;border-radius:99px;background:var(--hot);margin:7px 9px 0 0;opacity:.85}
-  .tip i.star{width:auto;height:auto;background:none;color:#e8c07a;font-size:11px;line-height:1.9;margin:1px 8px 0 0;opacity:.9}
   .list li b.lnum{position:absolute;left:-1px;top:0;font:600 13px/1.65 ui-monospace,Menlo,monospace;color:#9aa0aa}
   .tip b{color:#cdd2d9}
   .tip code{font:500 11.5px/1 ui-monospace,Menlo,monospace;color:#cfd6df;background:rgba(255,255,255,.07);
@@ -417,9 +416,9 @@
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="8" width="20" height="32" rx="4"/><path d="M20 28h8M20 33h5"/></svg>
     </div>
     <h1>PS5 远程串流</h1>
-    <p>输入提取密码，跟着走完就能在外面连家里</p>
+    <p>把我发你的教程密码填在这里就好</p>
     <input id="pwd" class="gate-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="······">
-    <button id="gate-btn" class="gate-btn">进入</button>
+    <button id="gate-btn" class="gate-btn">打开教程</button>
     <div id="gate-err" class="gate-err"></div>
     <div class="gate-foot"><span id="dev-open">开发者选项</span><span id="gate-help">忘记密码</span></div>
   </div>
@@ -437,15 +436,15 @@
     <span class="disc" id="disc">
       <img id="contact-avatar" alt="站长头像">
     </span>
-    <span class="cb-t"><b>有需要、有疑问可以联系我</b><span>点开看联系方式</span></span>
+    <span class="cb-t"><b>哪步没看懂就来问我</b><span>点这里看我的联系方式</span></span>
     <span class="cb-a">›</span>
   </div>
 
   <main id="wz"></main>
 
   <div class="foot hidden" id="foot">
-    <p class="disclaimer">本页为个人整理的技术教程，仅供学习交流，严禁二次售卖或公开传播。Tailscale、PlayStation、PXPlay 等产品或服务由其各自官方提供，因网络环境、设备差异、平台政策变化导致的效果差异不作保证；请遵守相关平台条款，勿用于违规用途。</p>
-    <p class="disclaimer">客服范围：PS5 串流、Tailscale、PXPlay；购买、换密码、其他问题请联系 QQ 2143742498。</p>
+    <p class="disclaimer">这是我自己整理的串流教程，只供学习交流，请别转卖或公开转发。Tailscale、PlayStation、PXPlay 的服务由各自官方提供。设备、网络和平台规则会影响实际效果，请按各平台的规则使用。</p>
+    <p class="disclaimer">串流、Tailscale 和 PXPlay 的问题可以问客服。想买教程、换密码，或有别的事，就来 QQ 2143742498 找我。</p>
   </div>
 </div>
 
@@ -495,7 +494,7 @@
   <div class="box">
     <div class="contact-head">
       <img id="contact-avatar-2" alt="站长头像">
-      <div><b>站长 · 面包糊了怎么办</b><span>PS5 串流 · 独家保姆级教程</span></div>
+      <div><b>站长 · 面包糊了怎么办</b><span>PS5 串流教程和一对一排查</span></div>
     </div>
     <div id="ct-list"></div>
     <button class="ct-log" id="ct-log">
@@ -503,7 +502,7 @@
       <span class="ct-log-t"><b>更新日志</b><span>最近更新 · 点开看看</span></span>
       <span class="ct-log-a">›</span>
     </button>
-    <p class="ct-note"><b>声明：</b>我是独家第一个做出来这种保姆级教程的人，包括教程与排查，都是研究过大量时间与日志的，帮助了很多人。除了教程费以外，全部免费，内置 24h 机器客服，点底部「卡住了」触发，有需要可以联系我。</p>
+    <p class="ct-note">卡在哪页就截哪页，顺便告诉我你用的什么设备，我好帮你看。记得把密码和配对码遮一下哦。教程里的「卡住了？」也能随时问 AI 客服。</p>
     <p class="ct-warn">本教程为原创付费内容，仅限购买者本人使用，禁止转卖、搬运、拆分传播，违者必究。</p>
     <button class="btn" id="contact-close" style="margin-top:14px">关闭</button>
   </div>
@@ -540,7 +539,7 @@
 <div class="modal" id="cs-lock">
   <div class="box">
     <h3>输入客服密码</h3>
-    <p>客服密码找站长要（QQ 2143742498），本次会话输一次就好</p>
+    <p>这里填客服密码。手上只有教程密码的话，来 QQ 2143742498 找我要就好。</p>
     <input id="cs-lock-pwd" type="password" inputmode="numeric" placeholder="客服密码" autocomplete="off" maxlength="8">
     <div id="cs-lock-err" class="gate-err"></div>
     <button class="btn" id="cs-lock-ok">打开客服</button>
@@ -669,7 +668,7 @@ var SITE = (function () {
       } catch (e) {}
       enter();
     } else {
-      err.textContent = "密码不对，密码按周期自动更换，找站长要";
+      err.textContent = "密码不对，可能过期啦。找我要个新的就好。";
       $("pwd").value = "";
       btn.disabled = false;
     }
@@ -749,7 +748,7 @@ var SITE = (function () {
         if (tier(new Date(now.getTime() + i * mins[j] * 60000), "cs", mins[j]) === v) ok = true;
       }
     }
-    if (!ok) { $("cs-lock-err").textContent = "客服密码不对"; return; }
+    if (!ok) { $("cs-lock-err").textContent = "密码不对，再看看拿的是不是客服密码。"; return; }
     try { sessionStorage.setItem("cs-ok", "1"); } catch (e) {}
     $("cs-lock").className = "modal";
     openCS(CS_PENDING_CTX);
@@ -771,12 +770,12 @@ var SITE = (function () {
   var HIST = [], IMG = null, CTX = "";
   var SYS = [
     "你是 PS5 串流教程的客服，只答教程中的本地和远程串流问题。优先看客户当前卡点里的系统、设备和场景。",
-    "客户正在按分步教程操作，回答只给「现在点哪里」一句话，不解释原理，不客套。",
+    "像在聊天里带着对方操作。先接住他的问题，再说现在点哪里、看到什么就算对。一次讲一步，短句，偶尔用「啦」「就好」。不用表情符号、颜文字、昵称或客服套话。",
     "客户问为什么时，用两句讲原理就停。",
     "看截图判断卡在哪一步，直接说下一步，不描述图片。",
     "账号、价格、购买等站长事务让他找 QQ 2143742498。客户卡住/连不上，先按步骤帮他排查；提到退款、差评、投诉的，先安抚，让他直接找站长 QQ 2143742498 处理，不替站长承诺。",
-    "本人远程可用同一 Tailscale 账号。朋友连机要用朋友自己的账号，由管理员限制到 PS5 并邀请加入机主网络。只分享电脑不提供子网访问。不要索取密码、PIN 或让朋友登录机主账号。",
-    "折腾版已有环境先确认本地画面和按键。14.42 只验证 iPhone PS Remoter 和 Switch Akira 本地。10.01 只验证本人 Y700 加家中 Windows 子网路由远程。13.40 只验证 Y700 月光加公网 IPv4 个案。其他组合和朋友外网都要说明未验证。月光用四位码，远程游玩配对用八位码。没有可用入口先找机主，别让客户重启 PS5。",
+    "本人远程可用同一 Tailscale 账号。朋友连机要用朋友自己的账号，由管理员限制到 PS5 并邀请加入机主网络。只分享电脑不提供子网访问。不要索取密码、PIN 或让朋友登录你自己的 Tailscale 账号。",
+    "折腾版先分路线：主机上是日光 ProsperoSunshine（A 路线，客户端月光/Moonlight，4 位配对码）还是远程游玩那套（B 路线，PS Remoter/遥光/千秋/Akira 1.2.0/chiaki-ng，8 位配对码 + Account ID）。先带客户在家里出画面，再弄远程；远程先问有没有公网 IPv4（端口转发：日光 TCP 47984/47989/48010 + UDP 47998/47999/48000；远程游玩 9295 TCP+UDP、9296/9297/9302 UDP），没有就 Tailscale（PS5 装 ps5-tailscale 或家里常开电脑子网路由）。常见卡点：A 的 8888 传文件、主屏没日光图标、月光搜不到；B 的启动远程玩灰、AIO 激活、洋葱出 8 位码、Account ID 里的小写 L、PIN 空格。别让折腾机升级系统或登 PSN。",
     "【排查知识库·按这个顺序想】",
     "1) 先分本地/异地：同一 WiFi 能连→查异地链路；本地也连不上→查 IP、是否同网段、PS5 远程游玩是否开启、接收端注册是否同 WiFi。",
     "2) Tailscale：tailscale ping 对方，direct 正常 / relayed=打洞失败。后台设备详情看三个指标：UDP: No=UDP 被掐（手机做基站先查息屏/省电限制）；Varies: Yes=对称 NAT，打洞难，换网络或开 IPv6；IPv6: No=路由器没开 IPv6。",
@@ -800,8 +799,8 @@ var SITE = (function () {
   function send() {
     var inp = $("cs-text"), text = inp.value.trim();
     if (!text && !IMG) return;
-    if (!window.fetch) { msg("bot", "浏览器太旧，请用 Chrome / 夸克 / QQ 浏览器最新版打开"); return; }
-    if (!CFG.CHAT_ENDPOINT) { msg("bot", "客服还没配置（config.js 里 CHAT_ENDPOINT 为空）"); return; }
+    if (!window.fetch) { msg("bot", "这个浏览器发不了消息，换新版 Chrome、夸克或 QQ 浏览器试试。"); return; }
+    if (!CFG.CHAT_ENDPOINT) { msg("bot", "这里暂时回不了消息，来 QQ 2143742498 找我吧。"); return; }
     msg("user", text || "[图片]", IMG);
     var content = [];
     if (text) content.push({ type: "text", text: text });
@@ -811,7 +810,7 @@ var SITE = (function () {
     inp.value = ""; inp.placeholder = "卡在哪一步？";
     var ph = msg("bot", "…");
     var key = CFG.DEEPSEEK_KEY_B64 ? atob(CFG.DEEPSEEK_KEY_B64) : (CFG.DEEPSEEK_KEY || "");
-    if (!key) { ph.textContent = "客服还没配置 key"; return; }
+    if (!key) { ph.textContent = "客服暂时连不上，来 QQ 2143742498 找我吧。"; return; }
     fetch(CFG.CHAT_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
@@ -837,7 +836,7 @@ var SITE = (function () {
     CTX = ctx || "";
     $("cs").className = "on";
     if (!$("cs-msgs").childNodes.length) {
-      msg("bot", "卡在哪一步了？可以直接说，也可以点左下角「图」发截图。");
+      msg("bot", "你现在看到什么啦？说不清就点左下角的「图」发张截图，记得遮住密码和配对码。");
     }
   }
 
@@ -845,7 +844,7 @@ var SITE = (function () {
   function init() {
     $("gate-btn").onclick = unlock;
     $("pwd").onkeydown = function (e) { if (e.keyCode === 13) unlock(); };
-    $("gate-help").onclick = function () { toast("找站长 QQ 2143742498 要密码"); };
+    $("gate-help").onclick = function () { toast("来 QQ 2143742498 找我要新密码就好"); };
     $("dev-open").onclick = openDev;
     $("dev-ok").onclick = function () {
       if ($("dev-pwd").value.trim() !== DEV) { $("dev-err").textContent = "密码不对"; return; }
@@ -948,7 +947,7 @@ var WZ = (function () {
       .replace(/\{net\}/g, S.answers.net || "（请先填写 PS5 地址）");
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ id: S.id, a: S.answers, h: S.history, routeRev: 2 })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ id: S.id, a: S.answers, h: S.history, routeRev: 2, jbRev: 3 })); } catch (e) {}
   }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
 
@@ -1054,10 +1053,16 @@ var WZ = (function () {
     return h + "</div>";
   }
 
+  // 选项和客服看到的步骤名都按这次填写的设备、玩法来显示。
+  function pageFor(id) {
+    var n = F.nodes[id];
+    return n.describe ? n.describe(S.answers) : n;
+  }
+
   function render(id, dir) {
     S.id = id;
-    var n = F.nodes[id];
     if (S.answers.ip) S.answers.net = toNet(S.answers.ip);
+    var n = pageFor(id);
     var body = "", i;
     if (n.body) for (i = 0; i < n.body.length; i++) body += '<p class="sub">' + tpl(n.body[i]) + "</p>";
 
@@ -1065,7 +1070,7 @@ var WZ = (function () {
       '<div class="head"><span class="dots">' + dots(n) + "</span>" +
         (n.stage && n.phase !== "end" ? '<span class="stage">' + esc(n.stage) + "</span>" : "") + "</div>" +
       '<article class="card stagger ' + (dir === "back" ? "enter-back" : "enter-fwd") + '">' +
-        (n.kicker ? '<p class="kicker">✦ ' + esc(n.kicker) + "</p>" : "") +
+        (n.kicker ? '<p class="kicker">' + esc(n.kicker) + "</p>" : "") +
         "<h1>" + esc(tpl(n.title)) + "</h1>" + body +
         (n.copynet && S.answers.net ? '<div class="copyrow"><code id="netval">' + esc(S.answers.net) + '</code><button data-copynet="1">复制</button></div>' : "") +
         (n.copyip && ipOnly() ? '<div class="copyrow"><code id="ipval">' + esc(ipOnly()) + '</code><button data-copyip="1">复制</button></div>' : "") +
@@ -1073,11 +1078,11 @@ var WZ = (function () {
         (n.cmdTpl ? '<div class="cmd"><code id="cmdtxt">' + esc(tpl(n.cmdTpl)) + '</code><button data-copycmd="1">复制</button></div>' : "") +
         linksHtml(n) + dlHtml(n) +
         bulletsHtml(n.bullets, n.numbered) + figHtml(n.fig) +
-        (n.tip ? '<p class="tip"><i class="star">✦</i><span>' + tpl(n.tip) + "</span></p>" : "") +
+        (n.tip ? '<p class="tip"><i aria-hidden="true"></i><span>' + tpl(n.tip) + "</span></p>" : "") +
         (n.type === "input" ? inputHtml(n) : "") +
         (n.gate ? '<label class="gate" id="gateLab"><input type="checkbox" id="gateBox"><span>' + esc(n.gateLabel || "装好了，也打开过一次") + "</span></label>" : "") +
         (n.foldsFirst ? foldsHtml(n.folds) : "") + actionsHtml(n) +
-        (n.why ? '<div class="why"><button data-why="1">这一步到底在干什么？</button></div>' : "") +
+        (n.why ? '<div class="why"><button data-why="1">为什么要这么做？</button></div>' : "") +
         (n.foldsFirst ? "" : foldsHtml(n.folds)) +
       "</article>" +
       '<div class="bar">' +
@@ -1087,7 +1092,7 @@ var WZ = (function () {
 
     var br = document.getElementById("brand-right");
     if (br) {
-      if (n.phase === "end") br.textContent = "已完成";
+      if (n.phase === "end") br.textContent = id === "after" ? "联系我" : "再试一下";
       else if (n.step && n.total) br.textContent = (n.step < 10 ? "0" : "") + n.step + " / " + n.total;
       else br.textContent = "分步教程";
     }
@@ -1116,7 +1121,7 @@ var WZ = (function () {
         S.answers[n.field] = ok ? v : "";
       }
       field.className = "field" + (v ? (ok ? " ok" : " bad") : "");
-      fhint.textContent = !v ? (n.hint || "") : (ok ? (n.field === "ip" ? "PS5 地址 " + clean + " · 网段 " + S.answers.net : "可以了，点下面的按钮") : (n.field === "ip" ? "照抄 PS5 的 IPv4，别填网段。这里只适用掩码 255.255.255.0（/24）。" : "格式不对，再检查一下"));
+      fhint.textContent = !v ? (n.hint || "") : (ok ? (n.field === "ip" ? "PS5 是 " + clean + "，网段帮你算好啦 " + S.answers.net : "填好啦，点下面继续") : (n.field === "ip" ? "再看一眼 PS5 上的 IPv4 地址，四段数字用小数点隔开。别填网关或网段哦。" : "好像填错啦，再看一眼"));
       if (cta) cta.disabled = !ok;
       save();
     }
@@ -1156,13 +1161,14 @@ var WZ = (function () {
       S.history = Array.isArray(saved.h) ? saved.h.filter(function (id) {
         return typeof id === "string" && Object.prototype.hasOwnProperty.call(flow.nodes, id);
       }).slice(-90) : [];
-      // 旧进度没有新的入网确认，恢复时先让用户核对，避免朋友跳到本人登录步骤。
-      if (saved.routeRev !== 2 && (saved.id.charAt(0) === "j" || S.answers.goal === "折腾版")) {
+      // 折腾版已改版（jbRev 3）：旧进度回入口重选，避免走进旧节点。
+      if ((saved.id.charAt(0) === "j" || S.answers.goal === "折腾版") && saved.jbRev !== 3) {
         S.answers = { goal: "折腾版" };
         S.history = [flow.start];
-        render("jb0", "fwd");
+        render("jb-start", "fwd");
         return;
       }
+      // 旧进度没有新的入网确认，恢复时先让用户核对，避免朋友跳到本人登录步骤。
       if (saved.routeRev !== 2 && S.answers.who === "friend" && (/^f/.test(saved.id) || /^x-c/.test(saved.id))) {
         saved.id = "f0";
         S.history = [flow.start];
@@ -1186,13 +1192,12 @@ var WZ = (function () {
     if (a.client) o.push("接收端=" + a.client);
     if (a.ip) o.push("PS5=" + a.ip);
     if (a.net) o.push("网段=" + a.net);
-    if (a.ver) o.push("版本=" + a.ver);
-    if (a.device) o.push("设备=" + a.device);
-    if (a.mode) o.push("场景=" + a.mode);
+    if (a.jbRoute) o.push("路线=" + (a.jbRoute === "A" ? "日光+月光" : "远程游玩"));
+    if (a.jbDev) o.push("设备=" + a.jbDev);
     return o.length ? o.join("，") : "还没选";
   }
   function context() {
-    var n = F.nodes[S.id] || {};
+    var n = F.nodes[S.id] ? pageFor(S.id) : {};
     return "步骤：" + (n.title || "") + "（" + (n.stage || "") + "）；" + deviceLine();
   }
 
@@ -1215,8 +1220,7 @@ var WZ = (function () {
           if (!c) return;
           if (c.set) {
             if (S.id === "g0" && c.set.goal) S.answers = {};
-            if (c.set.ver) S.answers = { goal: "折腾版" };
-            if (c.set.mode) { delete S.answers.device; delete S.answers.ip; delete S.answers.net; delete S.answers.localOk; delete S.answers.friendAuth; }
+            if (c.set.jbRoute) { delete S.answers.jbDev; delete S.answers.ip; delete S.answers.net; }
             if (c.set.device) { delete S.answers.ip; delete S.answers.net; delete S.answers.localOk; }
             for (var k in c.set) S.answers[k] = c.set[k];
           }
@@ -1333,1557 +1337,1527 @@ var IC = (function () {
 /* Tailscale 安卓包（官方稳定版 1.106.7，2026-12-31 核对）与国内镜像 */
 var APK = "https://github.com/tailscale/tailscale-android/releases/download/1.106.7-t6e0a772fa-gcadacfb78/tailscale-android-universal-1.106.7.apk";
 
-/* 折腾版选择后的分流：版本 / 接收端 / 本地或远程 */
-function jbNext(a) {
-  var v = a.ver, d = a.device, m = a.mode;
-  if (m === "朋友") {
-    if (a.friendAuth !== "有") return "jb-friend";
-    if (!a.localOk) return "jb-friend-local-stop";
-    if (v === "10.01" && d === "y700") return "jb-windows";
-    return "jb-friend-remote-unverified";
-  }
-  if (a.localOk && m === "本地") return "jbDone";
-  if (a.localOk && m === "远程") {
-    if (v === "10.01" && d === "y700") return "jb-windows";
-    if (v === "13.40" && d === "y700") return "jb-public";
-    if (v === "14.42") return "j1442_remote";
-    return "jother_remote";
-  }
-  if (v === "14.42") {
-    if (d === "iphone") return "j1442_i1";
-    if (d === "switch") return "j1442_s1";
-    return "j1442_other";
-  }
-  if (v === "10.01") {
-    if (d === "y700") return "j1001_1";
-    return "j1001_other";
-  }
-  if (v === "13.40") {
-    if (d === "android" || d === "y700" || d === "windows") return "j1340_1";
-    return "j1340_other";
-  }
-  return jbLocalReference(a);
-}
-
-function jbLocalReference(a) {
-  return /^(android|y700|windows)$/.test(a.device) ? "jother_1" : "jb-unlisted";
-}
-
 var FLOW = { start: "g0", nodes: {
 
-g0: { stage: "开始", step: 1, total: 15, kicker: "先问一句", phase: "run",
-  title: "你想怎么玩？", body: ["选一个，后面只走这一条路。"], layout: "grid",
+g0: { stage: "开始", step: 1, total: 15, kicker: "先选一下", phase: "run",
+  title: "你想在哪儿玩 PS5？", body: ["<b>折腾版点最后一项。</b> 普通版就看你想在哪儿玩，选前面三项就好。"], layout: "grid",
   choices: [
-    { label: "在外面连家里", sub: "自己远程玩", icon: "globe", wide: true, set: { goal: "在外面连家里", who: "self" }, next: "p1" },
-    { label: "让朋友连我", sub: "朋友异地玩你的机", icon: "gamepad", wide: true, set: { goal: "让朋友连我", who: "friend" }, next: "p1" },
-    { label: "就在家里玩", sub: "同一 WiFi，不用这套", icon: "wifi", wide: true, set: { goal: "家里玩", who: "local" }, next: "l0" },
-    { label: "折腾版 PS5", sub: "已装折腾环境，本地或在外面玩", icon: "ps5", wide: true, set: { goal: "折腾版" }, next: "jb-start" }
+    { label: "我想出门玩", sub: "用自己的手机或平板连回家", icon: "globe", wide: true, set: { goal: "在外面连家里", who: "self" }, next: "p1" },
+    { label: "朋友想玩我的 PS5", sub: "朋友在外面，用他自己的设备连", icon: "gamepad", wide: true, set: { goal: "让朋友连我", who: "friend" }, next: "p1" },
+    { label: "我就在家玩", sub: "连家里的 WiFi，不用装 Tailscale", icon: "wifi", wide: true, set: { goal: "家里玩", who: "local" }, next: "l0" },
+    { label: "我用的是折腾版 PS5", sub: "在家玩、出门玩都从这里开始", icon: "ps5", wide: true, set: { goal: "折腾版" }, next: "jb-start" }
   ]
 },
 
-p1: { stage: "开始", step: 2, total: 15, kicker: "开始之前", phase: "run",
-  title: "要准备的东西", body: ["先把这些备齐，后面就顺啦；缺一样的话，下一步可能会卡住哦。"],
+p1: { stage: "开始", step: 2, total: 15, kicker: "出门玩要准备什么", phase: "run",
+  title: "家里能留台手机或电脑吗？", body: ["出门玩要用两台设备。一台带出门，一台留在家里帮你连 PS5。闲着的安卓手机或 Windows 电脑，正好能用上。"],
   bullets: [
-    { icon: "phone", text: "一台能装 App 的手机或平板（安卓 / iOS 都行）" },
-    { icon: "key", text: "一个<b>账号</b>：用邮箱、GitHub、微软或苹果账号都能登，一分钟" },
-    { icon: "download", text: "一款能<b>手动填 IP</b> 的串流软件，推荐 <b>PXPlay</b>；iOS 需自己买解锁版，安卓可以找我要，但要给好评" },
-    { icon: "tv", text: "PS5 已开机，并已打开<b>远程游玩</b>（设置 → 系统 → 远程游玩，第 5 步会一步步带你开）" },
-    { icon: "wifi", text: "本地先试画面。出门再用流量试，能连和能直连要分开看" },
-    { icon: "clock", text: "一台常年开着的设备当<b>基站</b>：旧手机或电脑都行 <b style=\"color:#e8c07a\">— 这是最重要的一项，缺了后面全做不了</b>" }
+    { icon: "phone", text: "一台带出门玩的手机或平板，安卓、苹果都行。" },
+    { icon: "key", text: "准备一个能登 Tailscale 的账号。邮箱、GitHub、微软或苹果账号都能试。" },
+    { icon: "download", text: "串流软件用 <b>PXPlay</b>，可以手动填地址。苹果要自己买解锁版，安卓可以找我要，给个好评就好。" },
+    { icon: "tv", text: "PS5 先开机。还没开「远程游玩」也没关系，等会儿带你开。" },
+    { icon: "wifi", text: "先在家连一次，再换手机流量试。能玩以后觉得卡，再看有没有直连。" },
+    { icon: "clock", text: "<b>留在家里的那台</b>要一直开着。闲着的安卓手机或 Windows 电脑，挑一台就行。" }
   ],
   folds: [
-    { q: "怎么查 NAT 类型？", a: "PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。这个数字不能单独判断 Tailscale 是否直连。" },
-    { q: "Tailscale 账号怎么来？", a: "装好后选 Sign in，用 GitHub / Google / 微软 / 邮箱授权一次，免费版够用。" },
-    { q: "PXPlay 在哪买？", a: "安卓在 Google Play 搜 PXPlay；iOS 要港区 App Store，没有账号找我。" },
-    { q: "哪些设备不行？", a: "Portal 串流掌机不行（装不了软件）；iPhone / iPad 不能当基站；海外的先别买。" },
-    { q: "基站用哪台？", a: "常年开着的电脑最稳；只能用手机就选一台不用的安卓，常年开着、别带出门。" }
+    { q: "去哪儿看 NAT 类型？", a: "PS5 点「设置 → 网络 → 查看连接状态」，往下找 NAT 类型。光看这个数字，还看不出 Tailscale 是直连还是中继。" },
+    { q: "Tailscale 要另外花钱吗？", a: "自己用先选免费版就好。点 Sign in，用邮箱、GitHub、Google 或微软账号登录。" },
+    { q: "去哪儿下 PXPlay？", a: "安卓在 Google Play 搜。苹果先去 App Store 搜，找不到再看后面的外区商店步骤。" },
+    { q: "手机、平板、掌机都能用吗？", a: "iPhone 和 iPad 可以拿来玩，家里得另外留安卓或电脑。Portal 装不了这套软件。人在海外的话，买之前先来问我。" },
+    { q: "家里留手机好，还是电脑好？", a: "有能一直开着的 Windows 电脑就用它。只有旧安卓也行，把省电限制关了，别带出门。" }
   ],
-  why: "基站留在家里，接收端带出门。两台设备都要能上网。",
-  choices: [{ label: "都齐了，开始", next: "q1" }, { label: "不能直连，还能玩吗？", kind: "quiet", next: "x-nat" }]
+  why: "留在家里的这台，后面叫它「基站」。它和 PS5 接同一个路由器，你带出门的设备就能通过它找到 PS5。",
+  choices: [{ label: "都有，开始弄", next: "q1" }, { label: "不能直连还能玩吗？", kind: "quiet", next: "x-nat" }]
 },
 
-"x-nat": { stage: "说明", phase: "run", title: "先试画面，再看延迟",
-  body: ["Tailscale 不能直连时也可能走中继。换手机流量测试，画面和按键都正常就能玩。卡顿再查连接类型。"],
+"x-nat": { stage: "说明", phase: "run", title: "能玩就先玩，看卡不卡",
+  body: ["没直连的时候，Tailscale 也可能帮你转一下，这就叫中继。等会儿关掉 WiFi，用手机流量试。画面清楚、按键跟手，就不用急着折腾。"],
   links: [{ label: "来源 · Tailscale 连接类型", sub: "直连和中继的区别", href: "https://tailscale.com/docs/reference/connection-types" }],
-  choices: [{ label: "知道了", next: "p1" }]
+  choices: [{ label: "好，回去接着弄", next: "p1" }]
 },
 
-q1: { stage: "开始", step: 3, total: 15, kicker: "第一件事", phase: "run",
-  title: "你装过 Tailscale 吗？", body: ["手机或电脑里，有没有这个 App。"], layout: "grid",
+q1: { stage: "开始", step: 3, total: 15, kicker: "先弄家里这台", phase: "run",
+  title: "家里那台装过 Tailscale 吗？", body: ["先看要留在家里的手机或电脑。拿来玩游戏的那台，咱们等会儿再弄。"], layout: "grid",
   choices: [
-    { label: "装过", sub: "直接往下走", icon: "check", set: { hasTS: "有" }, next: "b0" },
-    { label: "没装过", sub: "我先给你下载", icon: "download", set: { hasTS: "没有" }, next: "dl" },
-    { label: "不确定", kind: "quiet", next: "x-q1" }
+    { label: "装过了", sub: "接着选家里留哪台", icon: "check", set: { hasTS: "有" }, next: "b0" },
+    { label: "还没装", sub: "去下载安装包", icon: "download", set: { hasTS: "没有" }, next: "dl" },
+    { label: "忘了，我去找找", kind: "quiet", next: "x-q1" }
   ]
 },
 
-"x-q1": { stage: "慢一点", phase: "run", title: "翻一下就知道",
-  body: ["桌面或应用列表里找蓝白色的 Tailscale；电脑看右下角托盘。没有就回去点「没装过」。"],
-  choices: [{ label: "知道了", next: "q1" }]
+"x-q1": { stage: "卡在这儿了", phase: "run", title: "搜一下 Tailscale 就知道啦",
+  body: ["安卓打开应用列表搜 Tailscale。电脑点开始菜单，直接打 Tailscale。搜不到就回去选「还没装」。"],
+  choices: [{ label: "看过了，回去选", next: "q1" }]
 },
 
-dl: { stage: "开始", step: 3, total: 15, kicker: "下载", phase: "run",
-  title: "先把 Tailscale 装上",
-  body: ["安卓官方包 1.106.7，建议连 WiFi 下载。国内镜像可用性会变化，打不开时走官方发布页。"],
+dl: { stage: "开始", step: 3, total: 15, kicker: "下载软件", phase: "run",
+  title: "先把 Tailscale 装到家里这台",
+  body: ["安卓先点官方安装包，版本是 1.106.7。下载慢可以试试镜像，打不开就去官方发布页。电脑点 Windows 那一项。"],
   downloads: [
     { label: "安卓 · 官方 APK", sub: "Tailscale 官方 GitHub 发布", tag: "官方", icon: "download", href: APK },
-    { label: "安卓 · 国内镜像", sub: "gh-proxy.com，下载可用性以实际为准", tag: "镜像", icon: "download", href: "https://gh-proxy.com/" + APK },
+    { label: "安卓 · 国内镜像", sub: "gh-proxy.com，下载慢可以换回官方包", tag: "镜像", icon: "download", href: "https://gh-proxy.com/" + APK },
     { label: "安卓 · 官方发布页", sub: "直链打不开时，选对应版本的 APK", tag: "备用", icon: "android", href: "https://github.com/tailscale/tailscale-android/releases" },
     { label: "电脑版", sub: "Windows 官方下载页", tag: "电脑", icon: "windows", href: "https://tailscale.com/download" }
   ],
-  tip: "装好打开一次再点继续；安卓会提示安装未知来源应用，允许就行。",
+  tip: "安卓如果问能不能安装，先看清楚下载的是 Tailscale，再允许这次安装。",
   gate: true, gateLabel: "我已经装好，也打开过一次了",
-  why: "先试官方安装包。下载慢可以换镜像，想核对版本就看官方发布页。",
-  choices: [{ label: "装好也打开过了", next: "b0" }]
+  why: "下面的安卓链接选一个就够了。官方发布页可以自己核对版本。",
+  choices: [{ label: "装好了，也打开过了", next: "b0" }]
 },
 
-b0: { stage: "基站", step: 4, total: 15, kicker: "关于设备", phase: "run",
-  title: "用哪台设备一直开着？", body: ["能装 App 就行，型号无所谓。旧手机、电脑都算。"], layout: "grid",
+b0: { stage: "家里那台", step: 4, total: 15, kicker: "家里的设备", phase: "run",
+  title: "哪台留在家里帮你联网？", body: ["选平时能一直开着的那台。它要和 PS5 连同一个路由器，出门时记得把它留在家哦。"], layout: "grid",
   choices: [
-    { label: "安卓手机", sub: "最省事", icon: "android", wide: true, set: { base: "安卓手机" }, next: "b1" },
-    { label: "Windows 电脑", sub: "更稳，多两步", icon: "windows", wide: true, set: { base: "Windows" }, next: "b1" }
+    { label: "旧安卓手机", sub: "在软件里点几下就能设", icon: "android", wide: true, set: { base: "安卓手机" }, next: "b1" },
+    { label: "Windows 电脑", sub: "要复制命令，下面会带你弄", icon: "windows", wide: true, set: { base: "Windows" }, next: "b1" }
   ]
 },
 
-b1: { stage: "基站", step: 5, total: 15, phase: "run",
-  title: "在 PS5 上打开远程游玩",
-  body: ["这一步记得开一下哦，很多人后面卡住就是因为这里没开。"],
+b1: { stage: "家里那台", step: 5, total: 15, phase: "run",
+  title: "拿起手柄，打开「远程游玩」",
+  body: ["已经开过就看一眼开关。没开过的话，照下面点就好。"],
   numbered: true,
   bullets: [
-    { icon: "check", text: "按一下手柄上的 <b>PS 键</b>，回到 PS5 主界面" },
-    { icon: "check", text: "用方向键往右上角走，找到<b>齿轮图标</b>（设置），按 <b>X 键</b>进去" },
-    { icon: "check", text: "设置列表里往下翻，找到<b>系统</b>，按 X 进去" },
-    { icon: "check", text: "在系统里找到<b>远程游玩</b>，按 X 进去" },
-    { icon: "check", text: "看到<b>启用远程游玩</b>那一项，按 X 把开关打开，变成<b>亮起/打勾</b>状态" },
-    { icon: "check", text: "按 <b>O 键</b>返回上一层，设置会自动保存" },
-    { icon: "check", text: "顺便看一眼：同一页里还有「关联设备」，后面拿到 8 位码用的就是它" }
+    { icon: "check", text: "按手柄中间的 <b>PS 键</b>，回到 PS5 主画面。" },
+    { icon: "check", text: "往右上角走，选齿轮图标，按 <b>X</b> 进设置。" },
+    { icon: "check", text: "往下找<b>系统</b>，按 X 进去。" },
+    { icon: "check", text: "找到<b>远程游玩</b>，再按 X。" },
+    { icon: "check", text: "把<b>启用远程游玩</b>打开。已经亮着就别再按啦。" },
+    { icon: "check", text: "顺手看一下同一页的「关联设备」。等会儿要从这里拿 8 位码，现在先不用点。" },
+    { icon: "check", text: "按 <b>O</b> 退出来就行，开关会自己保存。" }
   ],
-  why: "远程游玩关着的话，后面 PXPlay 怎么填都连不上，这是第一道开关。",
+  why: "这个开关关着，后面就算配对码填对了，PXPlay 也连不上。",
   choices: [
-    { label: "开好了", next: "b2" },
-    { label: "找不到这个菜单", kind: "quiet", next: "x-b1" }
+    { label: "开好了，去看 PS5 的地址", next: "b2" },
+    { label: "设置里没找到", kind: "quiet", next: "x-b1" }
   ]
 },
 
-"x-b1": { stage: "慢一点", phase: "run", title: "远程游玩菜单位置",
-  body: ["PS5 主界面右上角的齿轮图标就是「设置」。进去后自上而下能找到：账户、网络、系统、显示……；<b>远程游玩在「系统」里</b>，不在「网络」里，也不在「用户和账户」里。进去后第一项就是「启用远程游玩」。"],
-  choices: [{ label: "找到了，回去", next: "b1" }]
+"x-b1": { stage: "卡在这儿了", phase: "run", title: "进「系统」里找就有啦",
+  body: ["回到 PS5 主画面，点右上角的齿轮。先找<b>系统</b>，进去往下翻才会看到<b>远程游玩</b>。要是看到了 WiFi 设置，退一层再找。"],
+  choices: [{ label: "找到了，回去开", next: "b1" }]
 },
 
-aW: { stage: "基站", step: 7, total: 15, phase: "run",
+aW: { stage: "家里那台", step: 7, total: 15, phase: "run",
   title: "打开 Tailscale，点 Log in",
-  body: ["第一次打开会看到这个欢迎页，点中间蓝色的 <b>Log in</b>（红圈），就会跳到登录页啦。"],
-  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "图：Welcome to Tailscale 欢迎页，红圈是 Log in 按钮" },
-  tip: "已经登录过的手机不会出现这个页面，直接去下一步。",
+  body: ["第一次打开，点图里圈起来的蓝色 <b>Log in</b>，接着会打开登录页。"],
+  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "点红圈里的 Log in，接着会打开登录页。" },
+  tip: "能看到设备列表就选第二项，省得再登一次。",
   choices: [
-    { label: "点了，到登录页了", next: "aL" },
-    { label: "已经登录过了 / 没有这个页面", kind: "quiet", next: "aC" }
+    { label: "看到登录页了", next: "aL" },
+    { label: "我已经登过了，没看到这页", kind: "quiet", next: "aC" }
   ]
 },
 
-aL: { stage: "基站", step: 7, total: 15, phase: "run",
-  title: "打开 Tailscale，先登录",
-  body: ["点了 Log in 之后就是这个登录页，选一种方式登录就好。"],
+aL: { stage: "家里那台", step: 7, total: 15, phase: "run",
+  title: "选你平时用的账号登录",
+  body: ["记一下这次用哪个账号、点的哪个按钮，后面还得再登一次。"],
   bullets: [
-    { icon: "check", text: "在输入框填<b>邮箱</b>，点下面深色的 <b>Sign in</b>" },
-    { icon: "check", text: "或者点下面的 <b>Sign in with GitHub / Google / Microsoft / Apple</b> 任一个" },
-    { icon: "check", text: "没账号就点最下面 tailscale.com 去注册一个，免费" }
+    { icon: "check", text: "用邮箱的话，填完邮箱，点 <b>Sign in</b>。" },
+    { icon: "check", text: "平时用 GitHub、Google、微软或苹果账号，就点下面对应的按钮。" },
+    { icon: "check", text: "还没有账号，就从页面下方的 tailscale.com 去注册。自己用先选免费版就好。" }
   ],
-  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：Tailscale 登录页。上面填邮箱点 Sign in，或点下面的 GitHub / Google / 微软 / Apple" },
-  tip: "这里登的账号，后面接收端和后台都要用同一个。",
-  why: "登录是把这台手机拉进你的私有网络，账号就是你家的门牌。",
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "用邮箱就点 Sign in，用其他账号就点下面对应的按钮。" },
+  tip: "以后自己出门玩，随身带的设备也用这个账号。朋友要连就另外邀请他。",
+  why: "用同一个账号打开管理页，才找得到刚加进来的手机。",
   choices: [
-    { label: "登录好了", next: "aC" },
-    { label: "点不动 / 登不上", kind: "quiet", next: "x-a1" }
+    { label: "登好了", next: "aC" },
+    { label: "点了没反应，或者登不上", kind: "quiet", next: "x-a1" }
   ]
 },
 
-"x-a1": { stage: "慢一点", phase: "run", title: "登录不上怎么办",
-  body: ["点按钮没反应：用手机自带浏览器打开授权页再试；国内优先用邮箱或 GitHub 登录。还不行就卸载重装 Tailscale。"],
-  choices: [{ label: "回去再试", next: "aL" }]
+"x-a1": { stage: "卡在这儿了", phase: "run", title: "点了没反应，先换个浏览器",
+  body: ["用手机自带的浏览器打开登录页，试试平时用的邮箱或 GitHub。登好记得切回 Tailscale，看有没有出现设备列表。"],
+  choices: [{ label: "回去再试一次", next: "aL" }]
 },
 
-aC: { stage: "基站", step: 7, total: 15, phase: "run",
-  title: "连上，然后点右上角图标",
-  body: ["登录完回到主界面，按图里两处操作："],
+aC: { stage: "家里那台", step: 7, total: 15, phase: "run",
+  title: "连好以后，点右上角的图标",
+  body: ["回到 Tailscale 首页，照图找这两个位置。"],
   bullets: [
-    { icon: "check", text: "左上角开关点一下打开，下面显示 <b>Connected</b>" },
-    { icon: "check", text: "点右上角<b>橙色图标</b>（图里箭头指的地方）进入设置" }
+    { icon: "check", text: "点左上角开关，看到下面写着 <b>Connected</b> 就连上了。" },
+    { icon: "check", text: "点右上角橙色图标，图里箭头指的就是它。" }
   ],
-  fig: { src: "assets/tutor/android-base/02-connected-settings.jpg", cap: "图：上面是连接状态，箭头指右上角要点的图标" },
+  fig: { src: "assets/tutor/android-base/02-connected-settings.jpg", cap: "看到 Connected，再点箭头指的图标。" },
   choices: [
-    { label: "进设置页了", next: "aS" },
-    { label: "开关打不开 / 没显示 Connected", kind: "quiet", next: "x-conn" }
+    { label: "进到设置里了", next: "aS" },
+    { label: "开关打不开，或一直没连上", kind: "quiet", next: "x-conn" }
   ]
 },
 
-"x-conn": { stage: "慢一点", phase: "run", title: "开关打不开先看这三项",
-  body: ["① 手机连上 WiFi 或流量；② 系统设置里允许 Tailscale 建 VPN；③ 电池优化先关掉。还不行就重启 App 再登一次。"],
-  choices: [{ label: "回去再试", next: "aC" }]
+"x-conn": { stage: "卡在这儿了", phase: "run", title: "有没有弹出过 VPN 提示？",
+  body: ["先看看手机能不能上网。打开 Tailscale 的开关，系统问能不能建立 VPN 连接时点「允许」。", "还是连不上，就把 Tailscale 的省电限制关掉，退出软件再打开试试。"],
+  choices: [{ label: "回去试一下", next: "aC" }]
 },
 
-w1: { stage: "基站", step: 7, total: 15, phase: "run",
-  title: "Windows：装上 Tailscale 并登录",
-  body: ["还没装 Tailscale 的话，先点下面下载 Windows 安装包（装完会自动打开）；装过了就跳到第 2 步。", "编号步骤按顺序做："],
+w1: { stage: "家里那台", step: 7, total: 15, phase: "run",
+  title: "在家里的电脑上登录 Tailscale",
+  body: ["没装就点下面的 Windows 安装包。装过了，打开 Tailscale 就行。"],
   numbered: true,
   bullets: [
-    { text: "装完自动弹出 Tailscale 窗口；没弹出就用开始菜单搜索 <b>Tailscale</b> 打开" },
-    { text: "点窗口里的 <b>Sign in</b>（或托盘图标右键 → <b>Log in</b>）" },
-    { text: "浏览器弹出登录页，用机主自己的账号登录。这台电脑就是留在家里的基站" },
-    { text: "授权完回到电脑，托盘出现 Tailscale 图标、显示 Connected 就连上了" }
+    { text: "装完没弹窗口，就点开始菜单搜 <b>Tailscale</b>。" },
+    { text: "点 <b>Sign in</b>。只有右下角的小图标，就右键点它，选 <b>Log in</b>。" },
+    { text: "等浏览器打开，用机主自己的账号登录，按提示同意这台电脑加入。" },
+    { text: "回到电脑右下角，点开 Tailscale 的小图标，看有没有 <b>Connected</b>。" }
   ],
   downloads: [
     { label: "Windows 安装包 · 官方直链", sub: "tailscale-setup-latest.exe，约 60MB", tag: "推荐", icon: "windows", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" },
     { label: "官方下载页（备用）", sub: "tailscale.com/download", tag: "备用", icon: "download", href: "https://tailscale.com/download" }
   ],
-  fig: { src: "assets/tutor/win-base/01-tray.jpg", cap: "图：右下角任务栏，先点 ^ 展开隐藏图标，再点红圈里的 Tailscale（示意图）" },
-  tip: "托盘图标变亮/出现 Connected 就说明登录成功了。",
+  fig: { src: "assets/tutor/win-base/01-tray.jpg", cap: "图标藏起来了就点右下角的小箭头，再找红圈里的 Tailscale。" },
+  tip: "能看到 Connected，家里这台电脑就连好啦。",
   choices: [
-    { label: "登录了", next: "w2" },
-    { label: "托盘找不到", kind: "quiet", next: "x-w1" }
+    { label: "显示 Connected 了", next: "w2" },
+    { label: "电脑右下角找不到图标", kind: "quiet", next: "x-w1" }
   ]
 },
 
-"x-w1": { stage: "慢一点", phase: "run", title: "托盘里找不到 Tailscale",
-  body: ["① 开始菜单搜 Tailscale 把它打开一次；② 右下角可能有向上箭头 ^，点开隐藏图标面板才能看到（就是图中红圈那个）；③ 还是没登录的话，右键图标选 Log in 再登一次。"],
-  choices: [{ label: "回去再看", next: "w1" }]
+"x-w1": { stage: "卡在这儿了", phase: "run", title: "点电脑右下角的小箭头",
+  body: ["有些电脑把图标收起来了。点时钟旁边向上的小箭头，找图里圈出来的图标。", "还没有就点开始菜单，搜 Tailscale 打开一次。右键点图标，看到 Log in 就先登录。"],
+  choices: [{ label: "回去看看", next: "w1" }]
 },
 
-w2: { stage: "基站", step: 7, total: 15, phase: "run",
-  title: "旧 Windows 电脑怎么开转发？",
-  body: ["来源 · 12 月 31 日旧电脑实测。已经能转发就跳过。需要按旧电脑的做法设置时，在管理员 CMD 粘贴这条，成功后只重启电脑。"],
+w2: { stage: "家里那台", step: 7, total: 15, phase: "run",
+  title: "让电脑帮忙把连接转给 PS5",
+  body: ["12 月 31 日在旧电脑上试过这条命令。没开过 IP 转发，就用管理员身份打开 CMD，复制下面这条进去，按回车。", "已经能转发的电脑，直接点第二项。"],
   cmd: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" /v IPEnableRouter /t REG_DWORD /d 1 /f',
-  fig: { src: "assets/tutor/win-base/02-cmd-admin.jpg", cap: "图：管理员命令提示符里跑完，看到「操作成功完成。」就对了（示意图）" },
-  tip: "重启之后才生效；重启完看一眼托盘，Tailscale 要还是 Connected 状态。",
-  why: "电脑负责把外面的请求转给 PS5。电脑已经配置好转发时，不需要重复改注册表。",
+  fig: { src: "assets/tutor/win-base/02-cmd-admin.jpg", cap: "看窗口里的最后一行，显示「操作成功完成」就好。" },
+  tip: "重启的是电脑，PS5 放着就行。等电脑右下角的 Tailscale 显示 Connected 再继续。",
+  why: "开了转发，电脑才好把外面发过来的连接转给 PS5。已经开过，就不用重复改注册表。",
   choices: [
-    { label: "跑完并重启了", next: "w3" },
-    { label: "这台电脑已经能转发", kind: "quiet", next: "w3" },
-    { label: "不会开管理员 CMD", kind: "quiet", next: "x-w2" }
+    { label: "看到操作成功，也重启电脑了", next: "w3" },
+    { label: "以前开过转发，跳过这步", kind: "quiet", next: "w3" },
+    { label: "管理员 CMD 在哪儿开？", kind: "quiet", next: "x-w2" }
   ]
 },
 
-"x-w2": { stage: "慢一点", phase: "run", title: "命令行怎么开",
-  body: ["开始菜单搜 cmd → 右键「命令提示符」→ 点「以管理员身份运行」→ 粘贴 → 回车。看到「操作成功完成。」就对了。"],
-  fig: { src: "assets/tutor/win-base/05-open-cmd-admin.jpg", cap: "图：开始菜单搜 cmd，右键选「以管理员身份运行」（示意图）" },
-  choices: [{ label: "回去试", next: "w2" }]
+"x-w2": { stage: "卡在这儿了", phase: "run", title: "点电脑的开始菜单，搜 cmd",
+  body: ["找到「命令提示符」，右键点它，选<b>以管理员身份运行</b>。弹窗点「是」。", "回上一页复制命令，粘进去按回车，看到「操作成功完成」就好啦。"],
+  fig: { src: "assets/tutor/win-base/05-open-cmd-admin.jpg", cap: "搜 cmd，右键点「以管理员身份运行」。" },
+  choices: [{ label: "窗口开好了，回去复制", next: "w2" }]
 },
 
-b2: { stage: "基站", step: 6, total: 15, kicker: "关键一步", phase: "run",
-  title: "把 PS5 的 IP 记下来", type: "input", field: "ip",
-  body: ["PS5 主界面 → 右上角齿轮（设置）→ <b>网络</b> → <b>查看连接状态</b>。", "找到 <b>IPv4 地址</b> 那一行（图里红圈），照着屏幕上的数字填进来就好，一个点一个点输。"],
-  fig: { src: "assets/tutor/android-base/06-ps5-ipv4.jpg", cap: "图：PS5「查看连接状态」，红圈里就是 IPv4 地址（示例值 192.168.1.224）" },
+b2: { stage: "家里那台", step: 6, total: 15, kicker: "看一下电视", phase: "run",
+  title: "把 PS5 的 IPv4 抄下来", type: "input", field: "ip",
+  body: ["PS5 右上角点齿轮 → <b>网络 → 查看连接状态</b>，看图里圈起来的「IPv4 地址」。", "照着那一行填，小数点也要带上。下面那行「默认网关」先不用管。"],
+  fig: { src: "assets/tutor/android-base/06-ps5-ipv4.jpg", cap: "红圈告诉你看哪一行。数字要抄自家 PS5 上的哦。" },
   label: "PS5 的 IPv4", placeholder: "192.168.1.224",
-  hint: "照着屏幕上的数字输就好，不用自己算网段，下一步会自动帮你生成",
-  why: "后面 PXPlay 和网段都要用这串 IP，填错一个数字就会连不上。",
+  hint: "填 PS5 上那一串就好，网段我帮你算。",
+  why: "后面我会用这串数字给你算网段。PXPlay 找主机也要用它，填完再对一眼就好。",
   choices: [{ label: "填好了，下一步", next: function (a) { return a.base === "Windows" ? "w1" : "aW"; } }]
 },
 
-aS: { stage: "基站", step: 8, total: 15, phase: "run",
-  title: "设置页点 Subnet routing",
-  body: ["往下翻，找到红圈里的 <b>Subnet routing</b>，点进去。"],
-  fig: { src: "assets/tutor/android-base/03-settings-subnet-routing.jpg", cap: "图：设置页，红圈是 Subnet routing" },
+aS: { stage: "家里那台", step: 8, total: 15, phase: "run",
+  title: "往下翻，点 Subnet routing",
+  body: ["还在刚才的设置页里，点图上圈起来的 <b>Subnet routing</b>，下一页会看到 Subnet routes。"],
+  fig: { src: "assets/tutor/android-base/03-settings-subnet-routing.jpg", cap: "往下滑，点圈里的 Subnet routing。" },
   choices: [
-    { label: "进去了", next: "aSub" },
-    { label: "找不到这一项", kind: "quiet", next: "x-settings" }
+    { label: "找到了，已点开", next: "aSub" },
+    { label: "没找到这行", kind: "quiet", next: "x-settings" }
   ]
 },
 
-"x-settings": { stage: "慢一点", phase: "run", title: "Subnet routing 在设置里的位置",
-  body: ["在 Tailnet lock 下面、Permissions 上面，大约页面中下部；把设置页往上滑一滑。"],
-  choices: [{ label: "回去找", next: "aS" }]
+"x-settings": { stage: "卡在这儿了", phase: "run", title: "再往下滑一点点",
+  body: ["有的版本把 <b>Subnet routing</b> 放在 Tailnet lock 下面、Permissions 上面。找这两行中间就好。"],
+  choices: [{ label: "回去找找", next: "aS" }]
 },
 
-aSub: { stage: "基站", step: 8, total: 15, phase: "run",
-  title: "点 Add route",
-  body: ["进到 Subnet routes 页面，往下看，红圈那个 <b>+ Add route</b> 点一下。", "最上面 Use Tailscale subnets 的开关不用动。"],
-  fig: { src: "assets/tutor/android-base/04-subnet-routes.jpg", cap: "图：Subnet routes 页面，红圈是 + Add route" },
+aSub: { stage: "家里那台", step: 8, total: 15, phase: "run",
+  title: "点下面的 Add route",
+  body: ["在 <b>Subnet routes</b> 这页往下看，点图里圈起来的 <b>+ Add route</b>。", "弹出输入框就对了。最上面的开关先放着。"],
+  fig: { src: "assets/tutor/android-base/04-subnet-routes.jpg", cap: "点 + Add route，会弹出填网段的框。" },
   choices: [
-    { label: "点了", next: "aR" },
-    { label: "页面里没有 Add route", kind: "quiet", next: "x-sub" }
+    { label: "输入框弹出来了", next: "aR" },
+    { label: "我这里没有 Add route", kind: "quiet", next: "x-sub" }
   ]
 },
 
-"x-sub": { stage: "慢一点", phase: "run", title: "Add route 在页面下半截",
-  body: ["标题 Advertised routes 下面就是 + Add route；没有的话，去应用商店把 Tailscale 更新到最新版再来。"],
-  choices: [{ label: "回去看", next: "aSub" }]
+"x-sub": { stage: "卡在这儿了", phase: "run", title: "找一下 Advertised routes",
+  body: ["小标题下面有个 <b>+ Add route</b>。滑到底也没有，就看看这台安卓手机的 Tailscale 能不能更新。"],
+  choices: [{ label: "回去看看", next: "aSub" }]
 },
 
-aR: { stage: "基站", step: 8, total: 15, kicker: "关键一步", phase: "run",
-  title: "复制网段，粘贴进弹窗", copynet: true,
-  body: ["网段已经按你的 PS5 IP 自动算好啦，把下面这串<b>复制</b>，粘贴到弹窗里就好。", "你填的 PS5：<b>{ip}</b>"],
-  fig: { src: "assets/tutor/android-base/05-add-route-dialog.jpg", cap: "图：弹窗里粘贴后点红圈里的 OK" },
+aR: { stage: "家里那台", step: 8, total: 15, kicker: "家里这台填网段", phase: "run",
+  title: "这个框，填下面算好的那一串", copynet: true,
+  body: ["你刚填的 PS5 地址是 <b>{ip}</b>。如果 PS5 的子网掩码是 255.255.255.0，下面的网段就能直接用。", "点<b>复制</b>，粘贴到刚才的框里，末尾的 <b>/24</b> 也要带上。点 OK。"],
+  fig: { src: "assets/tutor/android-base/05-add-route-dialog.jpg", cap: "粘贴 {net}，再点 OK。" },
   hint: "自动规则：PS5 的 IP 最后一段换成 0/24",
-  why: "网段告诉 Tailscale 你家这一整段设备都要能访问，.0/24 表示 192.168.1.1 到 192.168.1.254 这一整段。",
+  why: "家里这台要告诉 Tailscale，哪些地址能通过它找到。等会儿去 PXPlay 找 PS5，才单独填主机自己的地址。",
   choices: [
-    { label: "粘贴好，点过 OK 了", next: "b3a" },
-    { label: "网段和 IP 有什么区别？", kind: "quiet", next: "x-route" }
+    { label: "填好了，也点了 OK", next: "b3a" },
+    { label: "怎么跟刚才的 IP 不一样？", kind: "quiet", next: "x-route" }
   ]
 },
 
-"x-route": { stage: "慢一点", phase: "run", title: "IP 是一台，网段是一段",
-  body: ["PS5 的地址是 <b>{ip}</b>，串流软件填它。基站要填的是整段 <b>{net}</b>，最后带 /24。"],
-  choices: [{ label: "懂了，回去填", next: "aR" }]
+"x-route": { stage: "卡在这儿了", phase: "run", title: "看最后面带不带 /24 就好",
+  body: ["现在这个框填一整段，复制 <b>{net}</b>。", "等会儿 PXPlay 只找 PS5，填 <b>{ip}</b> 就行。两个地方用的数字我都给你放好了。"],
+  choices: [{ label: "明白啦，回去填", next: "aR" }]
 },
 
-w3: { stage: "基站", step: 8, total: 15, kicker: "关键一步", phase: "run",
-  title: "Windows：复制命令跑一下", copynet: true,
-  body: ["开始菜单搜 <b>PowerShell</b> → 右键「Windows PowerShell」→ 选<b>以管理员身份运行</b> → 粘贴下面这条命令，回车（网段已按你的 PS5 IP 自动生成）。"],
+w3: { stage: "家里那台", step: 8, total: 15, kicker: "电脑上加网段", phase: "run",
+  title: "复制这条命令，粘进 PowerShell", copynet: true,
+  body: ["点开始菜单，搜 <b>PowerShell</b>，右键选<b>以管理员身份运行</b>。", "PS5 的子网掩码是 255.255.255.0，就复制下面这条，粘进去按回车。要是掩码不同，先找我确认一下。"],
   cmdTpl: "tailscale up --advertise-routes={net}",
-  fig: { src: "assets/tutor/win-base/03-powershell-routes.jpg", cap: "图：管理员 PowerShell 里粘贴命令回车，没有报错就是成功（示意图，示例网段 192.168.1.0/24）" },
+  fig: { src: "assets/tutor/win-base/03-powershell-routes.jpg", cap: "图里是举例。你家这条命令的结尾应该是 {net}。" },
   hint: "自动规则：PS5 的 IP 最后一段换成 0/24",
-  why: "Windows 版没有 App 里的 Add route 按钮，只能在命令行宣告，效果一样。",
+  why: "安卓在软件里点 Add route。电脑这边跑完这条命令，也能把家里的网段加进去。",
   choices: [
-    { label: "跑完了", next: "b3a" },
-    { label: "不会开管理员 PowerShell", kind: "quiet", next: "x-ps" },
-    { label: "提示找不到命令", kind: "quiet", next: "x-w3" }
+    { label: "跑完了，去后台勾网段", next: "b3a" },
+    { label: "我找不到管理员 PowerShell", kind: "quiet", next: "x-ps" },
+    { label: "提示找不到 tailscale", kind: "quiet", next: "x-w3" }
   ]
 },
 
-"x-ps": { stage: "慢一点", phase: "run", title: "怎么打开管理员 PowerShell",
-  body: ["① 点任务栏的开始按钮（四个方块）；② 直接打字搜索 <b>PowerShell</b>；③ 在结果里右键「Windows PowerShell」（或「终端」）→ 点<b>以管理员身份运行</b>；④ 弹出「是否允许此应用对你的设备进行更改」点<b>是</b>；⑤ 窗口标题前面带「管理员」就对了。"],
-  choices: [{ label: "打开了，回去粘贴", next: "w3" }]
+"x-ps": { stage: "卡在这儿了", phase: "run", title: "在开始菜单搜 PowerShell",
+  body: ["右键点「Windows PowerShell」或「终端」，选<b>以管理员身份运行</b>。弹窗问你是否允许更改，点「是」。", "看窗口最上面，带「管理员」三个字就对啦。"],
+  choices: [{ label: "开好了，回去复制", next: "w3" }]
 },
 
-"x-w3": { stage: "慢一点", phase: "run", title: "找不到 tailscale 命令",
-  body: ["确认已经安装 Tailscale。重开管理员 PowerShell，还是提示找不到命令，就复制下面这条。它适用于安装在默认目录的电脑。"],
+"x-w3": { stage: "卡在这儿了", phase: "run", title: "电脑说找不到 tailscale？",
+  body: ["先确认 Tailscale 装好了，关掉刚才的 PowerShell，再用管理员身份打开。", "还是报错？如果你装在默认位置，试试下面这条，里面把软件放在哪儿也写上了。"],
   cmdTpl: '& "C:\\Program Files\\Tailscale\\tailscale.exe" up --advertise-routes={net}',
-  tip: "执行后到后台找这台电脑。提示路径不存在，就核对安装位置。",
-  choices: [{ label: "运行成功，去后台", next: "b3a" }, { label: "回去看原命令", kind: "quiet", next: "w3" }]
+  tip: "要是提示「路径不存在」，先看 Tailscale 装在哪个文件夹，别重复跑。",
+  choices: [{ label: "没报错了，去后台", next: "b3a" }, { label: "回去看上一条命令", kind: "quiet", next: "w3" }]
 },
 
-b3a: { stage: "基站", step: 9, total: 15, phase: "run",
-  title: "打开后台，点蓝色 Subnets 那台的三个点",
-  body: ["用任意设备（手机 / 电脑都行）打开后台（链接在下面），登录同一个账号。", "在设备列表找到带<b>蓝色 Subnets 标签</b>的那台（不一定是安卓，哪台都行）。", "<b>蓝色标签不用点</b>，点它右边那个 <b>⋯</b>（红圈）就好。"],
-  tip: "后台要用和 App 里<b>一样的方式</b>登录（App 用 GitHub，网页也点 GitHub；邮箱对邮箱），不然进的是另一个账号，会看不到设备。",
-  fig: { src: "assets/tutor/android-base/07-machines-list.jpg", cap: "图：Machines 列表，蓝色 Subnets 标签不用点，点红圈里的 ⋯" },
+b3a: { stage: "家里那台", step: 9, total: 15, phase: "run",
+  title: "找到家里那台，点它右边的三个点",
+  body: ["用手机或电脑点下面的链接，登刚才的 Tailscale 账号。", "在 Machines 列表里找<b>留在家里的那台</b>，名字旁边有蓝色 <b>Subnets</b>。", "点这一行最右边的三个点，菜单就出来啦。"],
+  tip: "列表里连设备都没有，就看看刚才用什么登录的。刚才点 GitHub，这里也点 GitHub。",
+  fig: { src: "assets/tutor/android-base/07-machines-list.jpg", cap: "看蓝色 Subnets 旁边，点这一行右边的三个点。" },
   links: [{ label: "打开 Tailscale 后台", sub: "login.tailscale.com/admin/machines", href: "https://login.tailscale.com/admin/machines" }],
-  why: "App 里 Add route 只是声明，后台点同意才真的放行。",
+  why: "前面只是把网段加上来，还要在后台勾一下，外面的设备才能用。",
   choices: [
-    { label: "点开了菜单", next: "b3b" },
-    { label: "找不到蓝色 Subnets 标签", kind: "quiet", next: "x-b3" }
+    { label: "看到菜单了", next: "b3b" },
+    { label: "我这里没有 Subnets", kind: "quiet", next: "x-b3" }
   ]
 },
 
-b3b: { stage: "基站", step: 9, total: 15, phase: "run",
+b3b: { stage: "家里那台", step: 9, total: 15, phase: "run",
   title: "点 Edit route settings",
-  body: ["弹出菜单里，点红下划线那项 <b>Edit route settings…</b>"],
-  fig: { src: "assets/tutor/android-base/08-machines-menu.jpg", cap: "图：菜单，红线标的是 Edit route settings…" },
+  body: ["看刚才打开的菜单，点图里划线的 <b>Edit route settings</b>，会弹出一小页设置。"],
+  fig: { src: "assets/tutor/android-base/08-machines-menu.jpg", cap: "点红线标出来的 Edit route settings。" },
   choices: [{ label: "点开了", next: "b3c" }]
 },
 
-b3c: { stage: "基站", step: 9, total: 15, phase: "run",
-  title: "勾上网段，点 Save",
-  body: ["窗口里 Subnet routes 下面，勾上你刚填的那个网段（红圈）。", "再点右下角红圈里的 <b>Save</b>。"],
-  fig: { src: "assets/tutor/android-base/09-approve-modal.jpg", cap: "图里是示例。你要勾的是 {net}，再点 Save" },
-  tip: "回到设备列表看到 <b>Subnets</b> 蓝标就生效了。",
+b3c: { stage: "家里那台", step: 9, total: 15, phase: "run",
+  title: "只勾你家这段，再点 Save",
+  body: ["在 Subnet routes 下面找 <b>{net}</b>，勾它前面的小方框。", "对一遍数字，点右下角的 <b>Save</b> 保存。"],
+  fig: { src: "assets/tutor/android-base/09-approve-modal.jpg", cap: "图里的数字是举例。你要勾的是 {net}，再点 Save。" },
+  tip: "拿不准存上没，就再打开一次 Edit route settings。刚才那行还勾着就好啦。",
   choices: [
-    { label: "点过 Save 了", next: function (a) { return a.base === "Windows" ? "w4" : "a3"; } },
-    { label: "找不到网段勾选框", kind: "quiet", next: "x-b3" }
+    { label: "保存好了", next: function (a) { return a.base === "Windows" ? "w4" : "a3"; } },
+    { label: "找不到这串数字", kind: "quiet", next: "x-b3" }
   ]
 },
 
-"x-b3": { stage: "慢一点", phase: "run", title: "看不到蓝色 Subnets 标签",
-  body: ["说明前面 Add route 那步没生效：回 App 里确认网段已经加进去（Subnet routes 页面能列出 192.168.x.0/24），后台刷新一下再看。蓝色标签就是「这台设备宣告了网段」。"],
-  choices: [{ label: "回去再试", next: "b3a" }]
+"x-b3": { stage: "卡在这儿了", phase: "run", title: "看一下网段加到哪台了",
+  body: ["安卓回 Subnet routes，找一下 <b>{net}</b>。用电脑的话，看刚才那条命令有没有报错。", "回后台刷新，认准家里那台的名字，别点成随身带的手机。"],
+  choices: [{ label: "回去再看一眼", next: "b3a" }]
 },
 
-a3: { stage: "基站", step: 10, total: 15, phase: "run",
-  title: "让手机一直醒着",
-  body: ["手机息屏后系统容易把后台关掉，Tailscale 一断，外面就连不上啦。跟着下面一步步放开省电限制就好。"],
+a3: { stage: "家里那台", step: 10, total: 15, phase: "run",
+  title: "手机可以黑屏，Tailscale 别掉线",
+  body: ["有些安卓手机一锁屏，就把后台的软件关了。咱们给 Tailscale 单独放开省电限制。"],
   numbered: true,
   bullets: [
-    { icon: "check", text: "打开手机<b>设置</b>（下拉通知栏里的齿轮也行）" },
-    { icon: "check", text: "找到<b>应用</b>或<b>应用管理</b>，点进去" },
-    { icon: "check", text: "在列表里找 <b>Tailscale</b>（找不到就在顶部搜索框搜名字）" },
-    { icon: "check", text: "点进它的<b>应用信息</b>，找<b>电池</b>或<b>省电策略</b>" },
-    { icon: "check", text: "选<b>无限制 / 不限制 / 允许后台活动</b>（不同手机叫法不同）" },
-    { icon: "check", text: "回到应用信息页，把<b>自启动</b>（或「允许后台运行」）打开" },
-    { icon: "check", text: "再回到<b>最近任务</b>界面，把 Tailscale 的卡片下拉/长按锁定，防止被系统清掉" },
-    { icon: "check", text: "最后回到 Tailscale 看一眼，开关还是 <b>Connected</b> 就对了" }
+    { icon: "check", text: "打开手机的<b>设置</b>。" },
+    { icon: "check", text: "点「应用」或「应用管理」。" },
+    { icon: "check", text: "在上面搜 <b>Tailscale</b>，点它的名字。" },
+    { icon: "check", text: "进「应用信息」，找「电池」或「省电策略」。" },
+    { icon: "check", text: "选「无限制」「不限制」或「允许后台活动」，有哪项就用哪项。" },
+    { icon: "check", text: "退回去看看有没有「自启动」，有就打开。" },
+    { icon: "check", text: "打开最近任务，长按或下拉 Tailscale 的卡片，能锁定的话就锁上。" },
+    { icon: "check", text: "回 Tailscale 看一眼，还有 <b>Connected</b> 就好。" }
   ],
-  tip: "长期放着，别带出门。它一休眠，你在外面立刻断。",
-  why: "安卓省电会掐掉后台网络，Tailscale 掉线后整条链路就断了，所以要把电池限制关掉。",
-  choices: [{ label: "设好了", next: "v0" }, { label: "手机没这个选项", kind: "quiet", next: "v0" }]
+  tip: "让这台手机留在家里，锁屏过一会儿，再用另一台看它还在不在线。",
+  why: "如果每次锁屏没多久外面就断，先查这台手机的省电设置。",
+  choices: [{ label: "设好了", next: "v0" }, { label: "我手机上没有这个选项", kind: "quiet", next: "v0" }]
 },
 
-v0: { stage: "基站", step: 10, total: 15, kicker: "这一段收尾", phase: "run",
-  title: "基站这边齐了",
-  body: ["Tailscale 在线、网段已批准、PS5 的 IP 记下了，这就够了。"],
+v0: { stage: "家里那台", step: 10, total: 15, kicker: "换设备之前", phase: "run",
+  title: "家里这边，再看三眼就好",
+  body: ["这三样都对上了，就换到真正拿来玩游戏的手机或平板。"],
   bullets: [
-    { icon: "check", text: "Tailscale 是 <b>Connected</b>，设备列表有绿点" },
-    { icon: "check", text: "后台那条网段是 <b>Approved</b>" },
-    { icon: "check", text: "PS5 的 IP：<b>{ip}</b>" }
+    { icon: "check", text: "家里那台的 Tailscale 显示 <b>Connected</b>，列表里有绿点。" },
+    { icon: "check", text: "后台点回去看，<b>{net}</b> 这行还勾着。" },
+    { icon: "check", text: "PS5 现在的 IPv4 是 <b>{ip}</b>，等会儿复制给 PXPlay 用。" }
   ],
   folds: [
-    { q: "为什么非要这么绕？", a: "索尼要求第一次连接两台设备在同一个 WiFi，人在外地做不到。Tailscale 在你家网络和外面设备之间拉一条隐形网线，能装软件的那台设备当基站，把你家网段的大门打开。不花钱、不用公网 IP。" },
-    { q: "连不上先查什么？", a: "先核对 PS5 地址和批准的网段，再看配对码是否过期。临时关掉加速器，换手机流量再试一次。" }
+    { q: "为什么家里还要留一台？", a: "你在外面点连接，家里那台会帮你把连接转给 PS5。用这套办法，家里不用另外申请公网 IP。" },
+    { q: "家里都弄好了，还是连不上？", a: "先对 PS5 的 IPv4 和后台勾的网段。如果还卡在配对，就重新拿个码。已经配好了，关掉其他加速器，换手机流量再试。" }
   ],
   choices: [
-    { label: "去连手机", next: function (a) { return a.who === "friend" ? "f0" : "c0"; } },
-    { label: "有一步没做成", kind: "quiet", next: "t0" }
+    { label: "都对了，去弄玩游戏的那台", next: function (a) { return a.who === "friend" ? "f0" : "c0"; } },
+    { label: "有一步没弄好", kind: "quiet", next: "t0" }
   ]
 },
 
-w4: { stage: "基站", step: 10, total: 15, phase: "run",
-  title: "让电脑不要睡着",
-  body: ["设置 → 系统 → <b>电源和电池</b> → 屏幕和睡眠 →「使我的设备在以下时间后进入睡眠状态」改成 <b>从不</b>。笔记本会有「接通电源时 / 使用电池时」两栏，都改成从不。"],
-  fig: { src: "assets/tutor/win-base/04-power-sleep.jpg", cap: "图：设置 → 系统 → 电源和电池，把睡眠改成「从不」（示意图）" },
-  tip: "笔记本记得插着电，合盖的话把「合盖时」也设成不采取任何操作。",
-  why: "电脑一睡眠，Tailscale 就掉线，你在外面立刻连不上。",
+w4: { stage: "家里那台", step: 10, total: 15, phase: "run",
+  title: "电脑屏幕可以关，别让它睡着",
+  body: ["电脑点「设置 → 系统 → 电源和电池 → 屏幕和睡眠」。找<b>让设备进入睡眠状态</b>，把「接通电源时」改成<b>从不</b>。", "笔记本记得插上电。要用电池一直开着的话，再改「使用电池时」那一栏。"],
+  fig: { src: "assets/tutor/win-base/04-power-sleep.jpg", cap: "找「睡眠」那一行，选「从不」。" },
+  tip: "笔记本合上盖子也会睡。想合盖用，就把「关闭盖子时」改成「不采取任何操作」。",
+  why: "人在外面，电脑睡着了就没法帮你连 PS5 啦。",
   choices: [
-    { label: "设好了", next: "v0" },
-    { label: "还是连不上，放行防火墙", kind: "quiet", next: "wF" }
+    { label: "改好了", next: "v0" },
+    { label: "都设过了，想看看防火墙", kind: "quiet", next: "wF" }
   ]
 },
 
-wF: { stage: "基站", step: 10, total: 15, phase: "run",
-  title: "Windows：放行防火墙（可选）",
-  body: ["后台批准了还连不上，多半是 Windows 防火墙拦了 Tailscale。管理员 PowerShell 粘贴下面这条，回车即可。"],
+wF: { stage: "家里那台", step: 10, total: 15, phase: "run",
+  title: "确定是防火墙拦住了吗？",
+  body: ["这步可以跳过。先看 Tailscale 有没有连上、网段有没有勾。", "确认是 Windows 防火墙拦住了，再用管理员 PowerShell 跑下面这条。它会允许 Tailscale 在所有网络配置下接收入站连接。"],
   cmd: 'netsh advfirewall firewall add rule name="Tailscale" dir=in action=allow program="C:\\Program Files\\Tailscale\\tailscaled.exe" enable=yes profile=any',
-  tip: "看到「确定。」就是加好了。",
+  tip: "看到「确定。」就是加好了。防火墙本身不用关。",
   choices: [
-    { label: "加好了，回去", next: "w4" },
+    { label: "加好了，回上一页", next: "w4" },
     { label: "还是连不上", kind: "quiet", next: "t0" }
   ]
 },
 
 /* ---------- 接收端 ---------- */
-c0: { stage: "接收端", step: 11, total: 15, kicker: "最后一段", phase: "run",
-  title: "你拿什么连？", body: ["第一次注册记得在家里、PS5 旁边做哦，之后出门才能连。"], layout: "grid",
+c0: { stage: "玩游戏这台", step: 11, total: 15, kicker: "轮到玩游戏这台啦", phase: "run",
+  title: "现在换到你带出门的那台", body: ["家里那台放着就好。拿起平时玩游戏的手机或平板，趁还在 PS5 旁边，先配一次对。"], layout: "grid",
   choices: [
-    { label: "安卓手机", sub: "PXPlay", icon: "android", set: { client: "安卓" }, next: "c1" },
-    { label: "iPhone / iPad", sub: "要外区账号", icon: "phone", set: { client: "iOS" }, next: "i1" },
+    { label: "安卓手机或平板", sub: "用 PXPlay 手动连", icon: "android", set: { client: "安卓" }, next: "c1" },
+    { label: "iPhone 或 iPad", sub: "先看 App Store 里能不能下载", icon: "phone", set: { client: "iOS" }, next: "i1" },
   ]
 },
 
-c1: { stage: "接收端", step: 11, total: 15, phase: "run",
-  title: "装 PXPlay 和 Tailscale", body: ["安卓可以在 Google Play 买 PXPlay，也可以找我要（给个好评就好）；装不上的话下面有免费替代。这台手机如果还没装 Tailscale，下面也有链接，和基站用同一个 App。"],
+c1: { stage: "玩游戏这台", step: 11, total: 15, phase: "run",
+  title: "安卓上要装两个软件", body: ["<b>Tailscale</b> 帮你连回家，<b>PXPlay</b> 用来看画面、玩游戏。装过的就不用再下啦。", "PXPlay 可以去 Google Play 买，也可以找我要，给个好评就行。装不上，下面还有免费的可以试。"],
   downloads: [
     { label: "Google Play · PXPlay", sub: "需外网环境", tag: "正版", icon: "android", href: "https://play.google.com/store/apps/details?id=psplay.grill.com" },
     { label: "Chiaki-ng · 免费替代", sub: "开源，功能少一些", tag: "免费", icon: "download", href: "https://github.com/streetpea/chiaki-ng/releases" },
     { label: "Tailscale · 接收端没装先下", sub: "官方 Android APK，和基站同一个 App", tag: "官方", icon: "download", href: APK }
   ],
-  why: "官方 App 异地用不了，因为它靠 PSN 找主机；PXPlay 可以直接填 IP，所以远程都用它。",
-  choices: [{ label: "装好了", next: "cW" }]
+  why: "下面带你用 PXPlay，因为它能手动填 PS5 的地址，截图和按钮也都按它来讲。",
+  choices: [{ label: "两个都有了", next: "cW" }]
 },
 
 /* 安卓接收端：打开 → Log in → 登录同账号 → 设置 → 开使用子网 */
 
-cW: { stage: "接收端", step: 12, total: 15, phase: "run",
-  title: "打开 Tailscale，点 Log in",
-  body: ["接收端第一次打开也是欢迎页，点中间蓝色的 <b>Log in</b>（红圈），就会跳到登录页啦。"],
-  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "图：Welcome to Tailscale，红圈是 Log in 按钮" },
+cW: { stage: "玩游戏这台", step: 12, total: 15, phase: "run",
+  title: "先打开 Tailscale",
+  body: ["在这台安卓设备上点蓝色的 <b>Log in</b>。已经能看到设备列表就选第二项。"],
+  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "点蓝色的 Log in，登家里那台用的账号。" },
   choices: [
-    { label: "点了，到登录页了", next: "c2" },
-    { label: "已经登录过了 / 没有这个画面", kind: "quiet", next: "cS" }
+    { label: "看到登录页了", next: "c2" },
+    { label: "已经登过了，去看开关", kind: "quiet", next: "cS" }
   ]
 },
 
 /* 安卓接收端：登录后开「使用子网」 */
-cS: { stage: "接收端", step: 12, total: 15, phase: "run",
-  title: "登录后，点右上角橙色图标",
-  body: ["登录完回到主界面：左上角开关打开，下面显示 <b>Connected</b>（没连就点一下开关）。", "然后点右上角<b>箭头指的橙色图标</b>进设置。"],
-  fig: { src: "assets/tutor/android-client/03-connected-settings.jpg", cap: "图：登录后的主界面，箭头指右上角要点的橙色图标（进设置）" },
-  tip: "登录后的主界面和设备列表，右上角都有这个图标。",
+cS: { stage: "玩游戏这台", step: 12, total: 15, phase: "run",
+  title: "先连上，再点右上角的图标",
+  body: ["打开左上角的开关，下面写着 <b>Connected</b> 就好。", "点图里箭头指的橙色图标，进去看设置。"],
+  fig: { src: "assets/tutor/android-client/03-connected-settings.jpg", cap: "点箭头指的橙色图标，进设置。" },
+  tip: "现在还在 Tailscale 里，等配对的时候才开 PXPlay。",
   choices: [
-    { label: "进设置了", next: "cS2" },
-    { label: "找不到齿轮 / 没反应", kind: "quiet", next: "x-cS" }
+    { label: "进到设置了", next: "cS2" },
+    { label: "右上角没找到，或点不动", kind: "quiet", next: "x-cS" }
   ]
 },
 
-"x-cS": { stage: "慢一点", phase: "run", title: "齿轮在右上角",
-  body: ["登录后的主界面右上角就是齿轮；点不动就把 App 划掉重启，再登录一次。"],
-  choices: [{ label: "回去找", next: "cS" }]
+"x-cS": { stage: "卡在这儿了", phase: "run", title: "先回到 Tailscale 首页",
+  body: ["在能看到设备列表的那页，找右上角的头像或齿轮。点了没反应，退出软件再打开看看。"],
+  choices: [{ label: "回去找找", next: "cS" }]
 },
 
-cS2: { stage: "接收端", step: 13, total: 15, phase: "run",
-  title: "点 Subnet routing",
-  body: ["在设置页往下找，点红圈里的 <b>Subnet routing</b>。"],
-  fig: { src: "assets/tutor/android-client/01-settings-subnet-routing.jpg", cap: "图：Settings 页，红圈是 Subnet routing" },
+cS2: { stage: "玩游戏这台", step: 13, total: 15, phase: "run",
+  title: "在设置里找 Subnet routing",
+  body: ["往下滑一点，点图里圈起来的 <b>Subnet routing</b>。"],
+  fig: { src: "assets/tutor/android-client/01-settings-subnet-routing.jpg", cap: "在 Settings 里点 Subnet routing。" },
   choices: [
-    { label: "进去了", next: "cS3" },
-    { label: "找不到这一项", kind: "quiet", next: "x-cS2" }
+    { label: "点开了", next: "cS3" },
+    { label: "找了一圈也没有", kind: "quiet", next: "x-cS2" }
   ]
 },
 
-"x-cS2": { stage: "慢一点", phase: "run", title: "Subnet routing 在设置里的位置",
-  body: ["有些版本在 Tailnet lock 下面。安卓默认接收子网路由，找不到开关时，确认 Connected 和后台网段已批准就可以继续。"],
-  choices: [{ label: "已经连上，继续配对", next: "c4" }, { label: "回去找", kind: "quiet", next: "cS2" }]
+"x-cS2": { stage: "卡在这儿了", phase: "run", title: "没有这项也别急",
+  body: ["有的版本放在 Tailnet lock 下面。还找不到就看两处，手机上显示 Connected，后台已经勾了 <b>{net}</b>。", "安卓通常默认就能用家里的网段，这两处都对了，可以接着配对。"],
+  choices: [{ label: "都对了，去配对", next: "c4" }, { label: "我再找找", kind: "quiet", next: "cS2" }]
 },
 
-cS3: { stage: "接收端", step: 13, total: 15, phase: "run",
-  title: "打开 Use Tailscale subnets",
-  body: ["把最上面 <b>Use Tailscale subnets</b> 点开（图里红圈），变成蓝色就好啦。", "下面的 <b>Add route 不用点</b>哦——那是基站要做的，接收端只开上面这个开关就好。"],
-  fig: { src: "assets/tutor/android-client/02-use-subnets.jpg", cap: "图：Subnet routes 页，红圈是 Use Tailscale subnets，下面的 Add route 不用碰" },
-  why: "基站把家里的网段宣告出来了，接收端点这个开关表示「我要用这些网段」，流量才会交给基站。",
+cS3: { stage: "玩游戏这台", step: 13, total: 15, phase: "run",
+  title: "只开最上面这个开关",
+  body: ["把 <b>Use Tailscale subnets</b> 打开，看到开关变蓝就好。", "下面的 Add route，刚才家里那台已经加过了。这里不用再加一次。"],
+  fig: { src: "assets/tutor/android-client/02-use-subnets.jpg", cap: "打开 Use Tailscale subnets，下面那项不用动。" },
+  why: "家里那台负责把网段加上来。现在打开这个开关，玩游戏的手机就能用这个网段去找 PS5。",
   choices: [
-    { label: "打开了", next: "c4" },
-    { label: "开关点不开", kind: "quiet", next: "x-cS3" }
+    { label: "开好了", next: "c4" },
+    { label: "这个开关点不开", kind: "quiet", next: "x-cS3" }
   ]
 },
 
-"x-cS3": { stage: "慢一点", phase: "run", title: "开关打不开",
-  body: ["先确认已经登录同一个账号；登好再回来开这个开关。打不开时退出 App 重进一次。"],
-  choices: [{ label: "回去试", next: "cS3" }]
+"x-cS3": { stage: "卡在这儿了", phase: "run", title: "先看看两台登的是谁的账号",
+  body: ["自己玩的话，两台都用刚才那个 Tailscale 账号。确认登对了，退出软件再打开一次，看看开关能不能点。"],
+  choices: [{ label: "回去试试", next: "cS3" }]
 },
 
-i1: { stage: "接收端", step: 11, total: 15, phase: "run",
-  title: "iPhone：在外区商店下 Tailscale 和 PXPlay",
-  body: ["国区 App Store 没有 Tailscale，也没有 PXPlay，要用<b>美区或港区</b>的 Apple ID 去下。", "自己有外区账号就用自己的；没有的话可以联系我拿一个，<b>账号不免费</b>（QQ 2143742498）。"],
+i1: { stage: "玩游戏这台", step: 11, total: 15, phase: "run",
+  title: "苹果先去 App Store 找这两个软件",
+  body: ["先搜 <b>Tailscale</b> 和 <b>PXPlay</b>。都装好了就往下走，搜不到再看下面怎么换商店。", "有自己的美区或港区账号就用自己的。需要找我买的话，QQ 2143742498，账号单独收费。"],
   bullets: [
-    { icon: "check", text: "打开 App Store，点右上角<b>头像</b>，滑到最下面点<b>退出登录</b>" },
-    { icon: "check", text: "用<b>美区或港区 Apple ID</b> 登录 App Store（只在 App Store 里登）" },
-    { icon: "check", text: "在 App Store 搜 <b>Tailscale</b>，下载安装" },
-    { icon: "check", text: "再搜 <b>PXPlay</b>，购买并下载（解锁版，要花钱）" },
-    { icon: "check", text: "两个都装好后，切回<b>自己的 Apple ID</b> 就行" }
+    { icon: "check", text: "打开 App Store，点右上角头像，滑到最下面点「退出登录」。" },
+    { icon: "check", text: "在 App Store 里登录自己的美区或港区 Apple 账号。" },
+    { icon: "check", text: "搜 <b>Tailscale</b>，点下载。" },
+    { icon: "check", text: "再搜 <b>PXPlay</b>。解锁版要付费，先看清价格。" },
+    { icon: "check", text: "两个都装好，回 App Store 换回平时用的账号。" }
   ],
-  tip: "千万记得：只在 App Store 里换账号，别去「设置 → iCloud」登录，会锁机的。没有外区账号可以找我买一个（不免费的）。",
-  why: "iOS 只能从 App Store 装软件，所以得先换成外区商店；Tailscale 和 PXPlay 国区都没有。",
+  tip: "只在 App Store 里换账号。手机「设置」里的 iCloud 留着自己的，别往里登别人的账号。",
+  why: "不同地区的 App Store 能搜到的软件可能不一样。装好了就不用为了这一步换账号。",
   choices: [
     { label: "两个都装好了", next: "iW" },
-    { label: "没有外区账号 / 不会换", kind: "quiet", next: "x-i1" }
+    { label: "没有外区账号，或者不会换", kind: "quiet", next: "x-i1" }
   ]
 },
 
-"x-i1": { stage: "慢一点", phase: "run", title: "没有美区/港区账号怎么办",
-  body: ["自己在 App Store 里注册外区账号比较麻烦，可以直接联系我 <b>QQ 2143742498</b> 拿一个美区/港区账号，<b>不免费</b>，按个卖。", "拿到后按上一页第 1~3 步操作，只在 App Store 里登录，千万别碰 iCloud。"],
-  choices: [{ label: "回去照着做", next: "i1" }]
+"x-i1": { stage: "卡在这儿了", phase: "run", title: "只换 App Store 里的账号",
+  body: ["打开 App Store，点右上角头像，滑到底退出，换你自己的美区或港区账号登录。", "手上没有的话也可以找我，<b>QQ 2143742498</b>。外区账号单独卖，按个收费。iCloud 不用动。"],
+  choices: [{ label: "知道了，回去下载", next: "i1" }]
 },
 
-iW: { stage: "接收端", step: 12, total: 15, phase: "run",
-  title: "iPhone：打开 Tailscale，点 Log in",
-  body: ["第一次打开是这个欢迎页：点中间蓝色的 <b>Log in</b> 按钮（红圈），才会跳到登录页。"],
-  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "图：Welcome to Tailscale 欢迎页，红圈是 Log in 按钮" },
+iW: { stage: "玩游戏这台", step: 12, total: 15, phase: "run",
+  title: "打开 Tailscale，点 Log in",
+  body: ["第一次打开，点中间蓝色的 <b>Log in</b>。已经能看到设备列表，就点下面第二项。"],
+  fig: { src: "assets/tutor/android-base/00-welcome-login.jpg", cap: "第一次打开，点红圈里的 Log in。" },
   choices: [
-    { label: "点了，到登录页了", next: "iL" },
-    { label: "已经登录过了 / 没有这个画面", kind: "quiet", next: "iS" }
+    { label: "看到登录页了", next: "iL" },
+    { label: "我已经登录过了", kind: "quiet", next: "iS" }
   ]
 },
 
-iL: { stage: "接收端", step: 12, total: 15, phase: "run",
-  title: "iPhone：登同一个账号",
-  body: ["登录方式和基站一样，要登<b>同一个账号</b>哦，这样才看得到家里那台基站。"],
-  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：登录页，和基站登同一个账号" },
-  tip: "登录后如果弹出「添加 VPN 配置」，点允许；顶部状态栏出现 <b>VPN</b> 图标才算连上，没出现就回首页把开关打开。",
+iL: { stage: "玩游戏这台", step: 12, total: 15, phase: "run",
+  title: "用家里那台的账号登录",
+  body: ["比如刚才电脑点 GitHub 登录，这里也点 GitHub，选同一个账号。登好看看列表里有没有家里那台。"],
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "家里那台点哪个按钮登录，这台也点那个。" },
+  tip: "弹出「添加 VPN 配置」时点允许。回到 Tailscale，看左上角开关有没有打开，下面有没有 Connected。",
   choices: [
-    { label: "登录了", next: "iS" },
-    { label: "看不到基站", kind: "quiet", next: "x-c2" }
+    { label: "看到家里那台了", next: "iS" },
+    { label: "列表里找不到它", kind: "quiet", next: "x-c2" }
   ]
 },
 
-c2: { stage: "接收端", step: 12, total: 15, phase: "run",
-  title: "登同一个账号", body: ["登录方式和基站一样，要登<b>同一个账号</b>哦，这样才看得到家里那台基站。"],
-  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "图：登录页，和基站登同一个账号" },
+c2: { stage: "玩游戏这台", step: 12, total: 15, phase: "run",
+  title: "还记得刚才用哪个账号登的吗？", body: ["自己玩的话，这台和家里那台登<b>同一个 Tailscale 账号</b>。登好看看设备列表，里面应该有家里那台。"],
+  fig: { src: "assets/tutor/android-base/01-login.jpg", cap: "和家里那台用同一个账号。" },
   choices: [
-    { label: "登录了", next: "cS" },
-    { label: "看不到基站", kind: "quiet", next: "x-c2" }
+    { label: "看到了", next: "cS" },
+    { label: "列表里找不到它", kind: "quiet", next: "x-c2" }
   ]
 },
 
-"x-c2": { stage: "慢一点", phase: "run", title: "先确认是同一个账号",
-  body: ["同一个邮箱 / GitHub 登进去，基站那台要有绿色在线点。"],
-  choices: [{ label: "回去看", next: function (a) { return a.client === "iOS" ? "iL" : "c2"; } }]
+"x-c2": { stage: "卡在这儿了", phase: "run", title: "先对一下两台的账号",
+  body: ["两边用的邮箱一样吗？刚才点的是 GitHub 还是别的登录按钮？", "登对以后再看看家里那台，名字旁边有绿点才说明它在线。"],
+  choices: [{ label: "回去看一眼", next: function (a) { return a.client === "iOS" ? "iL" : "c2"; } }]
 },
 
-iS: { stage: "接收端", step: 13, total: 15, phase: "run",
-  title: "iPhone：打开「使用子网」",
-  body: ["Tailscale → 右上角头像 / 设置 → 点 <b>Subnet Routing</b>（图里中间那行）→ 把<b>使用子网 / Use subnets</b>打开。", "<b>Add route 不用点</b>哦，那是基站要做的。"],
-  fig: { src: "assets/tutor/ios-client/04-settings-subnet.jpg", cap: "图：iOS 的 Tailscale 设置页，点 Subnet Routing" },
-  tip: "iOS 默认接收子网路由。没看到开关，确认 Connected 和后台批准的网段就可以继续。",
+iS: { stage: "玩游戏这台", step: 13, total: 15, phase: "run",
+  title: "看看「使用子网」开了没",
+  body: ["点 Tailscale 右上角头像或设置，进 <b>Subnet Routing</b>，打开「使用子网 / Use subnets」。", "下面的 Add route 留着就好，家里那台已经加过啦。"],
+  fig: { src: "assets/tutor/ios-client/04-settings-subnet.jpg", cap: "在苹果设备上找 Subnet Routing 这一行。" },
+  tip: "苹果设备一般默认就能用子网。没有开关的话，先看手机有没有 Connected，再看后台勾没勾 <b>{net}</b>。",
   choices: [
-    { label: "已打开或默认接收，继续", next: "c4" },
-    { label: "找不到这个选项", kind: "quiet", next: "x-c3" }
+    { label: "开好了，去配对", next: "c4" },
+    { label: "我没看到这个开关", kind: "quiet", next: "x-c3" }
   ]
 },
 
-"x-c3": { stage: "慢一点", phase: "run", title: "iOS 入口在右上角头像",
-  body: ["Tailscale 首页右上角点头像或设置，找 Subnet routing。有开关就打开，没看到时 iOS 默认接收子网。"],
-  choices: [{ label: "已连接，继续配对", next: "c4" }, { label: "回去看图", kind: "quiet", next: "iS" }]
+"x-c3": { stage: "卡在这儿了", phase: "run", title: "找不到开关，也可以先试",
+  body: ["从 Tailscale 首页右上角的头像进去，找 Subnet routing。没有这一行，确认已经 Connected、后台也勾了网段，就先去配对。"],
+  choices: [{ label: "都对了，去配对", next: "c4" }, { label: "回去再看看图", kind: "quiet", next: "iS" }]
 },
 
-c4: { stage: "接收端", step: 14, total: 15, phase: "run",
-  title: "注册 PS5（8 位码）",
-  body: ["这一步其实很简单：手机和 PS5 连<b>同一个 WiFi</b>（同一个路由器）就好，手机先别用流量。", "之前已经用 PXPlay 注册过这台 PS5 的话，直接点下面「已经注册过了」跳过就行。"],
+c4: { stage: "玩游戏这台", step: 14, total: 15, phase: "run",
+  title: "去 PS5 拿个 8 位码，填到 PXPlay 里",
+  body: ["第一次配对，先用家里的 WiFi，手机流量等会儿再开。", "以前已经用这台设备配过对，PXPlay 里也有这台 PS5，就选第二项，直接去试远程。"],
   bullets: [
-    { icon: "check", text: "手机连上家里的 WiFi，跟 PS5 是同一个路由器" },
-    { icon: "check", text: "打开 PXPlay，点主界面的 <b>REGISTER</b>（注册主机）" },
-    { icon: "check", text: "PS5 主界面 → 设置 → 系统 → 远程游玩 → <b>关联设备</b>，屏幕会出现 8 位配对码" },
-    { icon: "check", text: "把这 8 位数字填进 PXPlay，点 <b>OK / 确认</b>" },
-    { icon: "check", text: "如果提示 <b>not found</b>：点 YES，手动填 PS5 的 IP：<b>{ip}</b>" },
-    { icon: "check", text: "等它配对完成，主机就会出现在列表里" }
+    { icon: "check", text: "手机连家里的 WiFi，PS5 插网线也行，接同一个路由器就好。" },
+    { icon: "check", text: "打开 PXPlay，点 <b>REGISTER</b>，选 PS5。" },
+    { icon: "check", text: "拿手柄点「设置 → 系统 → 远程游玩 → <b>关联设备</b>」。电视上会出现 8 位数字。" },
+    { icon: "check", text: "把这 8 位数字填进 PXPlay，点 <b>OK</b> 或「确认」。" },
+    { icon: "check", text: "如果提示 <b>not found</b>，点 YES，手动填 <b>{ip}</b>。" },
+    { icon: "check", text: "回到 PXPlay，主机列表里多出这台 PS5，就配好啦。" }
   ],
-  tip: "码只有几分钟有效，过期回 PS5 重新点「关联设备」。",
-  why: "第一次配对要和 PS5 在同一个局域网，这是索尼的限制；配对成功后出门才能用远程连接。",
+  tip: "码过期了没关系，回 PS5 再点一次「关联设备」，用新的 8 位码。",
+  why: "第一次在家配好，以后出门就能点已经存好的主机，省得再回家看配对码。",
   folds: [
-    { q: "注册失败怎么排？", a: "① 码过期重拿；② 手机要和 PS5 同 WiFi；③ PXPlay 清除数据再来；④ 还不行用手动注册，填 PSN 账号 ID。" }
+    { q: "8 位码没输错，怎么还配不上？", a: "回 PS5 再点一次「关联设备」，换新码。两台接同一个路由器。还搜不到就点手动注册，填 PS5 的地址和自己的账号信息。" }
   ],
   choices: [
-    { label: "配对成功", next: function (a) { return a.client === "iOS" ? "iP1" : "c5a"; } },
-    { label: "已经注册过了，跳过", kind: "quiet", next: function (a) { return a.client === "iOS" ? "iP1" : "c5a"; } },
-    { label: "配对失败", kind: "quiet", next: "x-c4" }
+    { label: "列表里有我的 PS5 了", next: function (a) { return a.client === "iOS" ? "iP1" : "c5a"; } },
+    { label: "以前配过了，跳过这步", kind: "quiet", next: function (a) { return a.client === "iOS" ? "iP1" : "c5a"; } },
+    { label: "输完码还是配不上", kind: "quiet", next: "x-c4" }
   ]
 },
 
-"x-c4": { stage: "慢一点", phase: "run", title: "配对失败，按顺序排",
-  body: ["回 PS5 重新点「关联设备」拿新码；确认在同一 WiFi；PXPlay 设置里清除数据再来。"],
-  choices: [{ label: "再试一次", next: function (a) { return a.who === "local" ? "l3" : (a.who === "friend" ? "f4" : "c4"); } }]
+"x-c4": { stage: "卡在这儿了", phase: "run", title: "先换个新码试一下",
+  body: ["在家配对时，手机连家里的 WiFi。PS5 插网线也可以，接同一个路由器就行。", "再点「关联设备」拿新码。还是提示找不到，就选手动注册，填 PS5「设置 → 网络 → 查看连接状态」里的 <b>IPv4 地址</b>。"],
+  choices: [{ label: "再配一次", next: function (a) { return a.who === "local" ? "l3" : (a.who === "friend" ? "f4" : "c4"); } }]
 },
 
-c5a: { stage: "接收端", step: 15, total: 15, phase: "run",
-  title: "回到 PXPlay 主页，点远程连接",
-  body: ["注册好之后，回到 PXPlay 的主页面（蓝底、有「本地连接」「远程连接」两个按钮的那页）。", "点下面红圈里的 <b>远程连接</b>。"],
-  fig: { src: "assets/tutor/android-client/04-main-remote.jpg", cap: "图：PXPlay 主页面，红圈是「远程连接」" },
-  why: "本地连接只在同一个 WiFi 下用；在外面玩要用远程连接。",
+c5a: { stage: "玩游戏这台", step: 15, total: 15, phase: "run",
+  title: "打开 PXPlay，点「远程连接」",
+  body: ["回到蓝色主页，找到「本地连接」和「远程连接」两个按钮。", "这次要试出门能不能玩。手机关 WiFi，开流量，确认 Tailscale 还连着，再点<b>远程连接</b>。"],
+  fig: { src: "assets/tutor/android-client/04-main-remote.jpg", cap: "点红圈里的「远程连接」。" },
+  why: "一直连着家里的 WiFi，就算玩得了，也还没试过人在外面能不能连。",
   choices: [
-    { label: "点了，弹出输入框", next: "c5b" },
-    { label: "页面不一样 / 没反应", kind: "quiet", next: "x-c5" }
+    { label: "弹出填地址的框了", next: "c5b" },
+    { label: "我这页跟图上不一样", kind: "quiet", next: "x-c5" }
   ]
 },
 
-"x-c5": { stage: "慢一点", phase: "run", title: "主页面长这样",
-  body: ["PXPlay 打开后是蓝色主页，中间有「本地连接」和「远程连接」两个按钮；没有的话退出重开一次。"],
-  choices: [{ label: "回去看", next: "c5a" }]
+"x-c5": { stage: "卡在这儿了", phase: "run", title: "先看看 PXPlay 里有没有这台 PS5",
+  body: ["回到主页，点配过对的主机，找「远程连接」。没有主机就先回去配对。只是按钮没出来，退出 PXPlay 再打开看看。"],
+  choices: [{ label: "回去看看", next: "c5a" }]
 },
 
-c5b: { stage: "接收端", step: 15, total: 15, phase: "run",
-  title: "把之前填的 IP 复制进去", copyip: true,
-  body: ["会弹出一个框：「如果要通过网络玩游戏，请输入 PlayStation 的 IP 或路由器的公共 IP」。", "点下面<b>复制</b>，把第 6 步你填的那个 IPv4 粘进去就好（<b>不带 /24</b>，网段才带），再点红圈里的 <b>确定</b>。"],
-  fig: { src: "assets/tutor/android-client/05-input-ip.jpg", cap: "图：输入 PS5 的 IP（示例 192.168.10.224），红圈是「确定」" },
-  tip: "填错了会连不上；IP 后来变了就回第 6 步再看一眼。",
+c5b: { stage: "玩游戏这台", step: 15, total: 15, phase: "run",
+  title: "这里填 PS5 的地址，不带 /24", copyip: true,
+  body: ["弹窗里提到了公共 IP，咱们用 Tailscale 连，填 PS5 在家里的地址就好。", "点下面的<b>复制</b>，粘进去，点<b>确定</b>。"],
+  fig: { src: "assets/tutor/android-client/05-input-ip.jpg", cap: "你这里填 {ip}，再点「确定」。别照抄图里的地址。" },
+  tip: "要是 PS5 重新连过网，去「查看连接状态」对一下，地址可能变了。",
   choices: [
-    { label: "填好，点了确定", next: "c5c" },
-    { label: "不知道填哪个 IP", kind: "quiet", next: "x-c5b" }
+    { label: "填好了，也点了确定", next: "c5c" },
+    { label: "家里有好几个 IP，我该填哪个？", kind: "quiet", next: "x-c5b" }
   ]
 },
 
-"x-c5b": { stage: "慢一点", phase: "run", title: "填的就是 PS5 的 IP",
-  body: ["这里填的是 PS5 主机自己的 IP（第 6 步让你记的那串，你现在填的是 <b>{ip}</b>），不是基站地址，也不是网段。忘了就回 PS5：设置 → 网络 → 查看连接状态 → IPv4 地址。"],
-  choices: [{ label: "回去填", next: function (a) { return a.client === "iOS" ? "iP2" : "c5b"; } }]
+"x-c5b": { stage: "卡在这儿了", phase: "run", title: "这里填 PS5 自己的 IPv4",
+  body: ["在 PS5 上点「设置 → 网络 → 查看连接状态」，找 <b>IPv4 地址</b>。", "和你前面填的 <b>{ip}</b> 一样，就直接复制。这里用不上电脑的地址，也不用加 /24。"],
+  choices: [{ label: "知道了，回去填", next: function (a) { return a.client === "iOS" ? "iP2" : "c5b"; } }]
 },
 
-c5c: { stage: "接收端", step: 15, total: 15, phase: "run",
-  title: "选「唤醒并连接」或「仅连接」",
-  body: ["如果弹出「唤醒 PlayStation?」：", "PS5 在待机/休息模式 → 点 <b>唤醒并连接</b>（最多等一分钟）；PS5 已经开着 → 点 <b>仅连接</b>。"],
-  fig: { src: "assets/tutor/android-client/06-wake-dialog.jpg", cap: "图：唤醒提示，按 PS5 状态选「仅连接」或「唤醒并连接」" },
-  tip: "用手机流量测，能连上有画面就说明真的通了。",
+c5c: { stage: "玩游戏这台", step: 15, total: 15, phase: "run",
+  title: "PS5 现在开着，还是在待机？",
+  body: ["开着就点<b>仅连接</b>。", "待机就点<b>唤醒并连接</b>，等一小会儿，最多等一分钟再看。"],
+  fig: { src: "assets/tutor/android-client/06-wake-dialog.jpg", cap: "已经开着就点「仅连接」，待机才点「唤醒并连接」。" },
+  tip: "看一眼手机还在用流量吗？能看到画面，再按两下方向键试试。",
   choices: [
-    { label: "连上了，有画面", next: "done" },
-    { label: "连不上", kind: "quiet", next: "t0" }
+    { label: "看到 PS5 的画面了", next: "done" },
+    { label: "还是连不上", kind: "quiet", next: "t0" }
   ]
 },
 
 /* iOS 的 PXPlay 远程连接：连接方式→手动→填 IP→唤醒 */
-iP1: { stage: "接收端", step: 15, total: 15, phase: "run",
-  title: "iPhone：远程连接点「手动」",
-  body: ["注册好回到 PXPlay 主页（蓝底、左上角写着「主页」），点下面的 <b>远程连接</b>。", "弹出「连接方式 · 您想如何连接？」时，点中间的 <b>手动</b>。"],
-  fig: { src: "assets/tutor/ios-client/01-connect-method.jpg", cap: "图：连接方式弹窗，选「手动」" },
-  why: "自动会去走索尼的服务器发现主机；手动直接用你填的 IP，远程更稳。",
+iP1: { stage: "玩游戏这台", step: 15, total: 15, phase: "run",
+  title: "点「远程连接」，再选「手动」",
+  body: ["手机关 WiFi，开流量。用 iPad 的话，连手机热点。确认 Tailscale 还连着，再回 PXPlay 主页。", "点<b>远程连接</b>，问你想怎么连的时候，选中间的<b>手动</b>。"],
+  fig: { src: "assets/tutor/ios-client/01-connect-method.jpg", cap: "点中间的「手动」，就能自己填地址。" },
+  why: "选「手动」就能自己填 PS5 在家里的地址。",
   choices: [
     { label: "点了手动", next: "iP2" },
-    { label: "没有这个弹窗", kind: "quiet", next: "iP-help" }
+    { label: "没弹出来让我选", kind: "quiet", next: "iP-help" }
   ]
 },
 
-"iP-help": { stage: "接收端", phase: "run", title: "现在屏幕上有什么？",
-  body: ["已经出现 IP 输入框就直接填。还在主页的话，先确认配对过的主机在列表里，点「远程连接」。"],
-  choices: [{ label: "已经让我填 IP 了", next: "iP2" }, { label: "列表里没有主机", next: "c4" }, { label: "连不上，去排查", kind: "quiet", next: "t0" }]
+"iP-help": { stage: "玩游戏这台", phase: "run", title: "现在停在哪一页？",
+  body: ["要是已经有输入框，直接去填地址就好。还在主页的话，先找配过对的 PS5，再点「远程连接」。"],
+  choices: [{ label: "已经让我填 IP 了", next: "iP2" }, { label: "主机列表是空的，先去配对", next: "c4" }, { label: "一直连不上，看看怎么办", kind: "quiet", next: "t0" }]
 },
 
-iP2: { stage: "接收端", step: 15, total: 15, phase: "run",
-  title: "iPhone：手动远程连接填 IP", copyip: true,
-  body: ["弹出「手动远程连接：如果要通过互联网进行游戏，请输入游戏主机的 IP 或路由器的公共 IP」。", "点下面<b>复制</b>，把第 6 步你填的 IPv4 粘进去，再点 <b>确定</b>。"],
-  fig: { src: "assets/tutor/ios-client/02-manual-ip.jpg", cap: "图：手动远程连接，填 PS5 的 IP，点「确定」" },
-  tip: "填的是 PS5 自己的 IP，不带 /24。",
+iP2: { stage: "玩游戏这台", step: 15, total: 15, phase: "run",
+  title: "把 PS5 的地址粘进去", copyip: true,
+  body: ["看到「手动远程连接」这个框就对了。", "点下面的<b>复制</b>，粘到输入框里，再点<b>确定</b>。"],
+  fig: { src: "assets/tutor/ios-client/02-manual-ip.jpg", cap: "填 {ip}，再点「确定」。" },
+  tip: "这里填 PS5 自己的 IPv4，结尾不用加 /24。",
   choices: [
-    { label: "填好，点了确定", next: "iP3" },
-    { label: "不知道填哪个 IP", kind: "quiet", next: "x-c5b" }
+    { label: "填好了，也点了确定", next: "iP3" },
+    { label: "我不确定填哪个地址", kind: "quiet", next: "x-c5b" }
   ]
 },
 
-iP3: { stage: "接收端", step: 15, total: 15, phase: "run",
-  title: "iPhone：选「只需连接」或「唤醒并连接」",
-  body: ["弹出「唤醒游戏主机？」：", "PS5 在休息模式 → 点 <b>唤醒并连接</b>（最多等一分钟）；PS5 已经开着 → 点 <b>只需连接</b>。"],
-  fig: { src: "assets/tutor/ios-client/03-wake.jpg", cap: "图：唤醒提示，按 PS5 状态选" },
-  tip: "用手机流量测，能连上有画面就说明通了。",
+iP3: { stage: "玩游戏这台", step: 15, total: 15, phase: "run",
+  title: "主机开着就点「只需连接」",
+  body: ["如果 PS5 在休息模式，点<b>唤醒并连接</b>，等一小会儿。", "已经开着就点<b>只需连接</b>，等画面出来，按一下方向键试试。"],
+  fig: { src: "assets/tutor/ios-client/03-wake.jpg", cap: "已经开着就点「只需连接」，待机才需要唤醒。" },
+  tip: "手机用流量，iPad 连手机热点。这样也能玩，出门才放心。",
   choices: [
-    { label: "连上了，有画面", next: "done" },
-    { label: "连不上", kind: "quiet", next: "t0" }
+    { label: "有画面，也能操作了", next: "done" },
+    { label: "没连上", kind: "quiet", next: "t0" }
   ]
 },
 
 /* ---------- 朋友 ---------- */
 f0: { stage: "朋友", step: 11, total: 15, phase: "run",
-  title: "朋友用自己的账号加入",
-  body: ["机主先在后台 Access controls 确认朋友只能访问 PS5 <b>{ip}</b> 需要的服务。再去 Users → Invite external users，填朋友的邮箱，选普通成员，发送邀请。", "朋友装好 Tailscale 和 PXPlay，用自己的账号接受邀请，选机主的网络。只分享电脑不会带上家里的网段。"],
+  title: "邀请朋友进来，用他自己的账号",
+  body: ["<b>机主来弄。</b> 后台点 Access controls，只让朋友访问 PS5 <b>{ip}</b> 上串流要用的服务。再进 Users → Invite external users，填朋友的邮箱，选普通成员，发邀请。", "<b>朋友来弄。</b> 装好 Tailscale 和 PXPlay，用自己的账号接受邀请，选机主的网络。只分享电脑，朋友还连不到 PS5。"],
   links: [{ label: "来源 · Tailscale 邀请说明", sub: "机主发邀请，朋友用自己的账号加入", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" }],
-  tip: "不确定权限就先停。不要把机主密码交给朋友。整套朋友外网串流未验证。",
+  tip: "朋友在外面能不能从头连到出画面，还未验证。别把机主的密码给朋友。",
   choices: [
-    { label: "权限已确认，朋友已经加入", next: "f1" },
-    { label: "没有邀请或权限不清楚", kind: "quiet", next: "f-help" }
+    { label: "权限设好了，朋友也进来了", next: "f1" },
+    { label: "还没邀请，或不知道权限怎么设", kind: "quiet", next: "f-help" }
   ]
 },
 
-"f-help": { stage: "朋友", phase: "run", title: "先请机主核对权限",
-  body: ["让机主核对 Users 里的朋友账号、Machines 里批准的 {net}，还有 Access controls 中对 {ip} 的权限。只分享基站时，朋友不能借它访问整个子网。"],
+"f-help": { stage: "朋友", phase: "run", title: "机主进后台看这三个地方",
+  body: ["点 Users，里面有朋友的账号吗？点 Machines，家里那台勾了 <b>{net}</b> 吗？", "再看 Access controls，给朋友开的范围要限制在 PS5 <b>{ip}</b> 需要的服务。只点过分享电脑的话，还得单独邀请。"],
   links: [{ label: "来源 · 设备分享和子网", href: "https://tailscale.com/docs/features/sharing" }, { label: "来源 · 访问控制", href: "https://tailscale.com/docs/features/access-control" }],
-  choices: [{ label: "核对好了，回到邀请", next: "f0" }, { label: "先停下，回首页", kind: "quiet", next: "g0" }]
+  choices: [{ label: "看好了，回去邀请", next: "f0" }, { label: "先回首页", kind: "quiet", next: "g0" }]
 },
 
 f1: { stage: "朋友", step: 11, total: 15, phase: "run",
-  title: "朋友：点右上角橙色图标",
-  body: ["登录完回到主界面：左上角开关打开，下面显示 <b>Connected</b>。", "点右上角<b>箭头指的橙色图标</b>进设置。"],
-  fig: { src: "assets/tutor/android-client/03-connected-settings.jpg", cap: "图：登录后的主界面，箭头指右上角要点的橙色图标" },
-  choices: [{ label: "进设置了", next: "f2" }, { label: "已连接，手机默认接收子网", kind: "quiet", next: "f4" }]
+  title: "接下来，换朋友的手机来弄",
+  body: ["回到 Tailscale，点开左上角的开关，等下面出现 <b>Connected</b>。", "点右上角的橙色图标，看看有没有子网设置。"],
+  fig: { src: "assets/tutor/android-client/03-connected-settings.jpg", cap: "让朋友点箭头指的图标，进设置。" },
+  choices: [{ label: "进设置了", next: "f2" }, { label: "已经连上了，手机默认接收子网", kind: "quiet", next: "f4" }]
 },
 
 f2: { stage: "朋友", step: 12, total: 15, phase: "run",
-  title: "朋友：点 Subnet routing",
-  body: ["在设置页往下找，点红圈里的 <b>Subnet routing</b>。"],
-  fig: { src: "assets/tutor/android-client/01-settings-subnet-routing.jpg", cap: "图：Settings 页，红圈是 Subnet routing" },
-  choices: [{ label: "进去了", next: "f3" }, { label: "没有这个入口，按默认接收继续", kind: "quiet", next: "f4" }]
+  title: "在设置里找 Subnet routing",
+  body: ["往下翻，看到图里圈起来的 <b>Subnet routing</b> 就点进去。手机上没有这一项的话，先确认 Tailscale 连好了。"],
+  fig: { src: "assets/tutor/android-client/01-settings-subnet-routing.jpg", cap: "点圈里的 Subnet routing。" },
+  choices: [{ label: "找到了", next: "f3" }, { label: "没有这一项，已经连好了", kind: "quiet", next: "f4" }]
 },
 
 f3: { stage: "朋友", step: 13, total: 15, phase: "run",
-  title: "朋友：打开 Use Tailscale subnets",
-  body: ["把最上面 <b>Use Tailscale subnets</b> 点开（图里红圈），变成蓝色就好啦。", "下面的 <b>Add route 不用点</b>哦，那是基站要做的。"],
-  fig: { src: "assets/tutor/android-client/02-use-subnets.jpg", cap: "图：Subnet routes 页，红圈是 Use Tailscale subnets" },
-  choices: [{ label: "打开了", next: "f4" }]
+  title: "打开最上面那个开关",
+  body: ["点 <b>Use Tailscale subnets</b>，开关变蓝就好。", "Add route 是机主在家里弄的，朋友这台不用点。"],
+  fig: { src: "assets/tutor/android-client/02-use-subnets.jpg", cap: "朋友这台只开 Use Tailscale subnets。" },
+  choices: [{ label: "开好了", next: "f4" }]
 },
 
 f4: { stage: "朋友", step: 14, total: 15, phase: "run",
-  title: "朋友：注册你的 PS5",
-  body: ["在你家、和 PS5 连<b>同一个 WiFi</b> 注册最稳；已经出门了就在 PXPlay 里手动注册，填 8 位码。"],
+  title: "在朋友的 PXPlay 里加这台 PS5",
+  body: ["两台能连同一个路由器的话，先在家配好最省事。朋友已经在外面，就先试手动注册，异地配对还未验证。"],
   bullets: [
-    { icon: "check", text: "打开 PXPlay，点 <b>REGISTER</b>" },
-    { icon: "check", text: "PS5 → 设置 → 系统 → 远程游玩 → <b>关联设备</b>，屏幕出现 8 位码" },
-    { icon: "check", text: "把 8 位码填进 PXPlay，点 <b>OK</b>" },
-    { icon: "check", text: "提示 <b>not found</b> 就点 YES，手填 PS5 的 IP：<b>{ip}</b>" }
+    { icon: "check", text: "朋友打开 PXPlay，点 <b>REGISTER</b>，选 PS5。" },
+    { icon: "check", text: "机主在 PS5 上点「设置 → 系统 → 远程游玩 → <b>关联设备</b>」，电视上会出现 8 位码。" },
+    { icon: "check", text: "在朋友的 PXPlay 里填这 8 位数字，点 <b>OK</b>。" },
+    { icon: "check", text: "提示 <b>not found</b>，点 YES，手动填 PS5 的地址 <b>{ip}</b>。看主机列表里有没有多出这台 PS5。" }
   ],
-  tip: "码只有几分钟有效，过期回 PS5 重新点「关联设备」。",
+  tip: "过期了就让机主再点一次「关联设备」。只用机主允许你配对的用户，别把账号密码发来发去。",
   choices: [
-    { label: "配对成功", next: "f5a" },
-    { label: "已经注册过了，跳过", kind: "quiet", next: "f5a" },
-    { label: "配对失败", kind: "quiet", next: "x-c4" }
+    { label: "加好了", next: "f5a" },
+    { label: "之前配过了，直接去连", kind: "quiet", next: "f5a" },
+    { label: "配不上，看看哪里错了", kind: "quiet", next: "x-c4" }
   ]
 },
 
 f5a: { stage: "朋友", step: 15, total: 15, phase: "run",
-  title: "朋友：远程连接点「远程连接」",
-  body: ["注册好回到 PXPlay 主页，点下面的 <b>远程连接</b>（下面以安卓 PXPlay 为例，iPhone 界面差不多）。"],
-  fig: { src: "assets/tutor/android-client/04-main-remote.jpg", cap: "图：PXPlay 主页面，红圈是「远程连接」" },
-  choices: [{ label: "点了，弹出输入框", next: "f5b" }]
+  title: "让朋友点「远程连接」",
+  body: ["朋友打开 PXPlay，回到主页点<b>远程连接</b>。图里用的是安卓，苹果要是多问一句怎么连，就选「手动」。"],
+  fig: { src: "assets/tutor/android-client/04-main-remote.jpg", cap: "回 PXPlay 主页，点「远程连接」。" },
+  choices: [{ label: "看到填地址的框了", next: "f5b" }]
 },
 
 f5b: { stage: "朋友", step: 15, total: 15, phase: "run",
-  title: "朋友：填 PS5 的 IP", copyip: true,
-  body: ["弹出的框里填 PS5 的 IP（点下面<b>复制</b>，不带 /24），再点<b>确定</b>。"],
-  fig: { src: "assets/tutor/android-client/05-input-ip.jpg", cap: "图：手动输入 PS5 的 IP（示例），红圈是「确定」" },
-  choices: [{ label: "填好，点了确定", next: "f5c" }]
+  title: "朋友这里填你家 PS5 的地址", copyip: true,
+  body: ["点下面的<b>复制</b>，把地址粘到 PXPlay 里，再点<b>确定</b>。最后不用加 /24。"],
+  fig: { src: "assets/tutor/android-client/05-input-ip.jpg", cap: "这里填机主家里 PS5 的地址 {ip}。" },
+  choices: [{ label: "填好了", next: "f5c" }]
 },
 
 f5c: { stage: "朋友", step: 15, total: 15, phase: "run",
-  title: "朋友：选「唤醒并连接」或「仅连接」",
-  body: ["PS5 在待机/休息模式 → 点 <b>唤醒并连接</b>；PS5 已经开着 → 点 <b>仅连接</b>。"],
-  fig: { src: "assets/tutor/android-client/06-wake-dialog.jpg", cap: "图：唤醒提示，按 PS5 状态选" },
+  title: "问问机主，PS5 开着吗？",
+  body: ["开着就点<b>仅连接</b>。在休息模式就点<b>唤醒并连接</b>。", "等朋友那边看到画面了，再让他按一下方向键，看看选项动不动。"],
+  fig: { src: "assets/tutor/android-client/06-wake-dialog.jpg", cap: "主机开着就直接连，待机才要唤醒。" },
   choices: [
-    { label: "连上了，有画面", next: "done" },
-    { label: "连不上", kind: "quiet", next: "t0" }
+    { label: "朋友已经能玩了", next: "done" },
+    { label: "还连不上", kind: "quiet", next: "t0" }
   ]
 },
 
 /* ---------- 本地 ---------- */
 l0: { stage: "本地", phase: "run",
-  title: "在家里玩，不用 Tailscale", body: ["同一 WiFi 下用 PXPlay 直连就行，不用 Tailscale。这段是准备知识和本地注册流程。"],
+  title: "只在家玩，连上家里的 WiFi 就好", body: ["PS5 插网线也行，和手机接同一个路由器就好。公网 IP、端口转发、Tailscale，这些都不用管。", "下面拿 PXPlay 带你配一次。"],
   folds: [
-    { q: "要用的两个工具", a: "PXPlay（安卓付费，也可以找我要，给个好评就好）或官方 PS Remote Play（免费）。本地玩两个都能用。" },
-    { q: "NAT 类型怎么查", a: "PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。在家先看手机和 PS5 是不是接的同一个路由器。" }
+    { q: "在家用哪个软件？", a: "下面拿 PXPlay 演示。安卓也可以找我要，给个好评就好。想用免费的，可以试官方 PS Remote Play，按钮和下面的图会有点不一样。" },
+    { q: "在家玩要先查 NAT 吗？", a: "先不用，看手机和 PS5 有没有接同一个路由器就好。想看 NAT 的话，在 PS5 点「设置 → 网络 → 查看连接状态」。" }
   ],
-  choices: [{ label: "开始", next: "l1" }]
+  choices: [{ label: "打开 PXPlay，跟着弄", next: "l1" }]
 },
 
 l1: { stage: "本地", step: 1, total: 5, phase: "run",
-  title: "打开 PXPlay，点 REGISTER PS", body: ["打开 PXPlay，点中间那个 <b>REGISTER PS</b> 按钮。"],
-  fig: { src: "assets/tutor/local/01-register.jpg", cap: "图：PXPlay 主界面，箭头指的 REGISTER PS" },
-  choices: [{ label: "点了", next: "l2" }]
+  title: "点中间的 REGISTER PS", body: ["打开 PXPlay，找图上的 <b>REGISTER PS</b>，意思是把你家这台主机加进来。"],
+  fig: { src: "assets/tutor/local/01-register.jpg", cap: "点箭头指的 REGISTER PS，把主机加进来。" },
+  choices: [{ label: "点好了", next: "l2" }]
 },
 
 l2: { stage: "本地", step: 2, total: 5, phase: "run",
-  title: "选择你的主机（PS4 / PS5）", body: ["注册界面会让你选主机，选 <b>PlayStation 5</b>。"],
-  fig: { src: "assets/tutor/local/02-choose-console.jpg", cap: "图：Register 界面，左边 PS4、右边 PS5" },
-  choices: [{ label: "选了 PS5", next: "l3" }]
+  title: "选 PlayStation 5", body: ["这页在问你要连哪种主机，点 <b>PlayStation 5</b>。"],
+  fig: { src: "assets/tutor/local/02-choose-console.jpg", cap: "选右边这台 PS5。" },
+  choices: [{ label: "选好 PS5 了", next: "l3" }]
 },
 
 l3: { stage: "本地", step: 3, total: 5, phase: "run",
-  title: "去 PS5 取 8 位配对码", body: ["PS5 → 设置 → 系统 → 远程游玩 → <b>关联设备</b>（启动远程游玩里勾上你要玩的账号，再点配对连接设备），屏幕出现 8 位码。", "把这 8 位数填进 PXPlay 的输入框，点 <b>REGISTER PS5</b>。"],
-  fig: { src: "assets/tutor/local/03-register-code.jpg", cap: "图：PXPlay 的 Register PS5 界面 + PS5 设置路径" },
-  tip: "手机和 PS5 必须在同一个 WiFi 下注册。",
-  choices: [{ label: "填好了", next: "l4" }]
+  title: "拿手柄去 PS5 上找 8 位码", body: ["点「设置 → 系统 → 远程游玩」，打开远程游玩，选你平时玩的用户，再点<b>关联设备</b>。", "电视上有 8 位数字。填进手机里的 PXPlay，点 <b>REGISTER PS5</b>。"],
+  fig: { src: "assets/tutor/local/03-register-code.jpg", cap: "在电视上看 8 位码，填进手机里。" },
+  tip: "手机先别切流量。码来不及填，就再点一次「关联设备」拿新的。",
+  choices: [{ label: "填好了，看看有没有配上", next: "l4" }]
 },
 
 l4: { stage: "本地", step: 4, total: 5, phase: "run",
-  title: "同一网络下配对成功", body: ["同一个网络下配对成功后，直接点主界面第一个 <b>LOCAL CONNECT</b> 就是本地连接。"],
-  fig: { src: "assets/tutor/local/04-paired.jpg", cap: "图：输入配对码后的样子 + 主页 LOCAL CONNECT" },
+  title: "看看列表里有没有你的 PS5", body: ["回到 PXPlay，能看到刚才加的主机，就配好对啦。下一步再点进去试画面。"],
+  fig: { src: "assets/tutor/local/04-paired.jpg", cap: "配好对，回到主页就能看到本地连接。" },
   choices: [
-    { label: "配对成功了", next: "l5" },
-    { label: "报错了", kind: "quiet", next: "x-c4" }
+    { label: "列表里有了", next: "l5" },
+    { label: "没有，弹了报错", kind: "quiet", next: "x-c4" }
   ]
 },
 
 l5: { stage: "本地", step: 5, total: 5, phase: "run",
-  title: "点 LOCAL CONNECT 开始玩", body: ["点第一个 <b>LOCAL CONNECT</b> 就是本地连接；第二个 REMOTE CONNECT 是远程用的，本地不用管。"],
-  fig: { src: "assets/tutor/local/05-start.jpg", cap: "图：本地连接入口" },
+  title: "点第一个，LOCAL CONNECT", body: ["<b>LOCAL CONNECT</b> 就是在家连。点进去，看看手机上能不能看到电视里的 PS5 画面，再按一下方向键。", "第二个 REMOTE CONNECT 是出门用的，先不用点。"],
+  fig: { src: "assets/tutor/local/05-start.jpg", cap: "在家玩，点第一个 LOCAL CONNECT。" },
   choices: [
-    { label: "开了，能玩", next: "doneLocal" },
-    { label: "连不上", kind: "quiet", next: "t0" }
+    { label: "能看见，也能操作", next: "doneLocal" },
+    { label: "点进去连不上", kind: "quiet", next: "t0" }
   ]
 },
 
-doneLocal: { stage: "完成", kicker: "检查一下", phase: "end",
-  title: "本地连上了吗？",
-  body: ["手机和 PS5 在同一个 WiFi 下能连上、能操作，就算跑通啦。确认无误后，在闲鱼买的记得点<b>确认收货</b>；有问题先来找我排查。"],
+doneLocal: { stage: "完成", kicker: "最后试一下", phase: "end",
+  title: "能在手机上玩了吗？",
+  body: ["这三样都好了，在家玩就弄完啦。在闲鱼买的，试好再点<b>确认收货</b>。有问题就先来找我。"],
   bullets: [
-    { icon: "check", text: "能进这个页面" },
-    { icon: "check", text: "PXPlay 里配对成功" },
-    { icon: "check", text: "点 LOCAL CONNECT 能进画面" }
+    { icon: "check", text: "手机连着家里的 WiFi，PS5 也接在这个路由器上。" },
+    { icon: "check", text: "打开 PXPlay，列表里能找到你的 PS5。" },
+    { icon: "check", text: "点 LOCAL CONNECT，能看到画面，按键也有反应。" }
   ],
   folds: [
-    { q: "画质怎么设置最稳？", a: "1080p、60 帧，码率手动 15000–20000，HDR 和 HEVC 先关掉。" },
-    { q: "配对码老是报错？", a: "码只有几分钟有效；手机和 PS5 必须连同一个 WiFi；PXPlay 清除数据再来。" }
+    { q: "画面有点糊，先调哪儿？", a: "先试 1080p、60 帧。码率那格如果写着 kbps，填 15000 到 20000。HDR 和 HEVC 先关掉，卡就降到 720p。" },
+    { q: "配对码又过期了怎么办？", a: "回 PS5 再点一次「关联设备」。手机连家里的 WiFi，拿到新码就填进 PXPlay。" }
   ],
   choices: [
-    { label: "通了，就这样", next: "after" },
-    { label: "没通，帮我看看", kind: "quiet", next: "t0" }
+    { label: "能玩啦，看看以后怎么找你", next: "after" },
+    { label: "还差一点，帮我看看", kind: "quiet", next: "t0" }
   ]
 },
 
 /* ---------- 验收 / 售后 ---------- */
-done: { stage: "完成", kicker: "检查一下", phase: "end",
-  title: "能玩了吗？", body: ["三条都对上就算跑通。<b>确认无误后</b>，在闲鱼买的记得点<b>确认收货</b>；哪一步卡住了、PXPlay 连不上，先来找我，我帮你排查。"],
+done: { stage: "完成", kicker: "出门前试一次", phase: "end",
+  describe: function (a) { return a.who === "local" ? FLOW.nodes.doneLocal : this; },
+  title: "换了手机流量，还能玩吗？", body: ["平板没流量就连手机热点。试过下面这三样都没问题，在闲鱼买的记得点<b>确认收货</b>。卡在哪儿都可以先来问我。"],
   bullets: [
-    { icon: "check", text: "能进这个页面" },
-    { icon: "check", text: "能找到并装上要用的软件" },
-    { icon: "check", text: "按教程走完，能在外面连上 PS5" }
+    { icon: "check", text: "玩游戏这台已经断开家里的 WiFi，用上流量或手机热点。" },
+    { icon: "check", text: "打开 Tailscale，能看到家里那台还在线。" },
+    { icon: "check", text: "在 PXPlay 点「远程连接」，能看到 PS5 画面，按键也有反应。" }
   ],
   folds: [
-    { q: "一定要买 PXPlay 吗？", a: "官方 PS Remote Play 免费，但首次连接强制同一 WiFi，异地做不到，所以远程用 PXPlay。" },
-    { q: "怎么查 NAT？", a: "PS5 → 设置 → 网络 → 查看连接状态 → NAT 类型。1/2/3 能连，4 基本连不上。" },
-    { q: "为什么填完网段没反应？", a: "App 里 Add route 只是声明，还要去后台 Edit route settings 批准。" },
-    { q: "基站用什么设备？", a: "一直开着的电脑最稳；安卓手机记得长时间开着、电池无限制、别带出门。" },
-    { q: "配对码老是报错？", a: "8 位码几分钟有效；第二次注册要和 PS5 同 WiFi。" },
-    { q: "一直卡在「正在连接」？", a: "PXPlay 清除数据重来；确认 Tailscale 和加速器没同时开。" },
-    { q: "能和朋友一起玩吗？", a: "可以，PS5 把你主号设为常用主机，朋友登副号串流。" },
-    { q: "画质怎么最稳？", a: "1080p 60 帧，码率 15000–20000，HDR 和 HEVC 先关。" },
-    { q: "会不会封号？", a: "串流是自己账号看自己主机，正常使用不涉及封号。" }
+    { q: "一定要买 PXPlay 吗？", a: "在家玩也可以试免费的 PS Remote Play。这里用 PXPlay 演示，是因为它能手动填你家 PS5 的地址。" },
+    { q: "在哪儿看 NAT？", a: "PS5 点「设置 → 网络 → 查看连接状态」。只看 NAT 类型还不知道有没有直连，先用流量玩一下，看卡不卡。" },
+    { q: "网段加了怎么没反应？", a: "手机上点完 Add route，还要去后台。找到家里那台，点 Edit route settings，勾家里的网段，再点 Save。" },
+    { q: "家里要一直留哪台？", a: "留刚才加网段的那台。电脑别睡眠，安卓要允许 Tailscale 在后台运行。" },
+    { q: "8 位码又过期了？", a: "回 PS5 再点一次「关联设备」，换个新码。配对时手机先连家里的 WiFi。" },
+    { q: "一直转圈，进不去？", a: "先看家里那台在线没，再看 PS5 地址变没变。关掉其他加速器，留着 Tailscale，换手机流量再试。" },
+    { q: "朋友也想玩，怎么办？", a: "回开头选「朋友想玩我的 PS5」。让他用自己的账号接受邀请，给他单独开权限。朋友从外面连这套还未验证。" },
+    { q: "画质先怎么调？", a: "先试 1080p、60 帧。码率单位是 kbps 就填 15000 到 20000，HDR 和 HEVC 先关掉。玩着卡就降到 720p 试试。" },
+    { q: "会不会影响我的账号？", a: "用你自己有权使用的主机和账号，密码、验证码都别给别人。平台怎么处理账号以平台规则为准，我没法保证零风险。" }
   ],
-  choices: [{ label: "通了，就这样", next: "after" }, { label: "没通，帮我看看", kind: "quiet", next: "t0" }]
+  choices: [{ label: "能玩啦，看看以后怎么找你", next: "after" }, { label: "还没连好，帮我看看", kind: "quiet", next: "t0" }]
 },
 
-after: { stage: "售后", kicker: "售后与联系", phase: "end",
-  title: "之后有问题怎么办", body: ["确认收货不是结束，碰到问题都可以找我。"],
+after: { stage: "售后", kicker: "有事就来问", phase: "end",
+  title: "以后连不上，怎么找我？", body: ["点页面上面我的头像，或者用下面的 QQ 找我。把卡住的那一步截给我看就好，别把密码和配对码也截进去啦。"],
   bullets: [
-    { icon: "clock", text: "确认收货后 <b>7 天内免费答疑</b>；掉线免费重连一次" },
-    { icon: "chat", text: "<b>卡住了、PXPlay 连不上、网段批不了，先来找我</b>，免费 1 对 1 帮你排查，不收费" },
-    { icon: "check", text: "排查范围：Tailscale 组网、网段批准、PXPlay 注册、IP 填写、码率设置" },
-    { icon: "check", text: "我这边也排查解决不了的，可以找我协商退款，按购买记录处理" },
-    { icon: "warn", text: "路由器、宽带本身故障属于你这边环境，我也会先帮你判断是哪边的问题" },
-    { icon: "check", text: "全程只有教程费，没有二次收费；有额外收费的就是冒充" },
-    { icon: "key", text: "下载卡片标了官方、镜像或网盘。排查时不用发账号密码和配对码" }
+    { icon: "clock", text: "确认收货后 <b>7 天内免费答疑</b>，掉线免费帮你重连一次。" },
+    { icon: "chat", text: "PXPlay 连不上，或者网段一直勾不上，我会免费一对一帮你查。" },
+    { icon: "check", text: "Tailscale 怎么连、网段怎么勾、PXPlay 怎么配对、IP 和码率怎么填，都可以问我。" },
+    { icon: "check", text: "我这边也没解决的话，可以按购买记录跟我协商退款。" },
+    { icon: "warn", text: "要是路由器或宽带本身出了问题，我也会先帮你分清楚是哪边的事。" },
+    { icon: "check", text: "教程和上面说的排查不二次收费。有人冒充我让你再交排查费，别给。" },
+    { icon: "key", text: "下载时留意下面写的是官方、镜像还是网盘。要登录就在对应的软件里登，密码自己留着。" }
   ],
   links: [
-    { label: "加 QQ 2143742498", sub: "买账号、换密码、约排查、售后都找他", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" }
+    { label: "加 QQ 2143742498", sub: "买账号、换密码，或者让我帮你看看", href: "mqq://im/chat?chat_type=wpa&uin=2143742498&version=1&src_type=web" }
   ],
   choices: [{ label: "回到开头", next: "g0" }]
 },
 
 /* ---------- 排查 ---------- */
-t0: { stage: "排查", kicker: "先定位", phase: "run",
-  title: "卡在哪一种？", body: ["选一个最像的，我只问这一条线。"], layout: "grid",
+t0: { stage: "排查", kicker: "我帮你看一下", phase: "run",
+  title: "你现在卡在哪儿？", body: ["挑一个最像的就行。比如能玩一会儿才断，就点第三个。"], layout: "grid",
   choices: [
-    { label: "完全连不上", sub: "报错 / 一直转圈", icon: "alert", next: "t1" },
-    { label: "连上但卡", sub: "马赛克 / 掉帧", icon: "wifi", next: "t2" },
-    { label: "玩一会儿断", sub: "掉线重连", icon: "tv", next: "t3" },
-    { label: "注册就失败", sub: "8 位码不过", icon: "phone", next: "t4" }
+    { label: "一直连不上", sub: "转圈，或者一连接就报错", icon: "alert", next: "t1" },
+    { label: "连上了，玩着卡", sub: "画面糊、掉帧、按了半天才动", icon: "wifi", next: "t2" },
+    { label: "玩一会儿就断", sub: "刚连上时还好好的", icon: "tv", next: "t3" },
+    { label: "8 位码那一步过不去", sub: "主机还没加进 PXPlay", icon: "phone", next: "t4" }
   ]
 },
 
-t1: { stage: "排查", phase: "run", title: "连不上，按顺序看",
+t1: { stage: "排查", phase: "run", title: "先看看家里那台还在线吗？",
+  describe: function (a) {
+    if (a.who !== "local") return this;
+    var page = Object.create(this);
+    page.title = "手机连的是家里的 WiFi 吗？";
+    page.bullets = [
+      { icon: "check", text: "先把手机流量关掉，连家里的 WiFi。PS5 插网线也行，接同一个路由器。" },
+      { icon: "check", text: "去 PS5 的「设置 → 系统 → 远程游玩」，看看开关亮着没。" },
+      { icon: "check", text: "打开 PXPlay，选你的 PS5，点第一个 <b>LOCAL CONNECT</b>。在家玩不用开 Tailscale。" }
+    ];
+    return page;
+  },
   bullets: [
-    { icon: "check", text: "基站 Tailscale 还在线吗（绿点 / Connected）" },
-    { icon: "check", text: "PS5 现在的 IP 变了没，填的是不是新的" },
-    { icon: "check", text: "后台网段还是 <b>Approved</b> 吗" },
-    { icon: "warn", text: "加速器、内网穿透工具是不是还开着" }
+    { icon: "check", text: "家里留的手机或电脑，Tailscale 还显示 <b>Connected</b> 吗？" },
+    { icon: "check", text: "去 PS5 的「查看连接状态」，对一下 IPv4。地址变了，PXPlay 里也要跟着改。" },
+    { icon: "check", text: "进后台 Edit route settings，看家里那段地址还勾着吗？" },
+    { icon: "warn", text: "先把其他加速器和穿透软件关掉，留着 Tailscale，再试一次。" }
   ],
-  choices: [{ label: "还是不行", next: "t9" }, { label: "好了", next: "done" }]
+  choices: [{ label: "都看过了，还是不行", next: "t9" }, { label: "连上了", next: "done" }]
 },
 
-t2: { stage: "排查", phase: "run", title: "卡、花屏，先看两个数",
-  body: ["PXPlay 顶部看 <b>BT</b> 和 <b>VL</b>：VL 高于 0.5% 是丢包，BT 远低于设定就是码率问题。"],
+t2: { stage: "排查", phase: "run", title: "能玩但是卡，先看一下 VL",
+  body: ["打开 PXPlay 的统计信息，看 <b>VL</b> 和 <b>BT</b>。VL 经常超过 0.5%，先查丢包。BT 比你设的码率低很多，也把这两个数截给我。"],
   bullets: [
-    { icon: "check", text: "PS5 插网线，比 WiFi 稳" },
-    { icon: "check", text: "码率调到 15–20M，关 HDR / HEVC" },
-    { icon: "warn", text: "手机发烫会降频，别边充边玩太久" }
+    { icon: "check", text: "PS5 方便的话先插网线，再试一次刚才那个游戏。" },
+    { icon: "check", text: "码率先试 15–20 Mbps，HDR 和 HEVC 先关掉。" },
+    { icon: "warn", text: "手机已经烫手了，就先停下来凉一会儿。边充边玩也容易掉帧。" }
   ],
-  choices: [{ label: "好多了", next: "done" }, { label: "还是卡", next: "t9" }]
+  choices: [{ label: "好多了", next: "done" }, { label: "试了还是卡", next: "t9" }]
 },
 
-t3: { stage: "排查", phase: "run", title: "玩一会儿就断",
+t3: { stage: "排查", phase: "run", title: "是不是手机一锁屏就断？",
+  describe: function (a) {
+    if (a.who !== "local") return this;
+    var page = Object.create(this);
+    page.title = "靠近路由器，还会断吗？";
+    page.bullets = [
+      { icon: "check", text: "手机先连着家里的 WiFi，靠近路由器玩一会儿，看看还断不断。" },
+      { icon: "check", text: "PS5 也在用 WiFi 的话，方便就给它插根网线再试。" },
+      { icon: "check", text: "断的时候看一眼，手机有没有自己切到流量。切回家里的 WiFi 再点本地连接。" }
+    ];
+    return page;
+  },
   bullets: [
-    { icon: "check", text: "手机电池设无限制 + 自启动；电脑睡眠设从不" },
-    { icon: "check", text: "把 Tailscale 加进后台白名单" },
-    { icon: "warn", text: "WiFi 掉线：靠近路由器或换 5G" }
+    { icon: "check", text: "留在家里的是安卓，就把 Tailscale 设成电池无限制，允许自启动和后台运行。" },
+    { icon: "check", text: "留的是电脑，就把睡眠改成「从不」。笔记本再看一眼合盖会不会睡。" },
+    { icon: "warn", text: "换个网试一下。靠近路由器再玩一会儿，或者切手机流量，看看还断不断。" }
   ],
-  choices: [{ label: "改了再看看", next: "done" }, { label: "还是断", next: "t9" }]
+  choices: [{ label: "我先改一下，再试试", next: "done" }, { label: "还是会断", next: "t9" }]
 },
 
-t4: { stage: "排查", phase: "run", title: "注册失败",
+t4: { stage: "排查", phase: "run", title: "8 位码填了，怎么还是配不上？",
   bullets: [
-    { icon: "clock", text: "码过期，回 PS5 重新点" },
-    { icon: "check", text: "要和 PS5 在同一个 WiFi" },
-    { icon: "check", text: "PXPlay 清数据重来" },
-    { icon: "check", text: "用手动注册填 PSN 账号 ID" }
+    { icon: "clock", text: "回 PS5 点「关联设备」，先换个新码。" },
+    { icon: "check", text: "手机和 PS5 接同一个路由器。PS5 插网线也可以。" },
+    { icon: "check", text: "提示找不到主机，就选手动注册，填 PS5「查看连接状态」里的 IPv4。" },
+    { icon: "check", text: "要填 PSN 账号 ID 时，用你自己的账号信息。拿不准就把报错发我，先别清掉已经配好的主机。" }
   ],
-  choices: [{ label: "成功了", next: "done" }, { label: "还是失败", next: "t9" }]
+  choices: [{ label: "这次配上了", next: "done" }, { label: "还是报错", next: "t9" }]
 },
 
-t9: { stage: "排查", phase: "run", title: "到这儿就交给我",
-  body: ["点底部「卡住了？」，把那段和截图发给我，我按你这条线继续。"],
-  choices: [{ label: "回开头重来", next: "g0" }]
+t9: { stage: "排查", phase: "run", title: "先不用从头再来啦",
+  body: ["点页面上方的头像来找我。告诉我你用的什么设备、在哪一步卡住，再发一张报错的截图。记得遮住账号、密码和配对码。"],
+  choices: [{ label: "我想回开头看看", next: "g0" }]
 },
 
 
 /* ==========================================================
-   折腾版 PS5：完整路线（本地 / 远程 / 报错对照）
-   证据边界：12/28 日月光本地（安卓平板/PC，固件未知）；
-   12/29–30 14.42 仅 iPhone/Switch 本地；10.01 Y700 + 旧 Windows 远程；
-   13.40 日光/月光公网 IPv4 远程个案；其余组合走未验证说明。
+   折腾版 PS5：两条路线
+   A 日光 + 月光（4 位配对码，6 步）
+   B 远程游玩（8 位配对码 + Account ID，5 步）
+   远程：公网 IPv4 端口转发 / Tailscale
+   图：assets/tutor/jb/*.svg（示意图）
    ========================================================== */
-/* ==========================================================
-   折腾版 PS5：已有合法环境下的授权串流向导
-   只讲：检查已有环境 / 账号是否有权配对 / 记录现有配对信息 /
-   保护存档 / 何时停下 / 正常本地与远程串流。
-   不包含：安装、绕过账号授权或修改主机环境步骤。
-   ========================================================== */
-"jb-start": { stage: "折腾版 · 开始", step: 1, total: 15, kicker: "先看主机", phase: "run",
-  title: "你熟悉这台折腾机吗？", layout: "grid",
-  body: ["已经能玩，就保持现在的状态。先看已有的入口和系统版本，检查时不用重启 PS5。"],
+"jb-start": { stage: "折腾版 · 开始", kicker: "先看四句", phase: "run",
+  title: "折腾版 PS5 串流，照着做就行",
+  body: ["每一页只做一件事，做完都能看出对不对；卡住了就点「卡住了」或看报错对照。"],
+  fig: { src: "assets/tutor/jb/00-start.svg", cap: "四句话：别乱重启、别升级别登 PSN、先本地再远程、卡住看报错。" },
+  bullets: [
+    { icon: "warn", text: "没让你重启，就先别重启 PS5（重启折腾会掉）。" },
+    { icon: "warn", text: "系统别升级，PSN 别登。" },
+    { icon: "check", text: "先在家里把画面弄出来，再弄远程。" },
+    { icon: "check", text: "每页都能点底部「上一步」回去，不用从头重来。" }
+  ],
   choices: [
-    { label: "熟悉，能找到串流入口", sub: "主机和当前用户都能正常用", icon: "check", wide: true, next: "jb0" },
-    { label: "刚接手，带我看一下", sub: "不确定环境、账号或重启后能不能恢复", icon: "ps5", wide: true, next: "jb-env" },
+    { label: "知道了，看看我是哪一套", next: "jb-route" },
     { label: "我用的是普通 PS5", kind: "quiet", next: "g0" }
   ]
 },
 
-jb0: { stage: "折腾版 · 开始", step: 2, total: 15, kicker: "先看版本", phase: "run",
-  title: "PS5 是什么系统版本？", body: ["设置 → 系统 → 系统软件 → 系统软件信息。版本不同，接法和实测范围不同；不确定先核对，不要刷机或改主机环境。"], layout: "grid",
-  why: "这页只讲已有可用环境下的正常串流和授权配对。先认清版本、现有入口和账号权限，再选本地或远程；没有合法权限就停下。",
+"jb-route": { stage: "折腾版 · 选路线", kicker: "认一下手里有什么", phase: "run",
+  title: "你是哪一套？", layout: "grid",
+  body: ["看卖家发你的文件，或者 PS5 主屏上的图标。"],
+  fig: { src: "assets/tutor/jb/01-choose.svg", cap: "A 是 4 位配对码；B 是 8 位配对码 + Account ID，两套不通用。" },
   choices: [
-    { label: "14.42", sub: "已确认 iPhone / Switch 本地", icon: "ps5", wide: true, set: { ver: "14.42" }, next: "jb1" },
-    { label: "13.40", sub: "Y700 日光 / 月光公网个案", icon: "moon", wide: true, set: { ver: "13.40" }, next: "jb1" },
-    { label: "10.01", sub: "Y700 + 旧 Windows 远程个案", icon: "chip", wide: true, set: { ver: "10.01" }, next: "jb1" },
-    { label: "其他版本 / 不确定", sub: "先看版本说明，不硬套", icon: "alert", wide: true, set: { ver: "other" }, next: "jb-ver" },
-    { label: "先核对已有环境和授权", kind: "quiet", next: "jb-env" }
+    { label: "A · 日光 + 月光", sub: "PS5 装 ProsperoSunshine，设备用月光/Moonlight · 4 位码", icon: "moon", wide: true, set: { jbRoute: "A" }, next: "jbA1" },
+    { label: "B · 远程游玩", sub: "PS Remoter / 遥光 / 千秋 / Akira / chiaki-ng · 8 位码 + ID", icon: "gamepad", wide: true, set: { jbRoute: "B" }, next: "jbB1" },
+    { label: "我分不清，帮我看一眼", kind: "quiet", next: "jb-check" },
+    { label: "我用的是普通 PS5", kind: "quiet", next: "g0" }
   ]
 },
 
-"jb-ver": { stage: "折腾版 · 先核对", step: 2, total: 15, kicker: "版本说明", phase: "run",
-  title: "先核对系统版本和主机端入口版本",
-  body: ["没找到对应版本也可以先测本地。下面会按你实际用的设备，检查已有的串流入口。"],
+"jb-check": { stage: "折腾版 · 认一下", kicker: "看一眼主机", phase: "run",
+  title: "找两样东西就知道",
+  body: ["看 PS5 主屏「媒体」那一排，或者对一下卖家给你的文件。"],
+  fig: { src: "assets/tutor/jb/01-check.svg", cap: "红框里是日光 → 走 A；橙框里是洋葱 → 走 B。" },
   bullets: [
-    { icon: "check", text: "设置 → 系统 → 系统软件 → 系统软件信息，先记下系统版本" },
-    { icon: "moon", text: "12/28 个案：安卓平板 / PC 本地出画面，固件未记录；其他版本先按未验证处理" },
-    { icon: "alert", text: "本站不提供安装或修改主机环境的步骤；没有已准备好的主机端入口就停下问机主" }
+    { icon: "moon", text: "有 <b>ProsperoSunshine</b>（日光）图标，或卖家发你 <code>PPSA47989.zip</code> / 月光 → <b>A 日光 + 月光</b>" },
+    { icon: "key", text: "有 <b>★OnionHEN 工具箱</b>（洋葱），或包里有 <code>AIO</code> / <code>np-fake-signin</code> / <code>Akira</code> → <b>B 远程游玩</b>" }
   ],
-  tip: "来源 · 12 月 28 日排查记录。14.00 有过旧版黑屏反馈。其他版本是否可用还没逐一实测。",
-  choices: [{ label: "继续检查我的设备", next: "jb1" }, { label: "找到了版本，重新选", kind: "quiet", next: "jb0" }, { label: "还没找到入口", kind: "quiet", next: "jb-env" }]
-},
-
-"jb-env": { stage: "折腾版 · 先核对", step: 2, total: 15, kicker: "授权与现有环境", phase: "run",
-  title: "先看这三样，PS5 先别重启",
-  body: ["不知道名字也没关系。先看主机上现在能打开什么，拿不准的问帮你准备这台机器的人。"],
-  bullets: [
-    { icon: "chip", text: "环境还在吗？请机主确认越狱状态和已有入口。PLDMGR、洋葱这些名字只用来核对现状，没看到也别自己重装" },
-    { icon: "key", text: "当前用户能配对吗？确认账号已获授权，需要激活的已由机主处理。日光路线看能否显示 Ready to stream" },
-    { icon: "alert", text: "完全重启后能恢复吗？没把握就保持开机，别切账号或重置主机，先保护好存档" }
-  ],
-  tip: "只要当前入口能用，这套教程就能继续。配对码和密码自己保管。",
-  choices: [{ label: "入口能用，去看版本", next: "jb0" }, { label: "入口不在或权限不清楚", kind: "quiet", next: "jb-help" }]
-},
-
-"jb-help": { stage: "折腾版 · 核对", phase: "run", title: "先把主机当前状态记下来",
-  body: ["记下系统版本、接收设备、卡在哪个画面。把报错给机主或维护者看，截图先遮住账号和配对码。能打开已有入口后再继续。"],
-  choices: [{ label: "已经确认，去选版本", next: "jb0" }, { label: "先回首页", kind: "quiet", next: "g0" }]
-},
-
-jb1: { stage: "折腾版 · 开始", step: 3, total: 15, kicker: "先问一句", phase: "run",
-  title: "你想在哪里连？", body: ["本地和远程分开处理；不管选哪条，都先确认本地能看到可操作画面。"], layout: "grid",
   choices: [
-    { label: "同一 WiFi 本地", sub: "先在家里把画面跑出来", icon: "wifi", wide: true, set: { mode: "本地" }, next: "jb2" },
-    { label: "在外面自己连", sub: "手机流量 / 平板电脑连热点", icon: "globe", wide: true, set: { mode: "远程" }, next: "jb2" },
-    { label: "朋友在外面连我", sub: "先单独核对朋友授权", icon: "gamepad", wide: true, set: { mode: "朋友" }, next: "jb-friend" }
+    { label: "是 A，日光 + 月光", set: { jbRoute: "A" }, next: "jbA1" },
+    { label: "是 B，远程游玩", set: { jbRoute: "B" }, next: "jbB1" },
+    { label: "还是分不清，找站长", kind: "quiet", next: "after" }
   ]
 },
 
-"jb-friend": { stage: "折腾版 · 朋友授权", step: 3, total: 15, kicker: "单独判断", phase: "run",
-  title: "朋友连我：先单独核对授权",
-  body: ["朋友要用自己的 Tailscale 账号；正式邀请加入这条 Tailnet，并由管理员确认访问规则只允许访问 PS5。只分享一台电脑不会把家里子网分享给对方。"],
+"jb-ip": { stage: "折腾版 · 准备", kicker: "拿起 PS5 手柄", phase: "run",
+  describe: function (a) { var p = Object.create(this); p.step = 1; p.total = a.jbRoute === "B" ? 5 : 6; p.stage = a.jbRoute === "B" ? "折腾版 · 远程游玩" : "折腾版 · 日光"; return p; },
+  title: "把 PS5 的 IPv4 填在这儿",
+  body: ["PS5 点右上角设置 → 网络 → 查看连接状态，找到「IPv4 地址」，四段数字连着小数点抄下来。"],
+  fig: { src: "assets/tutor/jb/a-02-ip.svg", cap: "只抄 IPv4 这一行，别抄成下面的默认网关。" },
+  type: "input", field: "ip", label: "PS5 的 IPv4", placeholder: "192.168.1.24",
+  hint: "四段数字用小数点隔开，比如 192.168.1.24。",
+  choices: [{ label: "填好了，下一步", next: function (a) { return a.jbRoute === "B" ? "jbB2" : "jbA2"; } }]
+},
+
+/* ---------- 路线 A：日光 + 月光（6 步） ---------- */
+jbA1: { stage: "折腾版 · 日光", step: 1, total: 6, kicker: "准备", phase: "run",
+  title: "先把这几样备齐",
   bullets: [
-    { icon: "key", text: "先确认下方权限。机主到后台 Users → Invite external users，填朋友邮箱，选普通成员。朋友用自己的账号接受邀请" },
-    { icon: "alert", text: "管理员先确认访问控制只放行到 PS5 的 IP 和需要的服务；不清楚规则就先停，不直接扩大访问范围" },
-    { icon: "check", text: "主机方先在家用已授权设备确认本地画面和操作，再配置朋友外网接收端" }
+    { icon: "check", text: "看版本：设置 → 系统 → 系统软件 → 系统软件信息，记一下（出问题时用得上）。日光装 1.0.0，14.00 的旧版黑屏已经修好。" },
+    { icon: "check", text: "关自动更新：设置 → 系统 → 系统软件 → 自动下载、自动安装，两个都关掉。" },
+    { icon: "check", text: "找 PS5 的 IPv4：设置 → 网络 → 查看连接状态，下一页填。" },
+    { icon: "moon", text: "文件：日光 <code>PPSA47989.zip</code>（1.0.0）；安卓月光 APK，或电脑 Moonlight / 苹果 App Store 的 <b>Moonlight Game Streaming</b>。卖家包里没有就问站长。" }
   ],
+  fig: { src: "assets/tutor/jb/a-01-prepare.svg", cap: "左边看版本、关更新；右边抄 IPv4。图是示意，位置以你家机器为准。" },
+  tip: "PS5 尽量插网线；手机/电脑和 PS5 连同一个路由器。",
   links: [
-    { label: "Tailscale 官方：邀请用户加入 Tailnet", sub: "朋友使用自己的账号，不共享登录", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" },
-    { label: "Tailscale 官方：设备分享与子网", sub: "分享单台设备不会向对方 Tailnet 宣告子网", href: "https://tailscale.com/docs/features/sharing" },
-    { label: "Tailscale 官方：访问控制", sub: "邀请前确认只开放所需范围", href: "https://tailscale.com/docs/features/access-control" }
+    { label: "日光 1.0.0 发布页", sub: "下载 PPSA47989.zip（1.0.0）", href: "https://github.com/Darkatek7/ProsperoSunshine/releases/latest" },
+    { label: "Moonlight 电脑版（官网）", sub: "Windows / Mac / Linux 都能下", href: "https://moonlight-stream.org/" },
+    { label: "Moonlight iPhone/iPad（国区 App Store）", sub: "免费：Moonlight Game Streaming", href: "https://apps.apple.com/cn/app/moonlight-game-streaming/id1000551566" }
   ],
+  choices: [{ label: "都准备好了，填 PS5 的 IP", next: "jb-ip" }]
+},
+
+jbA2: { stage: "折腾版 · 日光", step: 2, total: 6, kicker: "装日光", phase: "run",
+  title: "PS5 装日光（ProsperoSunshine）",
+  bullets: [
+    { icon: "check", text: "先看主屏「媒体」那排有没有 <b>ProsperoSunshine</b> 图标。已经有就直接下一步。" },
+    { icon: "alert", text: "没有的话先确认折腾环境在：电脑/手机浏览器打开 <code>http://{ip}:8084</code>。打不开 = 环境掉了，先按你原来的方法重新越狱；不会就找站长。" },
+    { icon: "download", text: "电脑上解压 <code>PPSA47989.zip</code>，得到 <code>PPSA47989</code> 文件夹（里面要有 eboot.bin 和 sce_sys）。" },
+    { icon: "link", text: "电脑/手机浏览器（别用 PS5 自带浏览器）开 <code>http://{ip}:8888</code> → data → 没有 homebrew 就点「新建目录」建一个 → 进 homebrew → 点「上传」旁小箭头 →「上传文件夹」→ 选 PPSA47989 → 刷新确认。" }
+  ],
+  fig: { src: "assets/tutor/jb/a-03-install.svg", cap: "浏览器打开 8888 → 上传 PPSA47989 整个文件夹 → 回主屏等图标。" },
+  tip: "8888 打不开：开 8084 的 Payload Manager 搜 ftpsrv 装上，再用 FileZilla 连 {ip} 端口 2121、用户 anonymous，把文件夹拖进 /data/homebrew/。旧版直接覆盖同一个文件夹，配对会保留。",
   choices: [
-    { label: "朋友已受邀加入 Tailnet，访问范围已限制到 PS5", set: { friendAuth: "有" }, next: "jb2" },
-    { label: "还没有 / 不确定，先停下", kind: "quiet", next: "jb-friend-stop" },
-    { label: "只是分享一台电脑 / 子网", kind: "quiet", next: "jb-friend-stop" }
+    { label: "主屏出现 ProsperoSunshine 了", next: "jbA3" },
+    { label: "没出现 / 打不开，看报错", kind: "quiet", next: "jb-err" }
   ]
 },
 
-"jb-friend-stop": { stage: "折腾版 · 朋友授权", step: 3, total: 15, kicker: "先停下", phase: "run",
-  title: "朋友授权或子网权限没核对清，先不继续",
-  body: ["朋友远程不和本人远程共用结果；没有单独授权就先停在这里。"],
+jbA3: { stage: "折腾版 · 日光", step: 3, total: 6, kicker: "开日光", phase: "run",
+  title: "打开日光，点「开始」",
   bullets: [
-    { icon: "alert", text: "Tailscale 的单台设备分享不会给对方家里子网访问权限；不要让朋友登录机主账号" },
-    { icon: "check", text: "请机主先确认本地出画面、邀请朋友加入 Tailnet，并由管理员把访问范围限制到 PS5；准备好后再回来" }
+    { icon: "tv", text: "PS5 主屏点 <b>ProsperoSunshine</b>。" },
+    { icon: "arrow", text: "点「<b>开始</b>」（有的版本写 Start host）。" },
+    { icon: "check", text: "等它显示 <b>Ready to stream</b>，就成了。" }
   ],
-  choices: [{ label: "回开头重选", next: "g0" }, { label: "联系站长", kind: "quiet", next: "after" }]
+  fig: { src: "assets/tutor/jb/a-04-start.svg", cap: "点「开始」，等它变成 Ready to stream。" },
+  tip: "电视要开着；PS5 最好插网线。",
+  choices: [
+    { label: "看到 Ready to stream 了", next: "jbA4" },
+    { label: "没反应 / 黑屏", kind: "quiet", next: "jb-err" }
+  ]
 },
 
-"jb-friend-local-stop": { stage: "折腾版 · 朋友授权", step: 5, total: 15, kicker: "先本地验收", phase: "run",
-  title: "先由机主在家确认本地画面",
-  body: ["朋友设备可以在外面；先由机主在 PS5 所在的家里，用一台已授权接收设备确认画面和按键能用。"],
-  bullets: [
-    { icon: "check", text: "只有本地已经出画面，才继续配置朋友的外网接收端" },
-    { icon: "alert", text: "请机主先选「同一 WiFi 本地」，用家里那台接收设备测试。确认后再回朋友路线" }
-  ],
-  choices: [{ label: "回去选「同一 WiFi 本地」", next: "jb1" }, { label: "先回首页", kind: "quiet", next: "g0" }]
+jbA4: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "装月光", phase: "run",
+  title: "用哪台设备玩？", layout: "grid",
+  body: ["先装你用那台的月光，装好再配对。"],
+  fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "安卓、电脑、苹果，各自装一个就行。" },
+  choices: [
+    { label: "安卓手机 / 平板", sub: "月光 · 阿西西", icon: "android", wide: true, set: { jbDev: "android" }, next: "jbA4a" },
+    { label: "Windows 电脑", sub: "Moonlight 6.2.0", icon: "windows", wide: true, set: { jbDev: "windows" }, next: "jbA4w" },
+    { label: "iPhone / iPad", sub: "App Store · Moonlight Game Streaming", icon: "phone", wide: true, set: { jbDev: "iphone" }, next: "jbA4i" },
+    { label: "Mac / Linux / Steam Deck", kind: "quiet", next: "jbA4l" }
+  ]
 },
 
-"jb-friend-remote-unverified": { stage: "折腾版 · 朋友授权", step: 11, total: 15, kicker: "未验证范围", phase: "run",
-  title: "这个朋友远程组合本站未验证",
-  body: ["目前只把 10.01 + Y700 + 旧 Windows 子网路由整理为外网路线；其他系统或接收设备的朋友远程不套用。"],
+jbA4a: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "安卓", phase: "run",
+  title: "安卓：装上月光",
   bullets: [
-    { icon: "check", text: "只要朋友没有自己的已授权 PS5 用户和配对信息，就先停下" },
-    { icon: "alert", text: "不要共享机主主账号、密码或未授权的配对信息" },
-    { icon: "check", text: "先让机主在家完成本地验证，并由 Tailnet 管理员确认访问范围只包含 PS5；不确定就联系站长" }
+    { icon: "download", text: "把卖家包里的 <code>2-安卓-月光阿西西-261220.apk</code> 传到平板/手机，点开安装；提示未知来源就允许这次安装。" },
+    { icon: "phone", text: "装好先打开一次放着，下一步配对。" }
   ],
+  fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "就是最左边那个「月光 · 阿西西」。" },
+  links: [{ label: "月光·阿西西（夸克网盘）", sub: "需登录；卖家包里也有这个 APK", href: "https://pan.quark.cn/s/9a334d831290" }],
+  choices: [
+    { label: "装好了，去配对", next: "jbA5" },
+    { label: "装不上 / 找不到文件", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+jbA4w: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "Windows", phase: "run",
+  title: "Windows：装上 Moonlight",
+  bullets: [
+    { icon: "download", text: "双击卖家包里的 <code>3-PC-MoonlightSetup-6.2.0.exe</code>。" },
+    { icon: "alert", text: "弹「已保护你的电脑」就点「更多信息」→「仍要运行」；防火墙出来点「允许」。" },
+    { icon: "check", text: "装完先打开一次放着，下一步配对。" }
+  ],
+  fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "Windows 用中间那个 Moonlight。" },
+  links: [{ label: "Moonlight 电脑版 · 官方发布", sub: "moonlight-stream/moonlight-qt", href: "https://github.com/moonlight-stream/moonlight-qt/releases" }],
+  choices: [
+    { label: "装好了，去配对", next: "jbA5" },
+    { label: "装不上 / 找不到文件", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+jbA4i: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "iPhone / iPad", phase: "run",
+  title: "iPhone / iPad：装上 Moonlight",
+  bullets: [
+    { icon: "download", text: "App Store 搜 <b>Moonlight Game Streaming</b>（免费，国区能搜到）。" },
+    { icon: "alert", text: "认准这个名字；别装错成另一个要付费的「Moonlight」。" },
+    { icon: "check", text: "装好先打开一次放着，下一步配对。" }
+  ],
+  fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "苹果在 App Store 搜 Moonlight Game Streaming。" },
+  links: [{ label: "Moonlight Game Streaming（国区 App Store）", sub: "免费", href: "https://apps.apple.com/cn/app/moonlight-game-streaming/id1000551566" }],
+  choices: [
+    { label: "装好了，去配对", next: "jbA5" },
+    { label: "搜不到 / 装不上", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+jbA4l: { stage: "折腾版 · 日光", step: 4, total: 6, kicker: "Mac / Linux / Steam Deck", phase: "run",
+  title: "电脑（Mac / Linux / Steam Deck）：装 Moonlight",
+  bullets: [
+    { icon: "download", text: "到 Moonlight 官网或 GitHub 发布页下 <b>moonlight-qt</b>（Mac / Linux 安装包；Steam Deck 在 Discover / Flatpak 里搜 Moonlight）。" },
+    { icon: "check", text: "打开一次放着，下一步配对。" }
+  ],
+  fig: { src: "assets/tutor/jb/a-05-devices.svg", cap: "和 Windows 一样，装的也是 Moonlight（moonlight-qt）。" },
   links: [
-    { label: "Tailscale 官方：邀请用户加入 Tailnet", sub: "朋友使用自己的账号，不共享登录", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" },
-    { label: "Tailscale 官方：设备分享与子网", sub: "分享单台设备不会向对方 Tailnet 宣告子网", href: "https://tailscale.com/docs/features/sharing" }
+    { label: "Moonlight 官网", sub: "moonlight-stream.org", href: "https://moonlight-stream.org/" },
+    { label: "moonlight-qt 官方发布", sub: "GitHub", href: "https://github.com/moonlight-stream/moonlight-qt/releases" }
   ],
-  choices: [{ label: "换一台接收设备", next: "jb2" }, { label: "先回首页", kind: "quiet", next: "g0" }]
-},
-
-jb2: { stage: "折腾版 · 设备", step: 4, total: 15, kicker: "接收端", phase: "run",
-  title: "用哪台设备接画面？", body: ["先选现在就能拿来试的那台；未验证设备会给检查 / 切回出口。"], layout: "grid",
   choices: [
-    { label: "Y700 平板", sub: "10.01 / 13.40 个案设备", icon: "tablet", set: { device: "y700" }, next: "jb-ip" },
-    { label: "安卓手机 / 其他平板", sub: "月光 / 遥光 / 千秋 / PXPlay", icon: "android", set: { device: "android" }, next: "jb-ip" },
-    { label: "iPhone", sub: "PS Remoter / PXPlay", icon: "phone", set: { device: "iphone" }, next: "jb-ip" },
-    { label: "iPad", sub: "PXPlay / PS Remoter（未验证）", icon: "tablet", set: { device: "ipad" }, next: "jb-ip" },
-    { label: "Switch", sub: "Akira 1.2.0", icon: "deck", set: { device: "switch" }, next: "jb-ip" },
-    { label: "Windows 电脑", sub: "Moonlight / Remote Play / PXPlay", icon: "windows", set: { device: "windows" }, next: "jb-ip" }
+    { label: "装好了，去配对", next: "jbA5" },
+    { label: "装不上 / 找不到", kind: "quiet", next: "jb-err" }
   ]
 },
 
-"jb-ip": { stage: "折腾版 · 地址", step: 5, total: 15, kicker: "先记下来", phase: "run",
-  title: "PS5 的 IPv4 是多少？", body: ["PS5 右上角设置 → 网络 → 查看连接状态，找「IPv4 地址」。别填网关或 Tailscale 的地址。"],
-  type: "input", field: "ip", label: "PS5 的 IPv4", placeholder: "192.168.1.224",
-  hint: "照着屏幕上的数字填。下面的网段计算只适用于子网掩码 255.255.255.0。",
-  choices: [{ label: "填好了，继续", next: "jb-local" }]
-},
-
-"jb-local": { stage: "折腾版 · 本地确认", step: 5, total: 15, kicker: "先看本地", phase: "run",
-  title: "在家试过，能看到画面吗？",
-  body: ["自己玩就用刚选的设备试。朋友在外面时，先由机主在家验证。PS5 插网线也行，接收设备连同一路由器的 WiFi。只看到主机列表还不算。"], layout: "grid",
+jbA5: { stage: "折腾版 · 日光", step: 5, total: 6, kicker: "配对", phase: "run",
+  title: "配对：月光出 4 位码，输到日光里",
+  bullets: [
+    { icon: "check", text: "PS5 上日光保持开着（Ready to stream）。" },
+    { icon: "phone", text: "打开月光，等它搜到 PS5；没搜到就点「添加主机」/ 右上角加号，填 <code>{ip}</code>。" },
+    { icon: "key", text: "点这台 PS5 → 月光会显示 <b>4 位 PIN</b> → 去 PS5 的日光里输入 → 确认。" },
+    { icon: "check", text: "日光问设备名时，按手柄的 <b>Options</b> 键用默认名字就行。" }
+  ],
+  fig: { src: "assets/tutor/jb/a-06-pair.svg", cap: "月光上的 4 位 PIN，输到 PS5 的日光里。" },
+  tip: "配对成功后月光里会出现「PS5 Screen」和游戏列表。这是 4 位码，不是系统里那个 8 位配对码。",
   choices: [
-    { label: "已经看到画面、按键能动", sub: "本地确认过", icon: "check", wide: true, set: { localOk: true }, next: function (a) { return jbNext(a); } },
-    { label: "只看到列表 / 还没确认", sub: "先走本地检查，不跳远程", icon: "alert", wide: true, set: { localOk: false }, next: function (a) { return jbNext(a); } }
+    { label: "看到 PS5 Screen 了", next: "jbA6" },
+    { label: "没搜到 / PIN 不行", kind: "quiet", next: "jb-err" }
   ]
 },
 
-/* ---------- 14.42 · iPhone ---------- */
-j1442_i1: { stage: "折腾版 · 14.42", step: 6, total: 15, kicker: "先核对", phase: "run",
-  title: "14.42：先确认已有环境和合法配对",
-  body: ["14.42 目前只确认 iPhone PS Remoter / Switch Akira 1.2.0 本地（来源：12/29–30 个案）；其他设备不套用。"],
+jbA6: { stage: "折腾版 · 日光", step: 6, total: 6, kicker: "试画面", phase: "run",
+  title: "点 PS5 Screen，看出不出画面",
   bullets: [
-    { icon: "chip", text: "先看主机：已有折腾环境和串流入口是否由机主准备好；不要自行安装或改主机环境" },
-    { icon: "key", text: "确认你本人或机主有权使用这台主机和当前账号配对；账号、密码、PIN 不共享" },
-    { icon: "usb", text: "有存档先备份；不要为了排查重置主机或切换账号；没把握恢复就先停下，不要重启" },
-    { icon: "phone", text: "iPhone 只装 PS Remoter（App Store 国区链接见下）；本地 720p30，Pro 解锁更高画质 / 远程" }
+    { icon: "check", text: "点不带用户头像的 <b>PS5 Screen</b>（列表里有两条的话，带头像那条别点）。" },
+    { icon: "tv", text: "先 1080p 60、码率 10–20M、HDR 关、编码默认；卡就降到 720p 或 10M。" },
+    { icon: "gamepad", text: "手柄：蓝牙按住 PS + 截图键，灯闪后进设备蓝牙选 Wireless Controller；或者直接插 USB 线。" }
   ],
-  links: [{ label: "PS Remoter（App Store 国区）", sub: "iOS / iPadOS 17+；互联网模式需 Pro", href: "https://apps.apple.com/cn/app/ps-remoter/id6821664042?platform=ipad" }],
-  why: "本页只做已有环境的授权串流：客户端使用主机现有的 IP、账号信息和配对码；没有合法配对权限就停下找机主。",
-  choices: [{ label: "核对好了，继续", next: "j1442_i2" }]
-},
-
-j1442_i2: { stage: "折腾版 · 14.42", step: 7, total: 15, kicker: "入口与权限", phase: "run",
-  title: "确认主机已有配对入口",
-  bullets: [
-    { icon: "check", text: "确认主机上已有的串流 / 远程游玩入口已由机主打开，当前用户有权限；不需要你现在重启或改设置" },
-    { icon: "alert", text: "如果入口是灰的、打不开或没有权限：停下，联系机主或帮你维护环境的人；不要自行改动账号授权、绕过限制或改主机环境" },
-    { icon: "clock", text: "没把握重启后恢复的人：不要重启；先停在本地已能用的状态" }
-  ],
-  choices: [{ label: "入口能打开，继续", next: "j1442_i3" }, { label: "打不开或没有权限", kind: "quiet", next: "jb-help" }]
-},
-
-j1442_i3: { stage: "折腾版 · 14.42", step: 8, total: 15, kicker: "记录信息", phase: "run",
-  title: "记录主机现有的配对信息",
-  bullets: [
-    { icon: "check", text: "在主机现有的远程游玩 / 已授权入口里查看 8 位配对码和 Account ID；不安装额外工具、不改设置" },
-    { icon: "key", text: "PIN 只输 8 位数字，不带空格；Account ID 照主机会话或机主导出的文本原样复制" },
-    { icon: "usb", text: "页面别关，过期会换码；不要为了刷新 PIN 去重启主机" },
-    { icon: "alert", text: "拿不到或入口不存在：停下联系机主；不要走绕过账号授权的工具" }
-  ],
-  choices: [{ label: "记录好了，继续客户端", next: "j1442_i4" }, { label: "没找到配对信息", kind: "quiet", next: "jb-err" }]
-},
-
-j1442_i4: { stage: "折腾版 · 14.42", step: 9, total: 15, kicker: "iPhone 配对", phase: "run",
-  title: "iPhone 用 PS Remoter 本地连接",
-  bullets: [
-    { icon: "phone", text: "App Store 装 PS Remoter；iPhone 和 PS5 连同一个 WiFi" },
-    { icon: "check", text: "打开 PS Remoter 点「配对主机」；搜不到就手动添加主机，填 PS5 的 IPv4 <code>{ip}</code>" },
-    { icon: "key", text: "Account ID 用主机现有入口给的文本原样复制（不要登录别人的 PSN 账号自动填）；8 位 PIN 填现有入口那串，不带空格" },
-    { icon: "check", text: "第一次弹本地网络权限点允许；配好回主页点这台主机 → 局域网连接 → 出画面" }
-  ],
-  tip: "报「会话请求发生未知错误」通常是主机现有远程游玩入口没开 / 当前用户没权限，不是 App 坏了；没权限就停下找机主。",
+  fig: { src: "assets/tutor/jb/a-07-play.svg", cap: "先点 PS5 Screen；手柄按图连。" },
   choices: [
-    { label: "出画面、按键能动", next: "j1442_i5" },
-    { label: "卡住了，看报错", kind: "quiet", next: "jb-err" }
+    { label: "画面、声音、手柄都正常，本地过了", next: "jb-localdone" },
+    { label: "没画面 / 黑屏 / 没声音 / 手柄不动", kind: "quiet", next: "jb-err" }
   ]
 },
 
-j1442_i5: { stage: "折腾版 · 14.42", step: 10, total: 15, kicker: "本地之后", phase: "run",
-  title: "14.42 的后续和边界",
+/* ---------- 路线 B：远程游玩（5 步） ---------- */
+jbB1: { stage: "折腾版 · 远程游玩", step: 1, total: 5, kicker: "准备", phase: "run",
+  title: "准备：对版本，拿对文件",
   bullets: [
-    { icon: "check", text: "只使用机主已准备好、你也有权使用的串流入口和账号；不要共享账号密码" },
-    { icon: "clock", text: "如果主机重启过，折腾环境可能不在；没把握恢复就先停下，联系机主或维护者，不要自行重启或重刷" },
-    { icon: "alert", text: "14.42 远程未完整验证；先停在本地。远程页只给未验证方向和端口参考" }
+    { icon: "check", text: "看版本：设置 → 系统 → 系统软件 → 系统软件信息。" },
+    { icon: "chip", text: "按版本拿 PS5 端文件（卖家包里）：<b>14.00–14.42 → AIO-Activator 2.2.0-14xx</b>；<b>10.00–13.xx → np-fake-signin v1.4</b>；<b>低于 10.00 → OffAct + LinkDev</b>。都要 <b>OnionHEN 1.1.0</b>（洋葱）。" },
+    { icon: "key", text: "关自动更新；记 PS5 的 IPv4（下一页填）；PS5 尽量插网线。" },
+    { icon: "alert", text: "洋葱没装/没加载：把 OnionHEN 1.1.0 按你平时发 payload 的方式跑一次。" }
   ],
+  fig: { src: "assets/tutor/jb/b-01-prepare.svg", cap: "版本对应哪三个文件，都在卖家包里。" },
+  tip: "版本只决定第 2 步用哪个文件，不用怕选错；选错了回上一步重选。",
+  choices: [{ label: "准备好了，填 PS5 的 IP", next: "jb-ip" }]
+},
+
+jbB2: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "激活 / 假登录", phase: "run",
+  title: "先跑一次你那个版本的文件",
+  body: ["只做一次；跑完一定要完全重启（下一步）。"],
+  fig: { src: "assets/tutor/jb/b-01-prepare.svg", cap: "按版本对号，点对应按钮。" },
   choices: [
-    { label: "只玩本地，完成", next: "jbDone" },
-    { label: "还想出门，看远程（未验证）", kind: "quiet", next: "j1442_remote" }
+    { label: "14.00–14.42：跑 AIO-Activator", sub: "卖家包 7 号文件", next: "jbB2aio" },
+    { label: "10.00–13.xx：跑 np-fake-signin", sub: "卖家包 5 号文件", next: "jbB2np" },
+    { label: "低于 10.00：老方法 OffAct + LinkDev", kind: "quiet", next: "jbB2old" }
   ]
 },
 
-/* ---------- 14.42 · Switch ---------- */
-j1442_s1: { stage: "折腾版 · 14.42", step: 6, total: 15, kicker: "先核对", phase: "run",
-  title: "14.42：先确认已有环境和合法配对",
-  body: ["14.42 目前只确认 iPhone PS Remoter / Switch Akira 1.2.0 本地（来源：12/29–30 个案）；其他设备不套用。"],
+jbB2aio: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "14.x 激活", phase: "run",
+  title: "跑一次 AIO-Activator",
   bullets: [
-    { icon: "chip", text: "先看主机：已有折腾环境和串流入口是否由机主准备好；不要自行安装或改主机环境" },
-    { icon: "key", text: "确认你本人或机主有权使用这台主机和当前账号配对；账号、密码、PIN 不共享" },
-    { icon: "usb", text: "有存档先备份；没把握恢复就先停下，不要重启" },
-    { icon: "alert", text: "Switch 没有普通 Tailscale 客户端，不能照手机端开 Use subnet routes；远程另看 Akira Add Console / IP 直连的未验证说明" }
+    { icon: "check", text: "PS5 停在当前用户的主界面。" },
+    { icon: "chip", text: "按你平时发 payload 的方式（Payload Manager 页面 / U 盘 / 自动加载），跑一次 <code>AIO-Activator-2.2.0-14xx.elf</code>。" },
+    { icon: "check", text: "屏幕出现「用户 ID / 账户 ID」提示就是跑成了；也会写进 <code>/data/ps5_account_info.txt</code>，插 U 盘会存一份到 U 盘根目录。" }
   ],
-  links: [{ label: "Akira 1.2.0（案例版）", sub: "chiaki-ng/akira releases", href: "https://github.com/chiaki-ng/akira/releases/tag/v1.2.0" }],
-  why: "Switch 先只走 Akira 1.2.0 本地账号 + PIN；仅使用已有环境和有权使用的账号。",
-  choices: [{ label: "核对好了，继续", next: "j1442_s2" }]
-},
-
-j1442_s2: { stage: "折腾版 · 14.42", step: 7, total: 15, kicker: "入口与权限", phase: "run",
-  title: "确认主机已有配对入口",
-  bullets: [
-    { icon: "check", text: "确认主机上已有的串流 / 远程游玩入口已由机主打开，当前用户有权限；不需要你现在重启或改设置" },
-    { icon: "alert", text: "如果入口是灰的、打不开或没有权限：停下，联系机主或帮你维护环境的人；不要自行改动账号授权、绕过限制或改主机环境" },
-    { icon: "clock", text: "没把握重启后恢复的人：不要重启；先停在本地已能用的状态" }
-  ],
-  choices: [{ label: "入口能打开，继续", next: "j1442_s3" }, { label: "打不开或没有权限", kind: "quiet", next: "jb-help" }]
-},
-
-j1442_s3: { stage: "折腾版 · 14.42", step: 8, total: 15, kicker: "记录信息", phase: "run",
-  title: "记录主机现有的配对信息",
-  bullets: [
-    { icon: "check", text: "在主机现有的远程游玩 / 已授权入口里查看 8 位配对码和 Account ID；不安装额外工具、不改设置" },
-    { icon: "key", text: "PIN 只输 8 位数字，不带空格；Account ID 照主机会话或机主导出的文本原样复制" },
-    { icon: "usb", text: "页面别关，过期会换码；不要为了刷新 PIN 去重启主机" },
-    { icon: "alert", text: "拿不到或入口不存在：停下联系机主；不要走绕过账号授权的工具" }
-  ],
-  choices: [{ label: "记录好了，继续客户端", next: "j1442_s4" }, { label: "没找到配对信息", kind: "quiet", next: "jb-err" }]
-},
-
-j1442_s4: { stage: "折腾版 · 14.42", step: 9, total: 15, kicker: "Switch 配对", phase: "run",
-  title: "Switch 用 Akira 1.2.0 本地连接",
-  bullets: [
-    { icon: "usb", text: "在 Switch 上打开 Akira 1.2.0。先核对版本，别覆盖现有配置" },
-    { icon: "check", text: "Switch 连和 PS5 同一个 WiFi；设置 → 账号 → 添加账号 → 创建本地账号，填主机现有入口给的 Account ID" },
-    { icon: "key", text: "主机列表点你的 PS5（或 Add Console 手动填 <code>{ip}</code>）→ 注册 → 选「输入 PIN 码」→ 填 8 位 PIN（不带空格）" },
-    { icon: "check", text: "注册好点主机连接，出画面；别选「通过 PSN 注册 / 自动」，用现有合法入口的本地账号 + PIN" }
-  ],
-  tip: "Akira 搜不到时，先确认 Switch 和 PS5 在同一个局域网，再用 Add Console 手动填地址。",
+  fig: { src: "assets/tutor/jb/b-02-run.svg", cap: "在平时发 payload 的地方点一下它；出提示就是成了。" },
+  tip: "只跑一次，别反复跑。跑完下一步：完全重启。",
   choices: [
-    { label: "出画面、按键能动", next: "j1442_s5" },
-    { label: "卡住了，看报错", kind: "quiet", next: "jb-err" }
+    { label: "跑好了，去完全重启", next: "jbB2r" },
+    { label: "找不到文件 / 跑不起来", kind: "quiet", next: "jb-err" }
   ]
 },
 
-j1442_s5: { stage: "折腾版 · 14.42", step: 10, total: 15, kicker: "本地之后", phase: "run",
-  title: "14.42 的后续和边界",
+jbB2np: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "10–13.x 假登录", phase: "run",
+  title: "跑一次 np-fake-signin",
   bullets: [
-    { icon: "check", text: "只使用机主已准备好、你也有权使用的串流入口和账号；不要共享账号密码" },
-    { icon: "clock", text: "如果主机重启过，折腾环境可能不在；没把握恢复就先停下，联系机主或维护者，不要自行重启或重刷" },
-    { icon: "alert", text: "14.42 远程未完整验证；Switch 没有普通 Tailscale 客户端，远程只参考 IP 直连 / Akira Add Console" }
+    { icon: "check", text: "PS5 停在当前用户的主界面。" },
+    { icon: "chip", text: "按你平时发 payload 的方式，跑一次 <code>np-fake-signin-v1.4.elf</code>。" },
+    { icon: "check", text: "它的作用是让系统以为登着 PSN，这样「启动远程游玩」才能打开；跑完没报错就行，下一步看菜单能不能点开。" }
   ],
+  fig: { src: "assets/tutor/jb/b-02-run.svg", cap: "找到 np-fake-signin 那一项（图里红框是 AIO，位置一样），跑一次就去完全重启。" },
   choices: [
-    { label: "只玩本地，完成", next: "jbDone" },
-    { label: "还想出门，看远程（未验证）", kind: "quiet", next: "j1442_remote" }
+    { label: "跑好了，去完全重启", next: "jbB2r" },
+    { label: "找不到文件 / 跑不起来", kind: "quiet", next: "jb-err" }
   ]
 },
 
-j1442_other: { stage: "折腾版 · 14.42", step: 6, total: 15, kicker: "先核对", phase: "run",
-  title: "14.42 其他接收设备未验证",
-  body: ["14.42 已确认的是 iPhone PS Remoter 与 Switch Akira 1.2.0 本地；iPad、安卓、Windows 不套用这条实测。"],
+jbB2old: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "低于 10.00", phase: "run",
+  title: "老方法：OffAct + LinkDev",
   bullets: [
-    { icon: "alert", text: "iPad / 安卓 / Windows 先按未验证处理，先核对本地画面和客户端，再决定是否继续" },
-    { icon: "check", text: "没有已准备好的合法入口就停下，不要自行安装或改主机环境" }
+    { icon: "download", text: "把卖家包里的 <code>OffAct.zip</code>、<code>LinkDev.zip</code> 解压，得到 <code>OffAct</code>、<code>LinkDev</code> 两个文件夹，传到 <code>/data/homebrew/</code>（传法同路线 A：8888 网页文件管理 / ftpsrv）。websrv 也按你平时发 payload 的方式发一次。" },
+    { icon: "link", text: "电脑开 <code>http://{ip}:8080/index.html</code> → 点 OffAct → 选当前用户 Activate。" },
+    { icon: "clock", text: "完全重启 PS5 → 重新越狱 → 再开这个页面点 LinkDev → 电视上出 <b>8 位 PIN + Account ID</b>，记下来。" }
   ],
+  fig: { src: "assets/tutor/jb/b-01-prepare.svg", cap: "低于 10.00 用最下面那一行：OffAct + LinkDev。" },
+  tip: "老系统才用这条；如果你是 10.00 以上，回上一步点对应按钮。",
   choices: [
-    { label: "核对现有客户端（未验证）", next: jbLocalReference },
-    { label: "回开头重选版本 / 设备", kind: "quiet", next: "g0" }
+    { label: "出了 PIN 和 Account ID 了，去配对", next: "jbB4" },
+    { label: "卡住了", kind: "quiet", next: "jb-err" }
   ]
 },
 
-j1442_remote: { stage: "折腾版 · 14.42", step: 11, total: 15, kicker: "未验证", phase: "run",
-  title: "14.42 出门：先本地，再远程（未验证）",
-  body: ["14.42 已确认的仍是 iPhone / Switch 本地；远程没有完整实测，下面只作核对，不当作已验证路线。"],
+jbB2r: { stage: "折腾版 · 远程游玩", step: 2, total: 5, kicker: "重启", phase: "run",
+  title: "完全重启，再重新越狱",
   bullets: [
-    { icon: "globe", text: "只做你/机主有权使用的远程；折腾机通常用不了 PSN 远程模式，远程参考 IP 直连或 Tailscale" },
-    { icon: "link", text: "IP 直连参考：9295 TCP+UDP、9296 UDP、9297 UDP、9302 UDP；公网 IP 需要路由器端口转发到 PS5 内网 IP" },
-    { icon: "alert", text: "Switch 没有普通 Tailscale 客户端，不能照手机端开 Use subnet routes；Switch 远程只参考 IP 直连 / Akira Add Console，且未验证" },
-    { icon: "clock", text: "远程时主机要保持开机且现有环境在；没把握恢复不要重启；远程叫不醒" }
+    { icon: "clock", text: "电源 → 选「重新启动 PS5」（不是待机）。" },
+    { icon: "chip", text: "重启后按你原来的方法重新越狱；自动加载会把洋葱带上。" },
+    { icon: "check", text: "回到能进洋葱、能开串流的环境，就去下一步。" }
   ],
-  choices: [{ label: "保留本地玩法，回首页", next: "g0" }, { label: "报错了", kind: "quiet", next: "jb-err" }]
+  fig: { src: "assets/tutor/jb/b-02-reboot.svg", cap: "电源里选「重新启动 PS5」，不是待机。" },
+  tip: "别升级系统、别登 PSN。",
+  choices: [
+    { label: "重启好了，洋葱也在", next: "jbB3" },
+    { label: "重启后越狱进不去了", kind: "quiet", next: "jb-err" }
+  ]
 },
 
-/* ---------- 10.01 · Y700 ---------- */
-j1001_1: { stage: "折腾版 · 10.01", step: 6, total: 15, kicker: "先核对环境", phase: "run",
-  title: "10.01 + Y700：先核对已有环境和授权",
-  body: ["来源：12/30 个案，10.01 + Y700 + 旧 Windows 电脑已在外面出画面；其他接收端不套用。"],
+jbB3: { stage: "折腾版 · 远程游玩", step: 3, total: 5, kicker: "开远程游玩", phase: "run",
+  title: "打开「启动远程游玩」，勾上当前用户",
   bullets: [
-    { icon: "chip", text: "确认主机已有折腾环境和串流入口由机主准备好；不要自行安装或修改主机环境" },
-    { icon: "key", text: "确认你本人或机主有权使用这台主机和当前账号配对；账号、密码、PIN 不共享" },
-    { icon: "usb", text: "有存档先备份；不要为了排查重置主机或切换账号；没把握恢复就先停下，不要重启" },
-    { icon: "tablet", text: "接收端只确认 Y700；客户端遥光 / 千秋（夸克网盘需登录，链接见本地步骤）" }
+    { icon: "check", text: "设置 → 系统 → 远程游玩。" },
+    { icon: "check", text: "点「启动远程游玩」；有的系统是一个用户列表，把当前用户勾上就是开了。" },
+    { icon: "alert", text: "这里是灰的：回第 2 步检查——文件跑了没、有没有完全重启、重启后重新越狱了没。" }
   ],
-  why: "10.01 和 14.42 的工具链不同，但本页只做已有环境下的授权串流；不教账号绕过或主机环境修改。",
-  choices: [{ label: "核对好了，继续", next: "j1001_2" }]
+  fig: { src: "assets/tutor/jb/b-03-remoteplay.svg", cap: "把「启动远程游玩」打开，勾上当前用户。" },
+  choices: [
+    { label: "勾上了，去洋葱拿码", next: "jbB3b" },
+    { label: "灰的 / 点不了", kind: "quiet", next: "jb-err" }
+  ]
 },
 
-j1001_2: { stage: "折腾版 · 10.01", step: 7, total: 15, kicker: "入口与权限", phase: "run",
-  title: "确认现有远程游玩 / 串流入口可用",
+jbB3b: { stage: "折腾版 · 远程游玩", step: 3, total: 5, kicker: "洋葱拿码", phase: "run",
+  title: "拿 8 位 PIN + Account ID",
   bullets: [
-    { icon: "check", text: "打开主机现有的串流入口，确认当前用户能看到配对信息" },
-    { icon: "alert", text: "入口是灰的 / 打不开：停下联系机主；不要自行改动账号授权、绕过限制、改主机环境或重启" },
-    { icon: "clock", text: "没把握重启后恢复的人：不要重启；先停在本地已能用的状态" }
+    { icon: "key", text: "设置 → ★OnionHEN 工具箱 → 账户和远程游玩 → 远程游玩。" },
+    { icon: "check", text: "屏幕上会显示 <b>8 位 PIN</b>（中间有空格，输入时不要空格）和 <b>Account ID</b>（12 位，结尾一个 =）。" },
+    { icon: "alert", text: "最稳：把这个页面导出到 U 盘的 <code>ps5_account_info.txt</code> 原样复制；W/Y 中间是小写 L，不是大写 i。页面别关，过期就重新开。" }
   ],
-  choices: [{ label: "入口已可用，继续", next: "j1001_3" }, { label: "入口打不开", kind: "quiet", next: "jb-help" }]
+  fig: { src: "assets/tutor/jb/b-03-onion.svg", cap: "这里出 8 位 PIN 和 Account ID；用 U 盘 txt 最稳。" },
+  choices: [{ label: "记好了，去客户端配对", next: "jbB4" }]
 },
 
-j1001_3: { stage: "折腾版 · 10.01", step: 8, total: 15, kicker: "配对信息", phase: "run",
-  title: "记录主机现有的 PIN 和 Account ID",
-  bullets: [
-    { icon: "check", text: "从主机现有的已授权入口查看 8 位 PIN + Account ID；不安装额外工具、不改主机环境" },
-    { icon: "key", text: "PIN 只输 8 位数字，不带空格；Account ID 照主机现有入口或机主导出的文本原样复制" },
-    { icon: "alert", text: "拿不到或入口不存在：停下联系机主；不要走绕过账号授权的工具" }
-  ],
-  choices: [{ label: "记录好了，继续 Y700", next: "j1001_4" }, { label: "没找到配对信息", kind: "quiet", next: "jb-err" }]
+jbB4: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "客户端配对", phase: "run",
+  title: "用哪台设备玩？", layout: "grid",
+  body: ["按设备点一个，下面只教那一个。"],
+  fig: { src: "assets/tutor/jb/b-04-devices.svg", cap: "iPhone/iPad、Switch、安卓、Windows/Steam Deck，各有各的客户端。" },
+  choices: [
+    { label: "iPhone / iPad", sub: "PS Remoter", icon: "phone", wide: true, set: { jbDev: "iphone" }, next: "jbB4i" },
+    { label: "Switch", sub: "Akira 1.2.0", icon: "deck", wide: true, set: { jbDev: "switch" }, next: "jbB4s" },
+    { label: "安卓手机 / 平板", sub: "遥光 / 千秋", icon: "android", wide: true, set: { jbDev: "android" }, next: "jbB4a" },
+    { label: "Windows / Steam Deck", sub: "chiaki-ng", icon: "windows", wide: true, set: { jbDev: "windows" }, next: "jbB4w" }
+  ]
 },
 
-j1001_4: { stage: "折腾版 · 10.01", step: 9, total: 15, kicker: "Y700 本地", phase: "run",
-  title: "Y700 用遥光 / 千秋本地连接",
+jbB4i: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "iPhone / iPad", phase: "run",
+  title: "iPhone / iPad：PS Remoter 配对",
   bullets: [
-    { icon: "tablet", text: "Y700 用已有的遥光或千秋客户端，连和 PS5 同一个 WiFi" },
-    { icon: "key", text: "填 PS5 内网 IP <code>{ip}</code> + 主机现有入口给的 Account ID + 8 位 PIN，点连接 / 注册" },
-    { icon: "check", text: "看到 PS5 画面、按键能动才算本地出画面；只看到列表不算" },
-    { icon: "alert", text: "「平板的没通」先核对 IP 有没有填错；右下角雷达图不能诊断自己，别只看绿点" }
+    { icon: "download", text: "App Store 装 <b>PS Remoter</b>（免费，iOS / iPadOS 17 以上）。" },
+    { icon: "wifi", text: "iPhone 和 PS5 连同一个 WiFi。" },
+    { icon: "phone", text: "打开 PS Remoter → 点「配对主机」；搜不到就手动添加，填 <code>{ip}</code>。" },
+    { icon: "key", text: "Account ID 用 U 盘 txt 原样复制（<b>别点「登录 PSN 自动填入账号」</b>）；填 8 位 PIN，不带空格。" },
+    { icon: "check", text: "第一次弹本地网络权限点允许；回到主页点这台主机 → 局域网连接 → 出画面。" }
   ],
+  fig: { src: "assets/tutor/jb/b-04-iphone.svg", cap: "Account ID 原样复制；PIN 只填 8 位数字。" },
+  tip: "本地免费版最高 720p30，Pro 解锁更高画质。远程走 IP 直连，别点 App 里的「PSN 远程连接」（折腾机用不了）。",
+  links: [{ label: "PS Remoter（App Store 国区）", sub: "免费；iOS / iPadOS 17+", href: "https://apps.apple.com/cn/app/ps-remoter/id6821664042" }],
+  choices: [
+    { label: "出画面了，按键能动", next: "jbB5" },
+    { label: "没连上 / 报错", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+jbB4s: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "Switch", phase: "run",
+  title: "Switch：Akira 1.2.0 配对",
+  bullets: [
+    { icon: "download", text: "把 <code>Akira-1.2.0.nro</code> 拷到 Switch 的 SD 卡 <code>/switch/</code> 里（覆盖旧版）。" },
+    { icon: "deck", text: "用你原来的 Homebrew 菜单打开 Akira。" },
+    { icon: "key", text: "设置 → 账号 → 添加账号 → 创建本地账号，填同一个 Account ID。" },
+    { icon: "check", text: "主机列表点你的 PS5（或 Add Console 填 <code>{ip}</code>）→ 注册 → 选「输入 PIN 码」→ 填 8 位 PIN（不带空格）→ 注册好点主机连接。" }
+  ],
+  fig: { src: "assets/tutor/jb/b-04-switch.svg", cap: "创建本地账号填同一个 Account ID，注册时选「输入 PIN 码」。" },
+  tip: "Akira 要 1.2.0（旧版 0.4.5 没有本地账号）；别选「通过 PSN 注册」。",
+  links: [{ label: "Akira 1.2.0", sub: "chiaki-ng/akira releases", href: "https://github.com/chiaki-ng/akira/releases/tag/v1.2.0" }],
+  choices: [
+    { label: "出画面了，按键能动", next: "jbB5" },
+    { label: "进不去 / 搜不到主机", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+jbB4a: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "安卓", phase: "run",
+  title: "安卓：遥光 / 千秋 配对",
+  bullets: [
+    { icon: "download", text: "装卖家包里的遥光或千秋 APK（或点下面的网盘链接，需登录）。" },
+    { icon: "wifi", text: "和 PS5 连同一个 WiFi。" },
+    { icon: "key", text: "打开 App → 填 PS5 地址 <code>{ip}</code> + Account ID + 8 位 PIN → 点连接 / 注册。" },
+    { icon: "check", text: "看到 PS5 画面、按键能动才算；右下角雷达图绿色不等于通了。" }
+  ],
+  fig: { src: "assets/tutor/jb/b-04-android.svg", cap: "填 IP、Account ID、8 位 PIN，然后连接 / 注册。" },
   links: [
-    { label: "遥光安卓（夸克网盘）", sub: "需登录；文件下载未验证", href: "https://pan.quark.cn/s/29e3e7624969" },
-    { label: "千秋安卓（夸克网盘）", sub: "需登录；文件下载未验证", href: "https://pan.quark.cn/s/f7d71d7245fe" },
+    { label: "遥光安卓（夸克网盘）", sub: "需登录；卖家包里也有", href: "https://pan.quark.cn/s/29e3e7624969" },
+    { label: "千秋安卓（夸克网盘）", sub: "需登录；卖家包里也有", href: "https://pan.quark.cn/s/f7d71d7245fe" },
     { label: "千秋安卓（GitHub 备用）", sub: "Axixi2233/chiaki-android releases", href: "https://github.com/Axixi2233/chiaki-android/releases" }
   ],
   choices: [
-    { label: "只玩本地，完成", next: "jbDone" },
-    { label: "本地好了，还要出门", set: { localOk: true }, next: "jb-windows" },
-    { label: "本地没通，看报错", kind: "quiet", next: "jb-err" }
+    { label: "出画面了，按键能动", next: "jbB5" },
+    { label: "没连上 / 报错", kind: "quiet", next: "jb-err" }
   ]
 },
 
-"jb-windows": { stage: "折腾版 · 10.01", step: 9, total: 15, kicker: "出门前先确认", phase: "run",
-  title: "家里有台能一直开着的 Windows 电脑吗？",
-  body: ["来源 · 12 月 30 日，10.01 + Y700 本人外网已验证，朋友外网未验证。旧电脑也行，接到 PS5 同一个路由器。出门时电脑不能睡眠。"],
+jbB4w: { stage: "折腾版 · 远程游玩", step: 4, total: 5, kicker: "Windows / Steam Deck", phase: "run",
+  title: "Windows / Steam Deck：chiaki-ng 配对",
   bullets: [
-    { icon: "check", text: "PS5 网络里看子网掩码。是 255.255.255.0，才用下一页生成的 <b>{net}</b>" },
-    { icon: "windows", text: "电脑安装 Tailscale，机主登录。右下角图标显示 Connected 再继续。没有公网 IPv4 也能试这条路" }
+    { icon: "download", text: "装 <b>chiaki-ng</b>（GitHub 官方发布）。" },
+    { icon: "wifi", text: "和 PS5 连同一个 WiFi。" },
+    { icon: "check", text: "打开 chiaki-ng → Add Host → 手动注册：填 PS5 地址 <code>{ip}</code> + Account ID + 8 位 PIN，模式选 PS5。" },
+    { icon: "key", text: "注册好点这台主机连接 → 出画面。" }
   ],
-  links: [{ label: "Windows 官方安装包", sub: "在家里的电脑上下载", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" }],
+  fig: { src: "assets/tutor/jb/b-04-pc.svg", cap: "Add Host → 手动注册，模式选 PS5。" },
+  links: [{ label: "chiaki-ng 官方发布", sub: "streetpea/chiaki-ng", href: "https://github.com/streetpea/chiaki-ng/releases" }],
   choices: [
-    { label: "电脑在线，掩码也对", next: "j1001_5" },
-    { label: "没有电脑，或掩码对不上", kind: "quiet", next: "jb-base-missing" }
+    { label: "出画面了，按键能动", next: "jbB5" },
+    { label: "没连上 / 报错", kind: "quiet", next: "jb-err" }
   ]
 },
 
-"jb-base-missing": { stage: "折腾版 · 10.01", phase: "run", title: "先保留已经能玩的本地连接",
-  body: ["没有常开电脑，这个订单里的方法就用不上。其他基站在这套设备上未验证。掩码不同也先别复制 /24 命令，请网络管理员核对实际网段。"],
-  choices: [{ label: "准备好了，回去核对", next: "jb-windows" }, { label: "回首页", kind: "quiet", next: "g0" }]
-},
-
-j1001_5: { stage: "折腾版 · 10.01", step: 10, total: 15, kicker: "出门：Windows 宣告", phase: "run",
-  title: "旧 Windows 电脑：开 IP 转发并宣告网段",
-  body: ["开始菜单搜 CMD，右键「以管理员身份运行」。第一条是旧电脑案例用的转发设置，已经能转发就跳过。第二条把你家的 <b>{net}</b> 告诉 Tailscale。分开复制执行。"],
+jbB5: { stage: "折腾版 · 远程游玩", step: 5, total: 5, kicker: "试画面", phase: "run",
+  title: "看画面、声音、手柄",
   bullets: [
-    { icon: "windows", text: "执行第一条后看到「操作成功完成」再重启电脑。等 Tailscale 显示 Connected，重新打开管理员 CMD，执行第二条" },
-    { icon: "link", text: "Tailscale 后台 Machines → 这台电脑 → Edit route settings，勾选 <code>{net}</code> → Save 批准" },
-    { icon: "alert", text: "找不到这段网段，先看第二条有没有报错，再核对后台选的是家里的电脑。别勾其他设备的网段" },
-    { icon: "clock", text: "主机没把握恢复不要重启；远程需要主机保持开机和现有环境在" }
+    { icon: "tv", text: "画面出来了？按一下手柄方向键，画面里的选项会动，才算连通。" },
+    { icon: "check", text: "声音、手柄都正常；卡就降画质或换 5G WiFi。" }
   ],
-  cmd: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" /v IPEnableRouter /t REG_DWORD /d 1 /f',
-  cmdTpl: "tailscale up --advertise-routes={net}",
-  links: [{ label: "打开 Tailscale 设备后台", sub: "执行完第二条后，在这里批准网段", href: "https://login.tailscale.com/admin/machines" }],
-  tip: "只重启 Windows 电脑。PS5 保持开机。",
-  choices: [{ label: "后台已批准，继续 Y700", next: function (a) { return a.mode === "朋友" ? "j1001_6_friend" : "j1001_6"; } }, { label: "命令报错或没有网段", kind: "quiet", next: "jb-err" }]
-},
-
-j1001_6: { stage: "折腾版 · 10.01", step: 11, total: 15, kicker: "出门：Y700 试连", phase: "run",
-  title: "Y700 接收子网并从外面试连",
-  bullets: [
-    { icon: "tablet", text: "Y700 Tailscale 登录同一账号，打开 <b>Use subnet routes / 使用子网</b>（有就开；新版手机 / 电脑自动接受子网，没看到开关不用找）" },
-    { icon: "key", text: "打开本地配对过的遥光或千秋，选这台 PS5，手动连接填 <code>{ip}</code>。主机已配对就不用再填 PIN" },
-    { icon: "check", text: "手机用流量（平板 / 电脑连手机热点）试，看到画面、按键能动就通了；卡顿再查直连或中继" },
-    { icon: "alert", text: "看得到电脑却没画面，先核对 PS5 地址、电脑有没有睡眠、后台是否批准了 {net}。灯亮只能说明设备在线" }
-  ],
-  copyip: true,
-  links: [{ label: "Y700 下载 Tailscale", sub: "安卓官方 APK", href: APK }, { label: "来源 · Tailscale 子网路由", sub: "查看哪些设备默认接收子网", href: "https://tailscale.com/docs/features/subnet-routers" }],
+  fig: { src: "assets/tutor/jb/b-05-play.svg", cap: "画面、声音、手柄都正常，才算本地过。" },
   choices: [
-    { label: "外面出画面了", next: "jbDone" },
+    { label: "都正常，本地过了", next: "jb-localdone" },
+    { label: "没画面 / 声音不对 / 手柄不动", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+/* ---------- 本地通了之后 ---------- */
+"jb-localdone": { stage: "折腾版 · 本地通了", kicker: "接下来", phase: "run",
+  title: "在家能玩了。要不要出门也能玩？",
+  body: ["本地都通了再弄远程，顺序别反。"],
+  choices: [
+    { label: "要出门，继续弄远程", next: "jbR1" },
+    { label: "先不弄远程，就在家里玩", kind: "quiet", next: "jbDone" }
+  ]
+},
+
+/* ---------- 远程（按路线给对应端口） ---------- */
+jbR1: { stage: "折腾版 · 远程", kicker: "先看网络", phase: "run",
+  title: "家里有公网 IPv4 吗？",
+  body: ["连家里 WiFi，手机/电脑浏览器开 <code>ip.cn</code> 或 <code>ip.sb</code>（关 VPN/加速器）；也可以看路由器 WAN 页。"],
+  fig: { src: "assets/tutor/jb/r-01-publicip.svg", cap: "拿不准别瞎猜，问宽带客服最省事。" },
+  bullets: [
+    { icon: "alert", text: "10.x、100.64.x–100.127.x 开头都不是公网；拿不准就问宽带客服：『有没有独立公网 IPv4？能不能做端口映射？』" },
+    { icon: "check", text: "有公网 IPv4 且能进路由器做端口转发 → 走公网；没有或不确定 → 用 Tailscale。" },
+    { icon: "alert", text: "Switch 没有 Tailscale 客户端：Switch 远程只能走公网 IPv4；没有公网就先在家玩。" }
+  ],
+  choices: [
+    { label: "有公网 IPv4，能进路由器设置", next: function (a) { return a.jbRoute === "B" ? "jbB-pub1" : "jbA-pub1"; } },
+    { label: "没有 / 不确定，用 Tailscale", kind: "quiet", next: "jb-ts" },
+    { label: "先不弄了，回本地收尾", kind: "quiet", next: "jbDone" }
+  ]
+},
+
+"jbA-pub1": { stage: "折腾版 · 远程", kicker: "日光 · 公网", phase: "run",
+  title: "日光：路由器开 6 条端口",
+  bullets: [
+    { icon: "check", text: "路由器里先给 PS5 固定内网 IP（DHCP 绑定 / 静态分配）。" },
+    { icon: "link", text: "端口转发都指向 <code>{ip}</code>：<b>TCP 47984、47989、48010</b>；<b>UDP 47998、47999、48000</b>。每条都启用。" }
+  ],
+  fig: { src: "assets/tutor/jb/r-02-pub-a.svg", cap: "六条都指向 PS5 的内网 IP，并逐条启用。" },
+  tip: "光猫要超管账号才能进端口转发的话，找装维要；要不到就改走 Tailscale。",
+  choices: [
+    { label: "6 条都设好并启用了", next: "jbA-pub2" },
+    { label: "找不到端口转发 / 没权限", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+"jbA-pub2": { stage: "折腾版 · 远程", kicker: "日光 · 试连", phase: "run",
+  title: "日光开「互联网配对」，月光填公网地址",
+  bullets: [
+    { icon: "check", text: "PS5 上的日光：设置里打开「互联网配对 / Pair over the internet」。" },
+    { icon: "phone", text: "月光里添加主机 → 填公网 IP（会变就写 DDNS 域名）。" },
+    { icon: "check", text: "手机关 WiFi，用流量试 → 出画面就是通了。" }
+  ],
+  fig: { src: "assets/tutor/jb/r-03-pub-a.svg", cap: "日光先开「互联网配对」，月光里填公网地址。" },
+  tip: "公网 IP 变了只改客户端里填的地址；PS5 内网 IP 变了要改端口转发规则。",
+  choices: [
+    { label: "用流量出画面了", next: "jbDone" },
     { label: "没通，看报错", kind: "quiet", next: "jb-err" }
   ]
 },
 
-j1001_6_friend: { stage: "折腾版 · 10.01", step: 11, total: 15, kicker: "朋友：Y700 试连（未验证）", phase: "run",
-  copyip: true,
-  title: "朋友用自己的账号连进获准的 Tailnet",
-  body: ["本页的 Tailscale 邀请和子网行为依据官方说明；10.01 PS5 + 朋友 Y700 的整套串流没有实测，先按未验证处理。"],
+"jbB-pub1": { stage: "折腾版 · 远程", kicker: "远程游玩 · 公网", phase: "run",
+  title: "远程游玩：路由器开端口",
   bullets: [
-    { icon: "tablet", text: "朋友的 Y700 用朋友自己的 Tailscale 账号接受邀请，并连接到机主的 Tailnet；不要在朋友设备登录机主账号" },
-    { icon: "link", text: "机主后台确认 Windows 子网路由 <code>{net}</code> 已批准；Access controls 只放行朋友访问 PS5 <code>{ip}</code> 所需范围" },
-    { icon: "key", text: "朋友只用已单独授权给自己的 PS5 用户和已有配对信息；没有这份授权或不确定权限，停下联系机主" },
-    { icon: "check", text: "Y700 Tailscale 显示在线；打开遥光 / 千秋，填 PS5 内网 IP <code>{ip}</code>；切到手机热点测试，看到画面、按键能动才算" },
-    { icon: "alert", text: "看不到子网或权限被拒绝：检查朋友已接受 Tailnet 邀请、路由已批准和访问规则；只分享一台电脑不够" }
+    { icon: "check", text: "路由器里给 PS5 固定内网 IP。" },
+    { icon: "link", text: "端口转发指向 <code>{ip}</code>：<b>9295（TCP 和 UDP 各一条）</b>、<b>9296 UDP</b>、<b>9297 UDP</b>、<b>9302 UDP</b>。每条都启用。" }
   ],
+  fig: { src: "assets/tutor/jb/r-02-pub-b.svg", cap: "9295 要 TCP 和 UDP 各一条，五条都启用。" },
+  tip: "一共 5 条（9295 拆成 TCP + UDP）。光猫没权限就改走 Tailscale。",
+  choices: [
+    { label: "都设好并启用了", next: "jbB-pub2" },
+    { label: "找不到 / 没权限", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+"jbB-pub2": { stage: "折腾版 · 远程", kicker: "远程游玩 · 试连", phase: "run",
+  title: "客户端填公网 IP，关 WiFi 用流量试",
+  bullets: [
+    { icon: "phone", text: "客户端里添加/编辑主机，填公网 IP 或 DDNS 域名（Akira 用 Add Console；chiaki-ng 用 Add Host）。" },
+    { icon: "alert", text: "PS Remoter 要选「IP 直连」，别点「PSN 远程连接」（折腾机用不了）。" },
+    { icon: "check", text: "手机关 WiFi 用流量试 → 出画面就是通了。" }
+  ],
+  fig: { src: "assets/tutor/jb/r-03-pub-b.svg", cap: "客户端里选 IP 直连，填公网地址。" },
+  choices: [
+    { label: "用流量出画面了", next: "jbDone" },
+    { label: "没通，看报错", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+"jb-ts": { stage: "折腾版 · 远程", kicker: "没公网也能试", phase: "run",
+  title: "用 Tailscale 把手机和 PS5 连一起",
+  describe: function (a) {
+    if (a.jbDev !== "switch") return this;
+    var page = Object.create(this);
+    page.title = "Switch 没有 Tailscale";
+    page.body = ["Switch 装不了 Tailscale 客户端，远程只能用公网 IPv4 + 端口转发那条路。没有公网就先在家玩。"];
+    page.choices = [
+      { label: "我再去查查公网 IP", next: "jbR1" },
+      { label: "先在家玩", kind: "quiet", next: "jbDone" }
+    ];
+    return page;
+  },
+  body: ["两种做法，能做哪个就做哪个。"],
+  fig: { src: "assets/tutor/jb/r-04-tailscale.svg", cap: "外面 → Tailscale → PS5，绕开公网 IP。" },
+  choices: [
+    { label: "PS5 自己装 ps5-tailscale", sub: "发一个 elf 到 PS5，手机/电脑也装 Tailscale", icon: "link", next: "jb-ts-ps5" },
+    { label: "家里有台常开的 Windows 电脑", sub: "电脑做子网路由，客户端填 PS5 内网 IP", icon: "windows", next: "jb-ts-pc" },
+    { label: "两样都弄不了，先在家玩", kind: "quiet", next: "jbDone" }
+  ]
+},
+
+"jb-ts-ps5": { stage: "折腾版 · 远程", kicker: "Tailscale · PS5", phase: "run",
+  title: "PS5 装 ps5-tailscale",
+  bullets: [
+    { icon: "download", text: "下载 <code>tailscale-x.y.z.elf</code>。" },
+    { icon: "chip", text: "按你发 payload 的方式发给 PS5（和 AIO / 日光一样）。" },
+    { icon: "link", text: "浏览器开 <code>http://{ip}:8090</code> → 扫码或点链接登录 Tailscale → 页面会显示 <b>100.x.x.x</b> 地址。" },
+    { icon: "phone", text: "手机/电脑也装 Tailscale，登同一个账号。" },
+    { icon: "check", text: "客户端里添加主机，填这个 100.x 地址（日光先开「互联网配对」）。" }
+  ],
+  fig: { src: "assets/tutor/jb/r-04-ts-ps5.svg", cap: "状态页里能看到 100.x 地址就是登上了。" },
+  tip: "PS5 每次重启后要重新发一次 elf（或加进自动加载）。旧配置缺 UDP 的话，在状态页 Settings 里补 47998、47999、48000。",
+  links: [{ label: "ps5-tailscale 发布页", sub: "下载 tailscale-x.y.z.elf", href: "https://github.com/holdmysocks/ps5-tailscale/releases" }],
+  choices: [
+    { label: "用流量出画面了", next: "jbDone" },
+    { label: "没通，看报错", kind: "quiet", next: "jb-err" }
+  ]
+},
+
+"jb-ts-pc": { stage: "折腾版 · 远程", kicker: "Tailscale · 家里电脑", phase: "run",
+  title: "家里常开的 Windows 电脑做子网路由",
+  bullets: [
+    { icon: "check", text: "电脑和 PS5 连同一个路由器；装 Tailscale，登录你自己的 Tailscale 账号，看到 Connected。" },
+    { icon: "link", text: "管理员 CMD 跑第一条命令开 IP 转发；看到「操作成功完成」就重启电脑。" },
+    { icon: "check", text: "重启后管理员 CMD 跑第二条，把家里的 {net} 告诉 Tailscale。" },
+    { icon: "link", text: "Tailscale 后台 → 这台电脑 → Edit route settings → 勾 {net} → Save 批准。" },
+    { icon: "phone", text: "客户端装 Tailscale，打开「使用子网 / Use subnet routes」，客户端里填 PS5 内网 IP <code>{ip}</code>。" }
+  ],
+  cmd: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters" /v IPEnableRouter /t REG_DWORD /d 1 /f',
+  cmdTpl: "tailscale up --advertise-routes={net}",
+  fig: { src: "assets/tutor/jb/r-04-ts-pc.svg", cap: "命令和勾选都在这里；两条命令可以点下面复制。" },
+  tip: "电脑别睡眠。子网掩码不是 255.255.255.0 的话，先别照抄 {net}，问站长。",
   links: [
-    { label: "Y700 下载 Tailscale", sub: "安卓官方 APK", href: APK },
-    { label: "官方：邀请外部用户加入 Tailnet", sub: "朋友保留自己的账号", href: "https://tailscale.com/docs/features/sharing/how-to/invite-any-user" },
-    { label: "官方：设备分享与子网", sub: "单机分享不会向对方宣告子网", href: "https://tailscale.com/docs/features/sharing" },
-    { label: "官方：访问控制规则", sub: "限制到 PS5 所需地址和服务", href: "https://tailscale.com/docs/features/access-control" }
+    { label: "打开 Tailscale 设备后台", sub: "执行完第二条后在这里批准网段", href: "https://login.tailscale.com/admin/machines" },
+    { label: "Windows 版 Tailscale", sub: "官方安装包", href: "https://pkgs.tailscale.com/stable/tailscale-setup-latest.exe" }
   ],
   choices: [
-    { label: "朋友在外面出画面了", next: "jbDone" },
-    { label: "子网或权限没通，查看排查", kind: "quiet", next: "jb-friend-remote-trouble" },
-    { label: "先停下，回开头重选", kind: "quiet", next: "g0" }
+    { label: "用流量出画面了", next: "jbDone" },
+    { label: "命令报错 / 没网段", kind: "quiet", next: "jb-err" }
   ]
 },
 
-"jb-friend-remote-trouble": { stage: "折腾版 · 朋友排查", step: 12, total: 15, kicker: "先看权限", phase: "run",
-  title: "朋友的子网访问没通",
-  bullets: [
-    { icon: "check", text: "Y700 的 Tailscale 是否连接到机主 Tailnet；朋友是否用自己的账号接受过邀请" },
-    { icon: "check", text: "机主后台的 <code>{net}</code> 是否已批准；访问规则是否允许朋友访问 PS5 <code>{ip}</code>" },
-    { icon: "check", text: "确认 PS5 当前 IP 没变、主机端入口保持可用；本地出画面和操作已先确认" },
-    { icon: "alert", text: "访问范围不清楚、朋友不在获准名单或显示权限拒绝：停止测试，联系 Tailnet 管理员；不要共享机主账号" }
-  ],
-  links: [{ label: "Tailscale 官方：访问控制", sub: "查看 Tailnet 访问规则说明", href: "https://tailscale.com/docs/features/access-control" }],
-  choices: [{ label: "回朋友远程步骤", next: "j1001_6_friend" }, { label: "先停下，回开头", kind: "quiet", next: "g0" }]
-},
-
-j1001_other: { stage: "折腾版 · 10.01", step: 6, total: 15, kicker: "先核对", phase: "run",
-  title: "10.01 目前只确认 Y700",
-  body: ["10.01 的实测组合是 Y700 + 旧 Windows 电脑；其他安卓、iPhone、iPad、Windows 接收端不自动套用。"],
-  bullets: [
-    { icon: "alert", text: "如果你的接收端不是 Y700，先按未验证处理；先核对本地画面和客户端" },
-    { icon: "check", text: "没有已准备好的合法入口就停下，不要自行安装或改主机环境" }
-  ],
-  choices: [{ label: "回开头重选设备", next: "g0" }, { label: "看报错对照", kind: "quiet", next: "jb-err" }]
-},
-
-/* ---------- 13.40 / 其他版本 · 已有日月光入口 ---------- */
-j1340_1: { stage: "折腾版 · 日月光", step: 6, total: 15, kicker: "版本和入口", phase: "run",
-  title: "13.40 / 其他版本：先核对已有本地串流入口",
-  body: ["来源：12/28 个案（安卓平板 / PC 本地出画面，固件未记录）；13.40 个案（Y700 + 日光 + 月光 + 公网 IPv4）。"],
-  bullets: [
-    { icon: "moon", text: "确认主机已有主机端串流入口（机主准备好的日光 / 现有远程游玩入口），接收端已有月光 / Moonlight" },
-    { icon: "alert", text: "本站不提供安装、传文件、特定路径或修改主机环境的步骤；没有入口就停下问机主" },
-    { icon: "check", text: "版本说明：本站未实测全部版本；旧版有黑屏反馈，1.0.0 稳定版已发布；先核对主机现有版本和官方 README 兼容表" },
-    { icon: "clock", text: "没把握重启后恢复的人：不要重启；停在本地已能用的状态" }
-  ],
-  choices: [{ label: "找到日光了，继续", next: "j1340_2" }, { label: "没有日光入口", kind: "quiet", next: "jb-help" }]
-},
-
-j1340_2: { stage: "折腾版 · 日月光", step: 7, total: 15, kicker: "主机端", phase: "run",
-  title: "确认主机端入口已准备好",
-  bullets: [
-    { icon: "check", text: "PS5 主屏 / 现有入口已有主机端串流程序（例如机主准备的日光），并能在现有入口里 Start host / 看到 Ready to stream" },
-    { icon: "alert", text: "本页不提供安装、传文件、特定路径或修改主机环境的步骤；入口找不到 / 打不开就停下联系机主，不要自行重启或重装" },
-    { icon: "check", text: "主机尽量插网线；接收端关 VPN / 加速器" }
-  ],
-  choices: [{ label: "看到 Ready to stream 了", next: "j1340_3" }, { label: "没显示 Ready", kind: "quiet", next: "jb-err" }]
-},
-
-j1340_3: { stage: "折腾版 · 日月光", step: 8, total: 15, kicker: "月光 / Moonlight", phase: "run",
-  title: "安卓 / PC 配对：填 IP，输 4 位 PIN",
-  bullets: [
-    { icon: "moon", text: "安卓用已有月光·阿西西；Windows 用官方 Moonlight 6.2.0；PS5 现有入口保持 Start host" },
-    { icon: "check", text: "月光 / Moonlight 等自动搜；搜不到就添加主机，填 PS5 IPv4 <code>{ip}</code>" },
-    { icon: "key", text: "点这台 PS5，月光 / Moonlight 出 4 位 PIN → 把 PIN 输到 PS5 现有日光入口里；配对成功会出现 PS5 Screen 和游戏列表" },
-    { icon: "check", text: "配对成功后点不带用户头像的 <b>PS5 Screen</b>，看到画面、按键能动才算；这是 <b>4 位配对码</b>，不是 Remote Play 的 8 位码" }
-  ],
-  links: [
-    { label: "月光安卓（夸克网盘）", sub: "需登录；文件下载未验证", href: "https://pan.quark.cn/s/9a334d831290" },
-    { label: "Moonlight PC 官方发布", sub: "moonlight-stream/moonlight-qt", href: "https://github.com/moonlight-stream/moonlight-qt/releases" }
-  ],
-  tip: "电视要开着；PS5 插网线更稳；平板 / 电脑关 VPN 加速器；电脑防火墙允许 Moonlight；1080p 60、码率 10–20M，卡就降 720p。",
-  choices: [{ label: "画面出来了", next: "j1340_4" }, { label: "没出画面 / 卡住", kind: "quiet", next: "jb-err" }]
-},
-
-j1340_4: { stage: "折腾版 · 日月光", step: 9, total: 15, kicker: "本地验收", phase: "run",
-  title: "本地验收和日常",
-  bullets: [
-    { icon: "check", text: "画面、声音、手柄都正常，玩一会儿不卡不断，本地就算跑通" },
-    { icon: "clock", text: "如果主机重启过，折腾环境可能不在；没把握恢复就先停下，联系机主或维护者，不要自行重启或重刷" },
-    { icon: "alert", text: "月光唤不醒 PS5，串流时主机要开着别待机；PS5 路由里绑固定 IP；现有入口里的「互联网配对」本地别开" }
-  ],
-  choices: [
-    { label: "只玩本地，完成", next: "jbDone" },
-    { label: "本地好了，再核对外网条件", set: { localOk: true }, next: function (a) { return a.ver === "13.40" && a.device === "y700" ? "jb-public" : "jother_remote"; } },
-    { label: "报错了", kind: "quiet", next: "jb-err" }
-  ]
-},
-
-"jb-public": { stage: "折腾版 · 13.40", step: 10, total: 15, kicker: "出门前先确认", phase: "run",
-  title: "家里有公网 IPv4 吗？",
-  body: ["12 月 16 日跑通的是 Y700 月光，家里有公网 IPv4，能管理光猫的端口映射。先确认你家也有这两个条件。"],
-  bullets: [
-    { icon: "globe", text: "在拨号的光猫或路由器里找「上网状态 → WAN IPv4」。别拿 PS5 的内网地址来比" },
-    { icon: "alert", text: "10.x、192.168.x、172.16.x 到 172.31.x、100.64.x 到 100.127.x 都不是公网地址。其他地址也要再核对" },
-    { icon: "check", text: "不确定就问宽带客服「我家有独立公网 IPv4 吗？能做入站端口映射吗？」再看自己有没有管理权限" }
-  ],
-  links: [{ label: "来源 · IANA IPv4 地址表", sub: "私网和运营商共享地址范围", href: "https://www.iana.org/assignments/iana-ipv4-special-registry/" }],
-  choices: [
-    { label: "公网 IPv4 已确认，能管理端口映射", next: "j1340_5" },
-    { label: "只有 IPv6 或能开 IPv6", kind: "quiet", next: "jb-public-missing" },
-    { label: "没公网、没权限或不确定", kind: "quiet", next: "jb-public-missing" }
-  ]
-},
-
-"jb-public-missing": { stage: "折腾版 · 13.40", phase: "run", kicker: "未验证",
-  title: "这套公网设置先别照抄",
-  body: ["能开 IPv6 也不能代替这条路线需要的公网 IPv4。13.40 + Y700 只用 IPv6 或改走 Tailscale，本站还没验证。先保留本地配对。"],
-  choices: [{ label: "已向运营商核实，回去选", next: "jb-public" }, { label: "先回首页", kind: "quiet", next: "g0" }]
-},
-
-j1340_5: { stage: "折腾版 · 13.40", step: 11, total: 15, kicker: "公网远程个案", phase: "run",
-  title: "13.40：公网 IPv4 + 6 条端口映射",
-  body: ["来源：13.40 个案，Y700 + 日光 + 月光 + 公网 IPv4 + 光猫虚拟主机 6 条规则，手机流量在 5G 下出画面；其他接收端不套用。"],
-  bullets: [
-    { icon: "globe", text: "先给 PS5 保留现在的内网地址。用自己的管理账号登录光猫，案例里的菜单是「高级配置 → NAT 设置 → 虚拟主机配置」" },
-    { icon: "link", text: "6 条规则：TCP 47984 / 47989 / 48010，UDP 47998 / 47999 / 48000；广域网起止端口 = 虚拟主机端口；指向 PS5 内网 IP <code>{ip}</code>；广域网主机 IP 留空；启用 = 1" },
-    { icon: "check", text: "Y700 月光添加主机：填公网 IPv4 或 DDNS；先在本地配对；手机关 WiFi 用流量（平板 / 电脑连手机热点）试，看到画面、按键能动就通了" },
-    { icon: "alert", text: "动态公网 IP 变了只改客户端地址（或上 DDNS）；PS5 内网 IP 变了要改规则；IPv6-only / Tailscale 在这个版本未验证" }
-  ],
-  tip: "提示端口有误就检查每行只填一个端口数字，协议另选。保存后看六行是否都启用，尤其是最后三行 UDP。",
-  choices: [{ label: "外面出画面了", next: "jbDone" }, { label: "没通，看报错", kind: "quiet", next: "jb-err" }]
-},
-
-j1340_other: { stage: "折腾版 · 13.40", step: 6, total: 15, kicker: "先核对", phase: "run",
-  title: "13.40 目前按安卓 / PC 日月光整理",
-  body: ["13.40 的个案是 Y700 安卓月光 + 公网 IPv4；iPhone / iPad 或其他设备不套用这条实测。"],
-  bullets: [
-    { icon: "alert", text: "你的接收端不在已整理范围，先按未验证处理；先核对本地画面和已有客户端" },
-    { icon: "check", text: "没有已准备好的合法入口就停下，不要自行安装或改主机环境" }
-  ],
-  choices: [{ label: "换一台接收设备", next: "jb2" }, { label: "回开头重选", kind: "quiet", next: "g0" }]
-},
-
-"jb-unlisted": { stage: "折腾版 · 本地", kicker: "未验证", phase: "run",
-  title: "这台接收设备还没有对应的实测",
-  body: ["12 月 28 日的月光本地记录只覆盖安卓平板和 Windows 电脑，系统版本没记下来。先确认主机版本、客户端名字，再按手头的设备选。"],
-  choices: [{ label: "换一台接收设备", next: "jb2" }, { label: "先回首页", kind: "quiet", next: "g0" }]
-},
-
-jother_1: { stage: "折腾版 · 其他版本", step: 6, total: 15, kicker: "先看版本", phase: "run",
-  title: "其他版本：先核对已有本地串流入口",
-  body: ["12/28 个案是安卓平板 / PC 的日光 + 月光本地出画面，固件未记录；其他版本不套用 14.42 iPhone/Switch、10.01 Y700 或 13.40 公网个案。"],
-  bullets: [
-    { icon: "alert", text: "其他版本远程未验证；先本地出画面，再考虑远程" },
-    { icon: "moon", text: "只按机主已准备好的主机端入口和现有客户端操作；本站不提供安装或主机环境修改步骤" }
-  ],
-  choices: [{ label: "继续看已有入口核对", next: "j1340_1" }]
-},
-
-jother_remote: { stage: "折腾版 · 其他版本", step: 10, total: 15, kicker: "未验证", phase: "run",
-  title: "这套设备的外网玩法还没验证",
-  body: ["目前有远程个案的只有：13.40 公网 IPv4 + Y700 安卓月光；10.01 Y700 + 旧 Windows 电脑 Tailscale。其他版本 / 接收端远程未完整验证。"],
-  bullets: [
-    { icon: "alert", text: "先把本地画面确认下来，不要先做端口映射；只做你/机主有权使用的远程" },
-    { icon: "link", text: "把系统版本、客户端名字和已经能用的本地连接记下来。不要照搬其他版本的端口表或命令" },
-    { icon: "alert", text: "Switch 没有普通 Tailscale 客户端，不能照手机端走 Tailscale；Switch 远程目前未验证" },
-    { icon: "clock", text: "远程时主机要保持开机和现有环境；没把握恢复不要重启；远程叫不醒" }
-  ],
-  choices: [{ label: "保留本地玩法，回首页", next: "g0" }, { label: "报错了", kind: "quiet", next: "jb-err" }]
-},
-
-"jb-err": { stage: "折腾版 · 报错对照", step: 14, total: 15, kicker: "对照一下", phase: "run",
+"jb-err": { stage: "折腾版 · 报错对照", kicker: "对照一下", phase: "run",
   foldsFirst: true,
   title: "屏幕上是哪种情况？",
-  body: ["点开接近的那一条。查完用「上一步」回到刚才的页面再试，先别重启 PS5。"],
+  body: ["点开接近的那一条看。调完按左下角「上一步」回到刚才那页再试。"],
   folds: [
-    { q: "Windows 命令报错，后台没有网段", a: "第一条提示拒绝访问，检查窗口标题有没有「管理员」。第二条找不到 tailscale，确认电脑装好 Tailscale，显示 Connected 后重开命令行。后台选这台电脑，核对 {net}，仍有报错就记下原文，别反复重启。" },
-    { q: "远程游玩入口灰的 / 点不了", a: "先停下，确认机主/授权方是否已准备好环境和当前用户权限；本站不教账号绕过或改主机环境；没把握不要重启。" },
-    { q: "配上了但一点连接报未知错误 / Remote Play disabled", a: "确认主机现有远程游玩入口已开且当前用户有权限；没有权限就停下找机主，不要自行改设置、重启或绕过。" },
-    { q: "配对失败 / Invalid PSN ID / 403", a: "检查 Account ID 是否从主机现有入口原样复制（12 位、末尾一个 =）、PIN 是否过期、当前账号是否有权配对；不要共享账号。" },
-    { q: "PIN 不行", a: "PIN 只输 8 位数字，中间空格不要输；现有入口页面别关；手机/Switch 和 PS5 必须同一 WiFi；不要为了刷新去重启主机。" },
-    { q: "Akira 进不去 / 注册失败", a: "确认 Switch 和 PS5 同网段；用 Akira 1.2.0 本地账号填同一个 Account ID；注册选「输入 PIN 码」，别选 PSN 自动；没有合法入口就停下。" },
-    { q: "Akira 搜不到主机", a: "PS5 保持开机，Switch 连同一路由器，或用 Add Console 手动填 PS5 内网 IP {ip}。" },
-    { q: "iPhone 本地网络权限", a: "首次弹窗点允许；没给就去 iPhone 设置 → PS Remoter → 本地网络 打开。" },
-    { q: "网络测试互联网 / PSN 失败", a: "主机现有环境可能导致联网测试失败；本地串流不依赖 PSN 登录；不要为排查改 DNS、重启或刷机。" },
-    { q: "PS5 重启后连不上", a: "没把握恢复不要再重启；先联系机主或帮你维护环境的人。只有机主/维护者按既有流程恢复后仍连不上，再回来查配对。" },
-    { q: "Account ID 结尾两个 =（13 位）", a: "从主机现有入口原样复制，不要手改或猜；不确定就停下找机主核对。" },
-    { q: "远程 IP 连不上", a: "检查端口协议是否指向 PS5 当前内网 IP；公网 IP 变了填新地址或 DDNS；PS5 内网 IP 变了要改规则；只做授权远程。" },
-    { q: "日光没有 Ready 或者连上黑屏", a: "先看主机上日光是否显示 Ready to stream。没显示就先请机主检查入口。14.00 有过旧版黑屏反馈，记下日光和系统两个版本，再核对兼容情况。" },
-    { q: "PS5 主屏没有已有入口", a: "确认机主准备的入口是否存在；本站不教安装、传文件或修改主机环境；找不到就停下联系机主。" },
-    { q: "月光搜不到 / 客户端安装问题", a: "月光手动填 PS5 IP、同一路由器，关 VPN/加速器；客户端只从官方/机主给的入口；不要自行改主机环境。" },
-    { q: "10.01 平板没通 / 雷达图绿色", a: "先核对填的 IP 是不是 PS5 当前内网 IP；雷达图不能诊断自己，别只看绿点；Y700 用已有的遥光 / 千秋。" }
+    { q: "【A】电脑开 8888 打不开，或是 127.0.0.1，或没有上传按钮", a: "127.0.0.1 说明用的是 PS5 自己的浏览器，换电脑或手机浏览器开 http://{ip}:8888。还打不开：看 PS5 启动提示的端口，确认是同一个路由器；开成 Payload Manager 了就是端口写成 8084。" },
+    { q: "【A】主屏「媒体」没有 ProsperoSunshine", a: "看 /data/homebrew/PPSA47989 里有没有 eboot.bin 和 sce_sys，多半多套或少套了一层，或者把 zip 直接传上去了；再确认 ShadowMountPlus 在跑、折腾环境还在；还不行重启 PS5 重新越狱再开日光。" },
+    { q: "【A】日光一开就闪退，或点开始就黑屏", a: "先确认用的是 1.0.0（PPSA47989.zip）；14.00 用旧版会黑屏，1.0.0 修了。还不行，把日光版本和 PS5 系统版本记下来发站长。" },
+    { q: "【A】月光搜不到 PS5", a: "手动「添加主机」填 {ip}；两边 IP 前三段一样；访客 WiFi 连不上；电脑/平板关 VPN 加速器，Windows 防火墙允许 Moonlight；PS5 上日光点过「开始」没有。" },
+    { q: "【A】点了主机一直转圈 / 连接失败", a: "PS5 是不是待机了、IP 变没变；两台设备在同一个路由器下吗；电脑插网线、平板用 5G WiFi 试。" },
+    { q: "【A】月光弹了 PIN，但日光里没有输入框 / 输不进去", a: "PIN 是月光弹的，要输在 PS5 的日光里，不是设置里的「配对设备」；放久了会过期，取消配对重新点一次，两边都重开再试。" },
+    { q: "【A】配对好了，点 PS5 Screen 没画面 / 花屏 / 没声音", a: "编码换 H.264、HDR 关掉、码率降到 10M、分辨率 720P；电视要开着，电视待机抓不到画面。" },
+    { q: "【A】一开串流电视就跳 PS5 画面 / 手柄没反应 / 卡", a: "电视跳画面：设置 → 系统 → HDMI → 关「启用一键播放」。手柄：蓝牙重连、电脑插线、主机上别的 PS5 手柄先关掉。卡：PS5 插网线、靠近路由器用 5G、电脑关下载。" },
+    { q: "【A】重启后连不上", a: "重新越狱 → 开日光 → 点「开始」；再看 PS5 现在的 IP 变没变（变了月光里也要改）。" },
+    { q: "【B】「启动远程游玩」是灰的 / 点不了", a: "回第 2 步看：AIO 跑了没（14.x）/ np-fake-signin 跑了没（10–13.x）、有没有完全重启（不是待机）、重启后重新越狱了没。还灰就换 OnionHEN 1.1.0。" },
+    { q: "【B】跑完 AIO 屏幕没提示 / 找不到文件", a: "文件在卖家包里（7 号 AIO-Activator-2.2.0-14xx.elf）；按你平时发 payload 的方式（Payload Manager 页面 / U 盘 / 自动加载）跑；不会就找站长。" },
+    { q: "【B】配上了但一点连接报「会话请求发生未知错误」", a: "就是「启动远程游玩」没开 / 当前用户没勾上，回第 3 步开了再来，不是 App 坏了。" },
+    { q: "【B】配对失败 / Invalid PSN ID / 403", a: "Account ID 抄错：12 位、结尾只一个 =，W/Y 中间是小写 L 不是大写 i；从 U 盘 txt 原样复制；PIN 过期重新拿；确认当前用户有配对权限。" },
+    { q: "【B】PIN 不行", a: "只填 8 位数字，中间空格不要输；洋葱页面别关；手机/Switch 和 PS5 必须同一个 WiFi；过期就重新开页面拿新 PIN。" },
+    { q: "【B】Akira 进不去 / 注册失败 / 搜不到主机", a: "换 Akira 1.2.0；账号选「创建本地账号」填同一个 Account ID；注册选「输入 PIN 码」别选 PSN 自动；Switch 和 PS5 同网段；Add Console 手动填 {ip}。" },
+    { q: "【B】iPhone 没有本地网络权限 / PS Remoter 搜不到", a: "首次弹窗点允许；没给就去 iPhone 设置 → PS Remoter → 本地网络打开；搜不到就手动添加填 {ip}。" },
+    { q: "【B】网络测试里互联网 / PSN 失败", a: "折腾机的环境会这样，正常的；本地串流不靠 PSN；别为这个改 DNS、重启或刷机。" },
+    { q: "【B】Account ID 结尾两个 =（13 位）", a: "只留一个 =、共 12 位；老版 LinkDev 会多一个 =；不确定就用 U 盘导出的 txt 原样复制。" },
+    { q: "【远程】公网 IP 直连连不上", a: "端口协议对不对（日光：TCP 47984/47989/48010 + UDP 47998–48000；远程游玩：9295 TCP+UDP、9296/9297/9302 UDP）；规则指向 PS5 当前内网 IP；公网 IP 变了填新的或 DDNS；日光照要开「互联网配对」。" },
+    { q: "【远程】Tailscale 没有网段 / 看不到子网", a: "后台有没有批准 {net}；Windows 的 IP 转发开没开、重启没；客户端有没有打开「使用子网路由」；填的地址是 PS5 内网 IP。" },
+    { q: "【远程】ps5-tailscale 登录不上 / 找不到 100.x", a: "用电脑/手机开 http://{ip}:8090 扫码登录；登录后再看状态页的 100.x；手机/电脑也要装 Tailscale 登同一个账号；重启 PS5 后要重发 elf。" },
+    { q: "【远程】连上了但卡 / 一直显示中继", a: "先降码率/分辨率；PS5 插网线；家里上行最好 15M 以上；折腾机别待机（待机会掉环境，也唤不醒）。" },
+    { q: "【通用】PS5 重启后连不上 / 折腾掉了", a: "重新越狱 → 开日光点「开始」/ 加载洋葱；本地配对一般还在；别升级系统、别重置主机。" }
   ],
   choices: [
-    { label: "已经出画面，按键也能用", next: "jbDone" },
-    { label: "还是不行，联系站长", kind: "quiet", next: "after" }
+    { label: "还是不行，找站长看看", kind: "quiet", next: "after" }
   ]
 },
 
 jbDone: { stage: "完成", kicker: "检查一下", phase: "end",
   title: "折腾版这条路出画面了吗？",
-  body: ["确认画面和按键都正常。人在外面能玩就算外网接通，是否直连还要另外查。"],
   bullets: [
-    { icon: "check", text: "本地同一 WiFi 能看到 PS5 画面、按键能动（只看到列表不算）" },
-    { icon: "check", text: "远程先本地出画面，再用手机流量或平板/电脑热点试" },
-    { icon: "check", text: "主机重启后没有把握恢复的人：不要自行重启，先联系机主/维护者" }
+    { icon: "check", text: "本地同一 WiFi 能看到 PS5 画面、按方向键有反应（只看到列表不算）。" },
+    { icon: "check", text: "要出门的话，关掉 WiFi 用流量或手机热点再试一次，出画面才算远程通。" },
+    { icon: "check", text: "PS5 重启后折腾会掉：重新越狱 → 开日光点「开始」/ 加载洋葱；配对一般还在。" }
   ],
   folds: [
-    { q: "14.42 能远程吗？", a: "目前只确认 iPhone / Switch 本地；远程未完整验证，先停在本地。" },
-    { q: "10.01 换台安卓行不行？", a: "目前只确认 Y700 + 旧 Windows 电脑；其他接收端不套用这条实测。" },
-    { q: "13.40 没公网 IPv4 行不行？", a: "13.40 已验证的是公网 IPv4 + Y700 安卓月光。只用 IPv6 或走 Tailscale 还没验证，先保留本地玩法。" }
+    { q: "月光/客户端唤得醒待机的 PS5 吗？", a: "唤不醒。串流时 PS5 要开着，别进待机；也别指望远程叫醒。" },
+    { q: "平时要注意什么？", a: "系统别升级、别登 PSN；路由器里给 PS5 绑个固定 IP；日光装一次不用重装；只在家玩的时候别开「互联网配对」。" }
   ],
   choices: [
-    { label: "通了，就这样", next: "after" },
-    { label: "没通，看报错", kind: "quiet", next: "jb-err" }
+    { label: "能玩啦，看看以后怎么找你", next: "after" },
+    { label: "还没通，看看卡在哪儿", kind: "quiet", next: "jb-err" }
   ]
 }
-
 }};
 
 SITE.init();

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420"
+font-family="system-ui,-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8a7d"/></marker>
+<marker id="arrb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6cb8ff"/></marker>
+<marker id="arrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#63d68f"/></marker>
+</defs>
+<rect width="800" height="420" fill="#0d131a"/>
+<rect x="80" y="40" width="640" height="250" rx="18" fill="#0f1620" stroke="#30404f" stroke-width="1.5" /><circle cx="560" cy="150" r="70" fill="#3a2f22"/><circle cx="560" cy="150" r="46" fill="#c9954a" opacity=".85"/><path d="M80 230c70-26 140-26 210 0s140 26 210 0 140-26 220 0v42H80z" fill="#17262f"/><path d="M120 250c60-14 120-14 180 0s120 14 180 0 120-14 180 0" fill="none" stroke="#2c4a5a" stroke-width="2"/><rect x="120" y="312" width="158" height="40" rx="20.0" fill="#1e3a2c" stroke="none" stroke-width="1.5" /><text x="199.0" y="338.12" font-size="17" fill="#c8f2dc" font-weight="700" text-anchor="middle" letter-spacing="0">画面 ✓</text><rect x="322" y="312" width="158" height="40" rx="20.0" fill="#1e3a2c" stroke="none" stroke-width="1.5" /><text x="401.0" y="338.12" font-size="17" fill="#c8f2dc" font-weight="700" text-anchor="middle" letter-spacing="0">声音 ✓</text><rect x="524" y="312" width="158" height="40" rx="20.0" fill="#1e3a2c" stroke="none" stroke-width="1.5" /><text x="603.0" y="338.12" font-size="17" fill="#c8f2dc" font-weight="700" text-anchor="middle" letter-spacing="0">手柄 ✓</text><text x="400" y="392" font-size="15" fill="#f6b85a" font-weight="500" text-anchor="middle" letter-spacing="0">都正常，玩一会儿不卡不断 = 本地过了</text>
+<rect x="682" y="382" width="92" height="24" rx="12" fill="#18222e" stroke="none" stroke-width="1.5" /><text x="728" y="399" font-size="13" fill="#93a3b5" font-weight="500" text-anchor="middle" letter-spacing="0">示意图</text>
+</svg>
